@@ -1,0 +1,24 @@
+{
+    "class": "CFuncTrain",
+    "offsets":
+    {
+        "m_pevCurrentTarget":
+        {
+            "type": "entvars_t*",
+            "windows": 248,
+            "linux": 268
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 252,
+            "linux": 272
+        },
+        "m_activated":
+        {
+            "type": "BOOL",
+            "windows": 256,
+            "linux": 276
+        }
+    }
+}

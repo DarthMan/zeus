@@ -1,0 +1,18 @@
+{
+    "class": "CNodeEnt",
+    "offsets":
+    {
+        "m_sHintType":
+        {
+            "type": "short",
+            "windows": 48,
+            "linux": 64
+        },
+        "m_sHintActivity":
+        {
+            "type": "short",
+            "windows": 50,
+            "linux": 66
+        }
+    }
+}

@@ -1,0 +1,14 @@
+#ifndef ZEUS_COMPAT_FILESYSTEM
+#define ZEUS_COMPAT_FILESYSTEM
+
+// Force include the real, modern C++20 filesystem header
+#include <filesystem>
+
+// Alias the old experimental namespace to point to the modern standard one
+namespace std {
+    namespace experimental {
+        namespace filesystem = ::std::filesystem;
+    }
+}
+
+#endif // ZEUS_COMPAT_FILESYSTEM

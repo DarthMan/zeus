@@ -1,0 +1,12 @@
+{
+    "class": "CFuncTankControls",
+    "offsets":
+    {
+        "m_pTank":
+        {
+            "type": "CFuncTank*",
+            "windows": 84,
+            "linux": 100
+        }
+    }
+}

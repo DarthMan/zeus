@@ -1,0 +1,18 @@
+{
+	"name": "pfnGetAimVector",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}

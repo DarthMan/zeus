@@ -1,0 +1,194 @@
+{
+    "class": "CHostage",
+    "offsets":
+    {
+        "m_Activity":
+        {
+            "type": "int",
+            "windows": 384,
+            "linux": 404
+        },
+        "m_bTouched":
+        {
+            "type": "BOOL",
+            "windows": 388,
+            "linux": 408
+        },
+        "m_bRescueMe":
+        {
+            "type": "BOOL",
+            "windows": 392,
+            "linux": 412
+        },
+        "m_flFlinchTime":
+        {
+            "type": "float",
+            "windows": 396,
+            "linux": 416
+        },
+        "m_flNextChange":
+        {
+            "type": "float",
+            "windows": 400,
+            "linux": 420
+        },
+        "m_flMarkPosition":
+        {
+            "type": "float",
+            "windows": 404,
+            "linux": 424
+        },
+        "m_iModel":
+        {
+            "type": "int",
+            "windows": 408,
+            "linux": 428
+        },
+        "m_iSkin":
+        {
+            "type": "int",
+            "windows": 412,
+            "linux": 432
+        },
+        "m_flNextRadarTime":
+        {
+            "type": "float",
+            "windows": 416,
+            "linux": 436
+        },
+        "m_State":
+        {
+            "type": "int",
+            "windows": 420,
+            "linux": 440
+        },
+        "m_vStart":
+        {
+            "type": "Vector",
+            "windows": 424,
+            "linux": 444
+        },
+        "m_vStartAngles":
+        {
+            "type": "Vector",
+            "windows": 436,
+            "linux": 456
+        },
+        "m_vPathToFollow":
+        {
+            "type": "Vector",
+            "array_size": 20,
+            "windows": 448,
+            "linux": 468
+        },
+        "m_iWaypoint":
+        {
+            "type": "int",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_target":
+        {
+            "type": "CBasePlayer*",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_LocalNav":
+        {
+            "type": "class_pointer",
+            "windows": 696,
+            "linux": 716
+        },
+        "nTargetNode":
+        {
+            "type": "int",
+            "windows": 700,
+            "linux": 720
+        },
+        "vecNodes":
+        {
+            "type": "Vector",
+            "array_size": 100,
+            "windows": 704,
+            "linux": 724
+        },
+        "m_hStoppedTargetEnt":
+        {
+            "type": "ehandle",
+            "windows": 1904,
+            "linux": 1924
+        },
+        "m_flNextFullThink":
+        {
+            "type": "float",
+            "windows": 1912,
+            "linux": 1932
+        },
+        "m_flPathCheckInterval":
+        {
+            "type": "float",
+            "windows": 1916,
+            "linux": 1936
+        },
+        "m_flLastPathCheck":
+        {
+            "type": "float",
+            "windows": 1920,
+            "linux": 1940
+        },
+        "m_nPathNodes":
+        {
+            "type": "int",
+            "windows": 1924,
+            "linux": 1944
+        },
+        "m_fHasPath":
+        {
+            "type": "BOOL",
+            "windows": 1928,
+            "linux": 1948
+        },
+        "m_flPathAcquired":
+        {
+            "type": "float",
+            "windows": 1932,
+            "linux": 1952
+        },
+        "m_vOldPos":
+        {
+            "type": "Vector",
+            "windows": 1936,
+            "linux": 1956
+        },
+        "m_iHostageIndex":
+        {
+            "type": "int",
+            "windows": 1948,
+            "linux": 1968
+        },
+        "m_bStuck":
+        {
+            "type": "BOOL",
+            "windows": 1952,
+            "linux": 1972
+        },
+        "m_flStuckTime":
+        {
+            "type": "float",
+            "windows": 1956,
+            "linux": 1976
+        },
+        "m_improv":
+        {
+            "type": "class_pointer",
+            "windows": 1960,
+            "linux": 1980
+        },
+        "m_whichModel":
+        {
+            "type": "int",
+            "windows": 1964,
+            "linux": 1984
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+	"name": "TakeDamage",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 11,
+		"linux": 11
+	}
+}

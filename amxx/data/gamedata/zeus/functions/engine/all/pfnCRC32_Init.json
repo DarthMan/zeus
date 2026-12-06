@@ -1,0 +1,11 @@
+{
+	"name": "pfnCRC32_Init",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "unsigned int*"
+		}
+	]
+}

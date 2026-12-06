@@ -1,0 +1,18 @@
+{
+	"name": "GiveNamedItemEx",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "CBaseEntity*",
+	"callconv_windows": "thiscall",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	],
+	"identifiers":
+	{
+		"windows": "\x55\x8B\xEC\x83\xEC\x08\xA1\x2A\x2A\x2A\x2A\x33\xC5\x89\x45\xFC\x53\x56\x8B\xD9",
+		"linux": "@_ZN11CBasePlayer15GiveNamedItemExEPKc"
+	}
+}

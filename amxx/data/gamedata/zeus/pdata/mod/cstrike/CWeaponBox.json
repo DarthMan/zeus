@@ -1,0 +1,39 @@
+{
+    "class": "CWeaponBox",
+    "offsets":
+    {
+        "m_rgpPlayerItems":
+        {
+            "type": "CBasePlayerItem*",
+            "array_size": 6,
+            "windows": 136,
+            "linux": 152
+        },
+        "m_rgiszAmmo":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 160,
+            "linux": 176
+        },
+        "m_rgAmmo":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 288,
+            "linux": 304
+        },
+        "m_cAmmoTypes":
+        {
+            "type": "int",
+            "windows": 416,
+            "linux": 432
+        },
+        "m_bIsBomb":
+        {
+            "type": "bool",
+            "windows": 420,
+            "linux": 436
+        }
+    }
+}

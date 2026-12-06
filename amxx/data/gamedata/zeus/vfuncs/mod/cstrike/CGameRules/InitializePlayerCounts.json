@@ -1,0 +1,26 @@
+{
+	"name": "InitializePlayerCounts",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int[1]"
+		},
+		{
+			"type": "int[1]"
+		},
+		{
+			"type": "int[1]"
+		},
+		{
+			"type": "int[1]"
+		}
+	],
+	"indexes":
+	{
+		"windows": 71,
+		"linux": 72
+	}
+}

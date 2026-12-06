@@ -1,0 +1,205 @@
+{
+    "DLL_FUNCTIONS":
+    [
+        {
+            "name": "pfnGameInit",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSpawn",
+            "type": "void*"
+        },
+        {
+            "name": "pfnThink",
+            "type": "void*"
+        },
+        {
+            "name": "pfnUse",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTouch",
+            "type": "void*"
+        },
+        {
+            "name": "pfnBlocked",
+            "type": "void*"
+        },
+        {
+            "name": "pfnKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSave",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRestore",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetAbsBox",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSaveWriteFields",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSaveReadFields",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSaveGlobalState",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRestoreGlobalState",
+            "type": "void*"
+        },
+        {
+            "name": "pfnResetGlobalState",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientConnect",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientDisconnect",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientKill",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientPutInServer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientCommand",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientUserInfoChanged",
+            "type": "void*"
+        },
+        {
+            "name": "pfnServerActivate",
+            "type": "void*"
+        },
+        {
+            "name": "pfnServerDeactivate",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPlayerPreThink",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPlayerPostThink",
+            "type": "void*"
+        },
+        {
+            "name": "pfnStartFrame",
+            "type": "void*"
+        },
+        {
+            "name": "pfnParmsNewLevel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnParmsChangeLevel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetGameDescription",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPlayerCustomization",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSpectatorConnect",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSpectatorDisconnect",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSpectatorThink",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSys_Error",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPM_Move",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPM_Init",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPM_FindTextureType",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetupVisibility",
+            "type": "void*"
+        },
+        {
+            "name": "pfnUpdateClientData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAddToFullPack",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateBaseline",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRegisterEncoders",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetWeaponData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCmdStart",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCmdEnd",
+            "type": "void*"
+        },
+        {
+            "name": "pfnConnectionlessPacket",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetHullBounds",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateInstancedBaselines",
+            "type": "void*"
+        },
+        {
+            "name": "pfnInconsistentFile",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAllowLagCompensation",
+            "type": "void*"
+        }
+    ]
+}

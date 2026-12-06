@@ -1,0 +1,17 @@
+{
+	"name": "IsValidTeam",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 53,
+		"linux": 53
+	}
+}

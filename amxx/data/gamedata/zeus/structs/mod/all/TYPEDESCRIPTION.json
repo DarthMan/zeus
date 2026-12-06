@@ -1,0 +1,25 @@
+{
+    "TYPEDESCRIPTION":
+    [
+        {
+            "name": "fieldType",
+            "type": "int"
+        },
+        {
+            "name": "fieldName",
+            "type": "char*"
+        },
+        {
+            "name": "fieldOffset",
+            "type": "int"
+        },
+        {
+            "name": "fieldSize",
+            "type": "short"
+        },
+        {
+            "name": "flags",
+            "type": "short"
+        }
+    ]
+}

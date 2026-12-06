@@ -1,0 +1,43 @@
+{
+    "class": "CFuncWeaponCheck",
+    "offsets":
+    {
+        "sTriggerWithItems":
+        {
+            "type": "string_t",
+            "windows": 136,
+            "linux": 152
+        },
+        "sTriggerNoItems":
+        {
+            "type": "string_t",
+            "windows": 140,
+            "linux": 156
+        },
+        "sMaster":
+        {
+            "type": "string_t",
+            "windows": 144,
+            "linux": 160
+        },
+        "sItemName":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 148,
+            "linux": 164
+        },
+        "iItemCount":
+        {
+            "type": "int",
+            "windows": 276,
+            "linux": 292
+        },
+        "iAnyWeapon":
+        {
+            "type": "int",
+            "windows": 280,
+            "linux": 296
+        }
+    }
+}

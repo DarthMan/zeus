@@ -1,0 +1,17 @@
+{
+    "color24":
+    [
+        {
+            "name": "r",
+            "type": "byte"
+        },
+        {
+            "name": "g",
+            "type": "byte"
+        },
+        {
+            "name": "b",
+            "type": "byte"
+        }
+    ]
+}

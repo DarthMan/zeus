@@ -1,0 +1,12 @@
+{
+    "class": "CHGruntRepel",
+    "offsets":
+    {
+        "m_iSpriteTexture":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

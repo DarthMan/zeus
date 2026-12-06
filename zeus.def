@@ -1,0 +1,15 @@
+LIBRARY zeus_amxx
+
+EXPORTS
+    GiveFnptrsToDll
+    
+    ; Metamod Interface
+	Meta_Init
+    Meta_Query
+    Meta_Attach
+    Meta_Detach
+    
+    ; AMX Mod X Interface
+    AMXX_Query
+    AMXX_Attach
+    AMXX_Detach

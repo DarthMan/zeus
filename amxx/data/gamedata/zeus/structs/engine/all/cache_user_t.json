@@ -1,0 +1,9 @@
+{
+    "cache_user_t":
+    [
+        {
+            "name": "data",
+            "type": "void*"
+        }
+    ]
+}

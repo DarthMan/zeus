@@ -1,0 +1,12 @@
+{
+    "class": "CRuleEntity",
+    "offsets":
+    {
+        "m_iszMaster":
+        {
+            "type": "string_t",
+            "windows": 136,
+            "linux": 152
+        }
+    }
+}

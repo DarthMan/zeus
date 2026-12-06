@@ -1,0 +1,5 @@
+{
+	"name": "pfnTime",
+	"library": "engine",
+	"return_type": "float"
+}

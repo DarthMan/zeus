@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetPlayerWONId",
+	"library": "engine",
+	"return_type": "unsigned int",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CEnvSpark",
+    "offsets":
+    {
+        "m_flDelay":
+        {
+            "type": "float",
+            "windows": 48,
+            "linux": 64
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "class": "CPendulum",
+    "offsets":
+    {
+        "m_accel":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_distance":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_time":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_damp":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_maxSpeed":
+        {
+            "type": "float",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_dampSpeed":
+        {
+            "type": "float",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_center":
+        {
+            "type": "Vector",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_start":
+        {
+            "type": "Vector",
+            "windows": 172,
+            "linux": 188
+        }
+    }
+}

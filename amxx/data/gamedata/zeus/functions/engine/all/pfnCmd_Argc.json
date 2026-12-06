@@ -1,0 +1,5 @@
+{
+	"name": "pfnCmd_Argc",
+	"library": "engine",
+	"return_type": "int"
+}

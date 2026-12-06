@@ -1,0 +1,20 @@
+{
+	"name": "TakeHealth",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 12,
+		"linux": 12
+	}
+}

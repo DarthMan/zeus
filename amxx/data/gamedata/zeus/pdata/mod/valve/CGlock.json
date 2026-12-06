@@ -1,0 +1,24 @@
+{
+    "class": "CGlock",
+    "offsets":
+    {
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_usFireGlock1":
+        {
+            "type": "unsigned short",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_usFireGlock2":
+        {
+            "type": "unsigned short",
+            "windows": 194,
+            "linux": 210
+        }
+    }
+}

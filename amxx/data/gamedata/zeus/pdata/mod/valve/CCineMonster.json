@@ -1,0 +1,84 @@
+{
+    "class": "CCineMonster",
+    "offsets":
+    {
+        "m_iszIdle":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_iszPlay":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_iszEntity":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_fMoveTo":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_iFinishSchedule":
+        {
+            "type": "int",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_flRadius":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_flRepeat":
+        {
+            "type": "float",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_iDelay":
+        {
+            "type": "int",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_startTime":
+        {
+            "type": "float",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_saved_movetype":
+        {
+            "type": "int",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_saved_solid":
+        {
+            "type": "int",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_saved_effects":
+        {
+            "type": "int",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_interruptable":
+        {
+            "type": "BOOL",
+            "windows": 712,
+            "linux": 732
+        }
+    }
+}

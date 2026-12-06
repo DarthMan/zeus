@@ -1,0 +1,108 @@
+{
+    "class": "CTentacle",
+    "offsets":
+    {
+        "m_flInitialYaw":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_iGoalAnim":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_iLevel":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_iDir":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_flFramerateAdj":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_flSoundYaw":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_iSoundLevel":
+        {
+            "type": "int",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_flSoundTime":
+        {
+            "type": "float",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_flSoundRadius":
+        {
+            "type": "float",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_iHitDmg":
+        {
+            "type": "int",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_flHitTime":
+        {
+            "type": "float",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_flTapRadius":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_flNextSong":
+        {
+            "type": "float",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_flMaxYaw":
+        {
+            "type": "float",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_iTapSound":
+        {
+            "type": "int",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_vecPrevSound":
+        {
+            "type": "Vector",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flPrevSoundTime":
+        {
+            "type": "float",
+            "windows": 736,
+            "linux": 756
+        }
+    }
+}

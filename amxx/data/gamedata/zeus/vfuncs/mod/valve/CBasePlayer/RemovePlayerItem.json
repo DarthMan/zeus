@@ -1,0 +1,17 @@
+{
+	"name": "RemovePlayerItem",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 24,
+		"linux": 24
+	}
+}

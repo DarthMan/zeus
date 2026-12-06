@@ -1,0 +1,29 @@
+{
+    "hull_t":
+    [
+        {
+            "name": "clipnodes",
+            "type": "dclipnode_t*"
+        },
+        {
+            "name": "planes",
+            "type": "mplane_t*"
+        },
+        {
+            "name": "firstclipnode",
+            "type": "int"
+        },
+        {
+            "name": "lastclipnode",
+            "type": "int"
+        },
+        {
+            "name": "clip_mins",
+            "type": "Vector"
+        },
+        {
+            "name": "clip_maxs",
+            "type": "Vector"
+        }
+    ]
+}

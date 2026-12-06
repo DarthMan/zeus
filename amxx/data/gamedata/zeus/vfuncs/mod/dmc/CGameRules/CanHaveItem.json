@@ -1,0 +1,20 @@
+{
+	"name": "CanHaveItem",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBaseEntity*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 35,
+		"linux": 35
+	}
+}

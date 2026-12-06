@@ -1,0 +1,11 @@
+{
+	"name": "CheckMapConditions",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 63,
+		"linux": 64
+	}
+}

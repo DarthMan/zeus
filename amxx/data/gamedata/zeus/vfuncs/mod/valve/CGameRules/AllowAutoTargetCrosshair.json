@@ -1,0 +1,11 @@
+{
+	"name": "AllowAutoTargetCrosshair",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 23,
+		"linux": 23
+	}
+}

@@ -1,0 +1,36 @@
+{
+    "class": "CBigMomma",
+    "offsets":
+    {
+        "m_nodeTime":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_crabTime":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_mortarTime":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_painSoundTime":
+        {
+            "type": "float",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_crabCount":
+        {
+            "type": "int",
+            "windows": 680,
+            "linux": 700
+        }
+    }
+}

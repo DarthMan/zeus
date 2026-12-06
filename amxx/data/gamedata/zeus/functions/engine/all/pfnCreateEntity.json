@@ -1,0 +1,5 @@
+{
+	"name": "pfnCreateEntity",
+	"library": "engine",
+	"return_type": "edict_t*"
+}

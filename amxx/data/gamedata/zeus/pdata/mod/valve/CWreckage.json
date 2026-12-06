@@ -1,0 +1,12 @@
+{
+    "class": "CWreckage",
+    "offsets":
+    {
+        "m_flStartTime":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

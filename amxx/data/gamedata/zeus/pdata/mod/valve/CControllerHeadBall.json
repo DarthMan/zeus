@@ -1,0 +1,30 @@
+{
+    "class": "CControllerHeadBall",
+    "offsets":
+    {
+        "m_iTrail":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flNextAttack":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_vecIdeal":
+        {
+            "type": "Vector",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_hOwner":
+        {
+            "type": "ehandle",
+            "windows": 684,
+            "linux": 704
+        }
+    }
+}

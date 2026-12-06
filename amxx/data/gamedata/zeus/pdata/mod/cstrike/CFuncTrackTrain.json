@@ -1,0 +1,108 @@
+{
+    "class": "CFuncTrackTrain",
+    "offsets":
+    {
+        "m_ppath":
+        {
+            "type": "CPathTrack*",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_length":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_height":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_speed":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_dir":
+        {
+            "type": "float",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_startSpeed":
+        {
+            "type": "float",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_controlMins":
+        {
+            "type": "Vector",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_controlMaxs":
+        {
+            "type": "Vector",
+            "windows": 172,
+            "linux": 188
+        },
+        "m_soundPlaying":
+        {
+            "type": "int",
+            "windows": 184,
+            "linux": 200
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_flVolume":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_flBank":
+        {
+            "type": "float",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_oldSpeed":
+        {
+            "type": "float",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_fTurnAngle":
+        {
+            "type": "float",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_flSteeringWheelDecay":
+        {
+            "type": "float",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_flAcceleratorDecay":
+        {
+            "type": "float",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_usAdjustPitch":
+        {
+            "type": "unsigned short",
+            "windows": 216,
+            "linux": 232
+        }
+    }
+}

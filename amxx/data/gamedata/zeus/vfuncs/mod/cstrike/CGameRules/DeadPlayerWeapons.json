@@ -1,0 +1,17 @@
+{
+	"name": "DeadPlayerWeapons",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 49,
+		"linux": 50
+	}
+}

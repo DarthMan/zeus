@@ -1,0 +1,105 @@
+{
+    "dynpitchvol_t":
+    [
+        {
+            "name": "preset",
+            "type": "int"
+        },
+        {
+            "name": "pitchrun",
+            "type": "int"
+        },
+        {
+            "name": "pitchstart",
+            "type": "int"
+        },
+        {
+            "name": "spinup",
+            "type": "int"
+        },
+        {
+            "name": "spindown",
+            "type": "int"
+        },
+        {
+            "name": "volrun",
+            "type": "int"
+        },
+        {
+            "name": "volstart",
+            "type": "int"
+        },
+        {
+            "name": "fadein",
+            "type": "int"
+        },
+        {
+            "name": "fadeout",
+            "type": "int"
+        },
+        {
+            "name": "lfotype",
+            "type": "int"
+        },
+        {
+            "name": "lforate",
+            "type": "int"
+        },
+        {
+            "name": "lfomodpitch",
+            "type": "int"
+        },
+        {
+            "name": "lfomodvol",
+            "type": "int"
+        },
+        {
+            "name": "cspinup",
+            "type": "int"
+        },
+        {
+            "name": "cspincount",
+            "type": "int"
+        },
+        {
+            "name": "pitch",
+            "type": "int"
+        },
+        {
+            "name": "spinupsav",
+            "type": "int"
+        },
+        {
+            "name": "spindownsav",
+            "type": "int"
+        },
+        {
+            "name": "pitchfrac",
+            "type": "int"
+        },
+        {
+            "name": "vol",
+            "type": "int"
+        },
+        {
+            "name": "fadeinsav",
+            "type": "int"
+        },
+        {
+            "name": "fadeoutsav",
+            "type": "int"
+        },
+        {
+            "name": "volfrac",
+            "type": "int"
+        },
+        {
+            "name": "lfofrac",
+            "type": "int"
+        },
+        {
+            "name": "lfomult",
+            "type": "int"
+        }
+    ]
+}

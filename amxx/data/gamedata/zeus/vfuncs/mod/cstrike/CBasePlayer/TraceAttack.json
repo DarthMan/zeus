@@ -1,0 +1,29 @@
+{
+	"name": "TraceAttack",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "Vector"
+		},
+		{
+			"type": "void*"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 11,
+		"linux": 11
+	}
+}

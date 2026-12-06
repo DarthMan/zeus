@@ -1,0 +1,202 @@
+name: AMBuild CI
+
+on:
+  push:
+    branches:
+      - alpha
+      - main
+  pull_request:
+    branches:
+      - alpha
+      - main
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Target platform to build'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - windows
+          - linux
+
+jobs:
+  build_windows:
+    name: Windows x86 (AMBuild)
+    if: github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows'
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Install AMBuild
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install git+https://github.com/alliedmodders/ambuild.git
+
+      - name: Clone GoldSrc SDKs
+        shell: pwsh
+        run: |
+          $sdkRoot = Join-Path $env:RUNNER_TEMP "sdks"
+          New-Item -ItemType Directory -Force -Path $sdkRoot | Out-Null
+          git clone --depth 1 https://github.com/alliedmodders/hlsdk.git "$sdkRoot\hlsdk"
+          git clone --depth 1 https://github.com/alliedmodders/metamod-hl1.git "$sdkRoot\metamod-hl1"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/alliedmodders/amxmodx.git "$sdkRoot\amxmodx"
+          git -C "$sdkRoot\amxmodx" sparse-checkout set public
+          "HLSDK=$sdkRoot\hlsdk" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "METAMOD=$sdkRoot\metamod-hl1" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "AMXX=$sdkRoot\amxmodx\public" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Configure and build
+        shell: cmd
+        run: |
+          mkdir build
+          cd build
+          python ..\configure.py
+          if errorlevel 1 exit /b 1
+          ambuild
+          if errorlevel 1 exit /b 1
+
+      - name: Stage Windows package
+        shell: pwsh
+        run: |
+          $pkg = Join-Path $env:RUNNER_TEMP "pkg-windows"
+          $modDir = Join-Path $pkg "addons\amxmodx\modules"
+          New-Item -ItemType Directory -Force -Path $modDir | Out-Null
+          $dll = Get-ChildItem -Path "build" -Filter "zeus_amxx.dll" -Recurse | Select-Object -First 1
+          if (-not $dll) { throw "zeus_amxx.dll not found in build output" }
+          Copy-Item $dll.FullName $modDir
+          Copy-Item -Path "amxx\*" -Destination (Join-Path $pkg "addons\amxmodx") -Recurse -Force
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-windows-x86
+          path: ${{ runner.temp }}/pkg-windows
+
+  build_linux:
+    name: Linux x86 (AMBuild)
+    if: github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install 32-bit multilib toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib g++-multilib
+
+      - name: Install AMBuild
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --upgrade pip
+          "$RUNNER_TEMP/venv/bin/pip" install git+https://github.com/alliedmodders/ambuild.git
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Clone GoldSrc SDKs
+        run: |
+          SDK_ROOT="$RUNNER_TEMP/sdks"
+          mkdir -p "$SDK_ROOT"
+          git clone --depth 1 https://github.com/alliedmodders/hlsdk.git "$SDK_ROOT/hlsdk"
+          git clone --depth 1 https://github.com/alliedmodders/metamod-hl1.git "$SDK_ROOT/metamod-hl1"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/alliedmodders/amxmodx.git "$SDK_ROOT/amxmodx"
+          git -C "$SDK_ROOT/amxmodx" sparse-checkout set public
+          echo "HLSDK=$SDK_ROOT/hlsdk" >> "$GITHUB_ENV"
+          echo "METAMOD=$SDK_ROOT/metamod-hl1" >> "$GITHUB_ENV"
+          echo "AMXX=$SDK_ROOT/amxmodx/public" >> "$GITHUB_ENV"
+
+      - name: Configure and build
+        run: |
+          mkdir -p build_linux
+          cd build_linux
+          CC=gcc CXX=g++ python3 ../configure.py
+          ambuild
+
+      - name: Stage Linux package
+        run: |
+          PKG="$RUNNER_TEMP/pkg-linux"
+          mkdir -p "$PKG/addons/amxmodx/modules"
+          SO_FILE="$(find build_linux -name 'zeus_amxx_i386.so' | head -n 1)"
+          test -n "$SO_FILE"
+          cp "$SO_FILE" "$PKG/addons/amxmodx/modules/"
+          cp -r amxx/* "$PKG/addons/amxmodx/"
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-linux-x86
+          path: ${{ runner.temp }}/pkg-linux
+
+  package:
+    name: Combined Release Package
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all') && needs.build_windows.result == 'success' && needs.build_linux.result == 'success'
+    needs:
+      - build_windows
+      - build_linux
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine package version
+        id: ver
+        run: |
+          REV="$(git rev-list --count HEAD)"
+          BASE="$(tr -d '\r\n' < product.version)"
+          EXACT_TAG="$(git describe --tags --exact-match 2>/dev/null || true)"
+          if [[ "$EXACT_TAG" =~ ^v?([0-9]+\.[0-9]+\.[0-9]+(-.+)?)$ ]]; then
+            VER="${BASH_REMATCH[1]}"
+          else
+            VER="${BASE}-git${REV}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: zeus-windows-x86
+          path: dist-win
+
+      - name: Download Linux build
+        uses: actions/download-artifact@v4
+        with:
+          name: zeus-linux-x86
+          path: dist-lin
+
+      - name: Combine packages
+        run: |
+          mkdir -p dist/addons/amxmodx/modules
+          cp -r dist-lin/addons/amxmodx/* dist/addons/amxmodx/
+          cp dist-win/addons/amxmodx/modules/zeus_amxx.dll dist/addons/amxmodx/modules/
+          cp README.md LICENSE sigil.py dist/
+
+      - name: Upload combined package
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-${{ steps.ver.outputs.version }}
+          path: dist
+

@@ -1,0 +1,12 @@
+{
+    "class": "CMortar",
+    "offsets":
+    {
+        "m_spriteTexture":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        }
+    }
+}

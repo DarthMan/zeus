@@ -1,0 +1,13 @@
+{
+    "WayPoint_t":
+    [
+        {
+            "name": "vecLocation",
+            "type": "Vector"
+        },
+        {
+            "name": "iType",
+            "type": "int"
+        }
+    ]
+}

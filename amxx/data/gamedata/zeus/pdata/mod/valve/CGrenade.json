@@ -1,0 +1,12 @@
+{
+    "class": "CGrenade",
+    "offsets":
+    {
+        "m_fRegisteredSound":
+        {
+            "type": "BOOL",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

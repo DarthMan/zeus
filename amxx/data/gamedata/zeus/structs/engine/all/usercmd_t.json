@@ -1,0 +1,53 @@
+{
+    "usercmd_t":
+    [
+        {
+            "name": "lerp_msec",
+            "type": "short"
+        },
+        {
+            "name": "msec",
+            "type": "byte"
+        },
+        {
+            "name": "viewangles",
+            "type": "Vector"
+        },
+        {
+            "name": "forwardmove",
+            "type": "float"
+        },
+        {
+            "name": "sidemove",
+            "type": "float"
+        },
+        {
+            "name": "upmove",
+            "type": "float"
+        },
+        {
+            "name": "lightlevel",
+            "type": "byte"
+        },
+        {
+            "name": "buttons",
+            "type": "unsigned short"
+        },
+        {
+            "name": "impulse",
+            "type": "byte"
+        },
+        {
+            "name": "weaponselect",
+            "type": "byte"
+        },
+        {
+            "name": "impact_index",
+            "type": "int"
+        },
+        {
+            "name": "impact_position",
+            "type": "Vector"
+        }
+    ]
+}

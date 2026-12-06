@@ -1,0 +1,17 @@
+{
+	"name": "GetTeamID",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "CBaseEntity*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 51,
+		"linux": 52
+	}
+}

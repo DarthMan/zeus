@@ -1,0 +1,18 @@
+{
+    "class": "CFuncPlatRot",
+    "offsets":
+    {
+        "m_end":
+        {
+            "type": "Vector",
+            "windows": 212,
+            "linux": 232
+        },
+        "m_start":
+        {
+            "type": "Vector",
+            "windows": 224,
+            "linux": 244
+        }
+    }
+}

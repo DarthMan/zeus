@@ -1,0 +1,14 @@
+{
+	"name": "pfnCVarSetFloat",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "float"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CWorldItem",
+    "offsets":
+    {
+        "m_iType":
+        {
+            "type": "int",
+            "windows": 48,
+            "linux": 64
+        }
+    }
+}

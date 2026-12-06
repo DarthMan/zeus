@@ -1,0 +1,11 @@
+{
+	"name": "PlayTextureSounds",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 58,
+		"linux": 59
+	}
+}

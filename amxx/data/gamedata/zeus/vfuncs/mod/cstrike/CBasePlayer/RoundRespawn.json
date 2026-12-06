@@ -1,0 +1,11 @@
+{
+	"name": "RoundRespawn",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 84,
+		"linux": 84
+	}
+}

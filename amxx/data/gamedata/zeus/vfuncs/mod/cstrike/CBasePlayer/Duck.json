@@ -1,0 +1,11 @@
+{
+	"name": "Duck",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 77,
+		"linux": 77
+	}
+}

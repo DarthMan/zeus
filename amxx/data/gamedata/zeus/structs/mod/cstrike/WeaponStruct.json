@@ -1,0 +1,25 @@
+{
+    "WeaponStruct":
+    [
+        {
+            "name": "m_type",
+            "type": "int"
+        },
+        {
+            "name": "m_price",
+            "type": "int"
+        },
+        {
+            "name": "m_side",
+            "type": "int"
+        },
+        {
+            "name": "m_slot",
+            "type": "int"
+        },
+        {
+            "name": "m_ammoPrice",
+            "type": "int"
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+	"name": "pfnTraceMonsterHull",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "TraceResult*"
+		}
+	]
+}

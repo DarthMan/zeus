@@ -1,0 +1,49 @@
+{
+    "class": "CCyclerSprite",
+    "offsets":
+    {
+        "m_animate":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_lastTime":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_maxFrame":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_renderfx":
+        {
+            "type": "int",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_rendermode":
+        {
+            "type": "int",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_renderamt":
+        {
+            "type": "float",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_rendercolor":
+        {
+            "type": "float",
+            "array_size": 3,
+            "windows": 160,
+            "linux": 176
+        }
+    }
+}

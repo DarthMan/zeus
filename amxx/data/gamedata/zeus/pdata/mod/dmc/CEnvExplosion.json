@@ -1,0 +1,18 @@
+{
+    "class": "CEnvExplosion",
+    "offsets":
+    {
+        "m_iMagnitude":
+        {
+            "type": "int",
+            "windows": 628,
+            "linux": 648
+        },
+        "m_spriteScale":
+        {
+            "type": "int",
+            "windows": 632,
+            "linux": 652
+        }
+    }
+}

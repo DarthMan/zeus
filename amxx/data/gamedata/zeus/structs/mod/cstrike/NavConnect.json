@@ -1,0 +1,9 @@
+{
+    "NavConnect":
+    [
+        {
+            "name": "area",
+            "type": "CNavArea*"
+        }
+    ]
+}

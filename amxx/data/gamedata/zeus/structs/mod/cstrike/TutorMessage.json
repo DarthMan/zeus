@@ -1,0 +1,65 @@
+{
+    "TutorMessage":
+    [
+        {
+            "name": "m_text",
+            "type": "char*"
+        },
+        {
+            "name": "m_priority",
+            "type": "byte"
+        },
+        {
+            "name": "m_duration",
+            "type": "byte"
+        },
+        {
+            "name": "m_keepOld",
+            "type": "int"
+        },
+        {
+            "name": "m_class",
+            "type": "int"
+        },
+        {
+            "name": "m_decay",
+            "type": "byte"
+        },
+        {
+            "name": "m_type",
+            "type": "int"
+        },
+        {
+            "name": "m_lifetime",
+            "type": "int"
+        },
+        {
+            "name": "m_interruptFlag",
+            "type": "int"
+        },
+        {
+            "name": "m_duplicateID",
+            "type": "int"
+        },
+        {
+            "name": "m_examineStartTime",
+            "type": "float"
+        },
+        {
+            "name": "m_timesShown",
+            "type": "int"
+        },
+        {
+            "name": "m_minDisplayTimeOverride",
+            "type": "float"
+        },
+        {
+            "name": "m_minRepeatInterval",
+            "type": "float"
+        },
+        {
+            "name": "m_lastCloseTime",
+            "type": "float"
+        }
+    ]
+}

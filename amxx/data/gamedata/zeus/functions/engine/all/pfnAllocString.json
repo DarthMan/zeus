@@ -1,0 +1,11 @@
+{
+	"name": "pfnAllocString",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

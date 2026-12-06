@@ -1,0 +1,11 @@
+{
+	"name": "FlHealthChargerRechargeTime",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"indexes":
+	{
+		"windows": 45,
+		"linux": 45
+	}
+}

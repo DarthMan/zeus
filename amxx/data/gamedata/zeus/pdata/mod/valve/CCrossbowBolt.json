@@ -1,0 +1,12 @@
+{
+    "class": "CCrossbowBolt",
+    "offsets":
+    {
+        "m_iTrail":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        }
+    }
+}

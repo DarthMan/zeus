@@ -1,0 +1,114 @@
+{
+    "class": "CApache",
+    "offsets":
+    {
+        "m_iRockets":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flForce":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_flNextRocket":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_vecTarget":
+        {
+            "type": "Vector",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_posTarget":
+        {
+            "type": "Vector",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_vecDesired":
+        {
+            "type": "Vector",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_posDesired":
+        {
+            "type": "Vector",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_vecGoal":
+        {
+            "type": "Vector",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_angGun":
+        {
+            "type": "Vector",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_flLastSeen":
+        {
+            "type": "float",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_flPrevSeen":
+        {
+            "type": "float",
+            "windows": 752,
+            "linux": 772
+        },
+        "m_iSoundState":
+        {
+            "type": "int",
+            "windows": 756,
+            "linux": 776
+        },
+        "m_iSpriteTexture":
+        {
+            "type": "int",
+            "windows": 760,
+            "linux": 780
+        },
+        "m_iExplode":
+        {
+            "type": "int",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_iBodyGibs":
+        {
+            "type": "int",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_flGoalSpeed":
+        {
+            "type": "float",
+            "windows": 772,
+            "linux": 792
+        },
+        "m_iDoSmokePuff":
+        {
+            "type": "int",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "windows": 780,
+            "linux": 800
+        }
+    }
+}

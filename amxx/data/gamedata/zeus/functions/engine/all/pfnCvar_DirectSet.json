@@ -1,0 +1,14 @@
+{
+	"name": "pfnCvar_DirectSet",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "cvar_t*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

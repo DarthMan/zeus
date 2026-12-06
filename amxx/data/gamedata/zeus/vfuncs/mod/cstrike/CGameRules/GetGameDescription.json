@@ -1,0 +1,11 @@
+{
+	"name": "GetGameDescription",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "const char*",
+	"indexes":
+	{
+		"windows": 11,
+		"linux": 12
+	}
+}

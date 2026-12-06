@@ -1,0 +1,13 @@
+{
+    "HidingSpotCheckInfo":
+    [
+        {
+            "name": "spot",
+            "type": "HidingSpot*"
+        },
+        {
+            "name": "timestamp",
+            "type": "float"
+        }
+    ]
+}

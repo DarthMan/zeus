@@ -1,0 +1,17 @@
+{
+	"name": "SetDefaultPlayerTeam",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 55,
+		"linux": 55
+	}
+}

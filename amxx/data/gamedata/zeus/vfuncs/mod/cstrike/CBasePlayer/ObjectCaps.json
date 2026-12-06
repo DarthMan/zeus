@@ -1,0 +1,11 @@
+{
+	"name": "ObjectCaps",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"indexes":
+	{
+		"windows": 6,
+		"linux": 6
+	}
+}

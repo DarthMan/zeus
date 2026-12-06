@@ -1,0 +1,14 @@
+{
+	"name": "pfnDeltaFindField",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CControllerZapBall",
+    "offsets":
+    {
+        "m_hOwner":
+        {
+            "type": "ehandle",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

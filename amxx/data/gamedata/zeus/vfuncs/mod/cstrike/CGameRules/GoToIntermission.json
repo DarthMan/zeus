@@ -1,0 +1,11 @@
+{
+	"name": "GoToIntermission",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 70,
+		"linux": 71
+	}
+}

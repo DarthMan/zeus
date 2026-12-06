@@ -1,0 +1,26 @@
+{
+	"name": "ChangePlayerTeam",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "BOOL"
+		},
+		{
+			"type": "BOOL"
+		}
+	],
+	"indexes":
+	{
+		"windows": 54,
+		"linux": 54
+	}
+}

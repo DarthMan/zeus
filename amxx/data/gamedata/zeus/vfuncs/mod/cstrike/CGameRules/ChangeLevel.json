@@ -1,0 +1,11 @@
+{
+	"name": "ChangeLevel",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 69,
+		"linux": 70
+	}
+}

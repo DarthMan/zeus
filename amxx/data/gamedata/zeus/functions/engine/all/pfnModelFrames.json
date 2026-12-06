@@ -1,0 +1,11 @@
+{
+	"name": "pfnModelFrames",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

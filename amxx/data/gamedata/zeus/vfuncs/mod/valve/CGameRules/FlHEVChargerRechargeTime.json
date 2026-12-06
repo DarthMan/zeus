@@ -1,0 +1,11 @@
+{
+	"name": "FlHEVChargerRechargeTime",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"indexes":
+	{
+		"windows": 46,
+		"linux": 46
+	}
+}

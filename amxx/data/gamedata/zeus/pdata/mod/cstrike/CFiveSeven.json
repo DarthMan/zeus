@@ -1,0 +1,18 @@
+{
+    "class": "CFiveSeven",
+    "offsets":
+    {
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 336
+        },
+        "m_usFireFiveSeven":
+        {
+            "type": "unsigned short",
+            "windows": 324,
+            "linux": 340
+        }
+    }
+}

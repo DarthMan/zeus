@@ -1,0 +1,13 @@
+{
+    "AmmoInfo":
+    [
+        {
+            "name": "pszName",
+            "type": "const char*"
+        },
+        {
+            "name": "iId",
+            "type": "int"
+        }
+    ]
+}

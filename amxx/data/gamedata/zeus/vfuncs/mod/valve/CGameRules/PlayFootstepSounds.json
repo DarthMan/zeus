@@ -1,0 +1,20 @@
+{
+	"name": "PlayFootstepSounds",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "float"
+		}
+	],
+	"indexes":
+	{
+		"windows": 57,
+		"linux": 57
+	}
+}

@@ -1,0 +1,56 @@
+{
+    "class": "CNodeViewer",
+    "offsets":
+    {
+        "m_iBaseNode":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_iDraw":
+        {
+            "type": "int",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_nVisited":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_aFrom":
+        {
+            "type": "int",
+            "array_size": 128,
+            "windows": 96,
+            "linux": 112
+        },
+        "m_aTo":
+        {
+            "type": "int",
+            "array_size": 128,
+            "windows": 608,
+            "linux": 624
+        },
+        "m_iHull":
+        {
+            "type": "int",
+            "windows": 1120,
+            "linux": 1136
+        },
+        "m_afNodeType":
+        {
+            "type": "int",
+            "windows": 1124,
+            "linux": 1140
+        },
+        "m_vecColor":
+        {
+            "type": "Vector",
+            "windows": 1128,
+            "linux": 1144
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+	"name": "UpdateTeamScores",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 74,
+		"linux": 75
+	}
+}

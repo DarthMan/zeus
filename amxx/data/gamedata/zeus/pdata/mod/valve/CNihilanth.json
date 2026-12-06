@@ -1,0 +1,194 @@
+{
+    "class": "CNihilanth",
+    "offsets":
+    {
+        "m_flForce":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flNextPainSound":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_velocity":
+        {
+            "type": "Vector",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_avelocity":
+        {
+            "type": "Vector",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_vecTarget":
+        {
+            "type": "Vector",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_posTarget":
+        {
+            "type": "Vector",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_vecDesired":
+        {
+            "type": "Vector",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_posDesired":
+        {
+            "type": "Vector",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_flMinZ":
+        {
+            "type": "float",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_flMaxZ":
+        {
+            "type": "float",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_vecGoal":
+        {
+            "type": "Vector",
+            "windows": 752,
+            "linux": 772
+        },
+        "m_flLastSeen":
+        {
+            "type": "float",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_flPrevSeen":
+        {
+            "type": "float",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_irritation":
+        {
+            "type": "int",
+            "windows": 772,
+            "linux": 792
+        },
+        "m_iLevel":
+        {
+            "type": "int",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_iTeleport":
+        {
+            "type": "int",
+            "windows": 780,
+            "linux": 800
+        },
+        "m_hRecharger":
+        {
+            "type": "ehandle",
+            "windows": 784,
+            "linux": 804
+        },
+        "m_hSphere":
+        {
+            "type": "ehandle",
+            "array_size": 20,
+            "windows": 792,
+            "linux": 812
+        },
+        "m_iActiveSpheres":
+        {
+            "type": "int",
+            "windows": 952,
+            "linux": 972
+        },
+        "m_flAdj":
+        {
+            "type": "float",
+            "windows": 956,
+            "linux": 976
+        },
+        "m_pBall":
+        {
+            "type": "CSprite*",
+            "windows": 960,
+            "linux": 980
+        },
+        "m_szRechargerTarget":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 964,
+            "linux": 984
+        },
+        "m_szDrawUse":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1028,
+            "linux": 1048
+        },
+        "m_szTeleportUse":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1092,
+            "linux": 1112
+        },
+        "m_szTeleportTouch":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1156,
+            "linux": 1176
+        },
+        "m_szDeadUse":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1220,
+            "linux": 1240
+        },
+        "m_szDeadTouch":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1284,
+            "linux": 1304
+        },
+        "m_flShootEnd":
+        {
+            "type": "float",
+            "windows": 1348,
+            "linux": 1368
+        },
+        "m_flShootTime":
+        {
+            "type": "float",
+            "windows": 1352,
+            "linux": 1372
+        },
+        "m_hFriend":
+        {
+            "type": "ehandle",
+            "array_size": 3,
+            "windows": 1356,
+            "linux": 1376
+        }
+    }
+}

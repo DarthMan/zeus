@@ -1,0 +1,17 @@
+{
+	"name": "InitHUD",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 13,
+		"linux": 14
+	}
+}

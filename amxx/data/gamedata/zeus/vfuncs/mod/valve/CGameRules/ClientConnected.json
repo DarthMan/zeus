@@ -1,0 +1,26 @@
+{
+	"name": "ClientConnected",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "char*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 11,
+		"linux": 11
+	}
+}

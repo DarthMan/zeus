@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Module SDK">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Module SDK\Base">
+      <UniqueIdentifier>{590fcdcf-bd2a-412f-ab42-a8eeb3c98977}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module SDK\ReSDK">
+      <UniqueIdentifier>{b922d2f2-d707-4835-9a03-099d9017e5ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module SDK\ReSDK\regamedll">
+      <UniqueIdentifier>{f64b81bd-38a6-497e-8fce-8031b1164bbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module SDK\ReSDK\ReHLDS">
+      <UniqueIdentifier>{8f1d62f7-ce03-47e2-85ef-58a74117781f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module SDK\Base\AMXX">
+      <UniqueIdentifier>{89cf1976-866f-4029-a351-a20152ec4e5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\memtools">
+      <UniqueIdentifier>{29da8bd6-1654-4480-9bdd-b256164157c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module SDK\Base\memtools">
+      <UniqueIdentifier>{e1540f5f-f220-4aa8-b79c-ab456fd4ca63}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="resdk\cstrike\regamedll_api.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\regamedll_const.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\API\CSEntity.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\API\CSInterfaces.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\API\CSPlayer.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\API\CSPlayerItem.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\cstrike\API\CSPlayerWeapon.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\mod_regamedll_api.h">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\mod_rehlds_api.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\cmd_rehlds.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\FlightRecorder.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\IObjectContainer.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\ObjectList.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\pr_dlls.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\rehlds_api.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\engine\rehlds_interfaces.h">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClInclude>
+    <ClInclude Include="resdk\common\hookchains.h">
+      <Filter>Module SDK\ReSDK</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusTypeParser.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusLogger.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusFunctionManager.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusPlatform.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusGlobals.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusPath.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusNatives.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusVectorHandler.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="amxxsdk\amxxmodule.h">
+      <Filter>Module SDK\Base\AMXX</Filter>
+    </ClInclude>
+    <ClInclude Include="amxxsdk\moduleconfig.h">
+      <Filter>Module SDK\Base\AMXX</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusVersion.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusJit.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusTypeConversion.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusUtils.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\important\utils\max-utilities\memtools\CDetour\asm\asm.h">
+      <Filter>Module SDK\Base\memtools</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusStructManager.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusEnvironment.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusPrivateData.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusPatcher.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusJson.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusTraceManager.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\ZeusTraceHull.h">
+      <Filter>Module SDK\Base</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="resdk\mod_regamedll_api.cpp">
+      <Filter>Module SDK\ReSDK\regamedll</Filter>
+    </ClCompile>
+    <ClCompile Include="resdk\mod_rehlds_api.cpp">
+      <Filter>Module SDK\ReSDK\ReHLDS</Filter>
+    </ClCompile>
+    <ClCompile Include="zeus.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusTypeParser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusLogger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusFunctionManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusPath.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusNatives.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusVectorHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="amxxsdk\amxxmodule.cpp">
+      <Filter>Module SDK\Base\AMXX</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusJit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusStructManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\asm\asm.cpp">
+      <Filter>Source Files\memtools</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusEnvironment.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusPrivateData.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusPatcher.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusJson.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusTraceManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="utils\ZeusTraceHull.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
+  </ItemGroup>
+</Project>

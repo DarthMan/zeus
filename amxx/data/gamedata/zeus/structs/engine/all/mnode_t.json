@@ -1,0 +1,39 @@
+{
+    "mnode_t":
+    [
+        {
+            "name": "contents",
+            "type": "int"
+        },
+        {
+            "name": "visframe",
+            "type": "int"
+        },
+        {
+            "name": "minmaxs",
+            "type": "short",
+            "array_size": 6
+        },
+        {
+            "name": "parent",
+            "type": "mnode_t*"
+        },
+        {
+            "name": "plane",
+            "type": "mplane_t*"
+        },
+        {
+            "name": "children",
+            "type": "int",
+            "array_size": 2
+        },
+        {
+            "name": "firstsurface",
+            "type": "unsigned short"
+        },
+        {
+            "name": "numsurfaces",
+            "type": "unsigned short"
+        }
+    ]
+}

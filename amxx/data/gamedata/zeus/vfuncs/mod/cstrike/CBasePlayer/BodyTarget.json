@@ -1,0 +1,17 @@
+{
+	"name": "BodyTarget",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "Vector",
+	"arguments":
+	[
+		{
+			"type": "Vector&"
+		}
+	],
+	"indexes":
+	{
+		"windows": 54,
+		"linux": 54
+	}
+}

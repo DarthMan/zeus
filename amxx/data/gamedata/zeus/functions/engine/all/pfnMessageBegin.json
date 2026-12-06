@@ -1,0 +1,21 @@
+{
+	"name": "pfnMessageBegin",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "edict_t*"
+		}
+	]
+}

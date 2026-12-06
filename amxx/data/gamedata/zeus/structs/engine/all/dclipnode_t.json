@@ -1,0 +1,14 @@
+{
+    "dclipnode_t":
+    [
+        {
+            "name": "planenum",
+            "type": "int"
+        },
+        {
+            "name": "children",
+            "type": "short",
+            "array_size": 2
+        }
+    ]
+}

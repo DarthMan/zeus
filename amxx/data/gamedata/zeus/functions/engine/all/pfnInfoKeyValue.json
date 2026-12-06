@@ -1,0 +1,14 @@
+{
+	"name": "pfnInfoKeyValue",
+	"library": "engine",
+	"return_type": "char*",
+	"arguments":
+	[
+		{
+			"type": "char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

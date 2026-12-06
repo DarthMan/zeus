@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetVarsOfEnt",
+	"library": "engine",
+	"return_type": "entvars_t*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

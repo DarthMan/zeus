@@ -1,0 +1,14 @@
+{
+	"name": "pfnConstructTutorMessageDecayBuffer",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int*"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

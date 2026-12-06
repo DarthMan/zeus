@@ -1,0 +1,18 @@
+{
+    "class": "CBaseDelay",
+    "offsets":
+    {
+        "m_flDelay":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_iszKillTarget":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

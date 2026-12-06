@@ -1,0 +1,17 @@
+{
+	"name": "AddPlayerItem",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 22,
+		"linux": 22
+	}
+}

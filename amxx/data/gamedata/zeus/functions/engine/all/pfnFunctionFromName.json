@@ -1,0 +1,11 @@
+{
+	"name": "pfnFunctionFromName",
+	"library": "engine",
+	"return_type": "unsigned int",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

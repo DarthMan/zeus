@@ -1,0 +1,49 @@
+{
+    "ItemInfo":
+    [
+        {
+            "name": "iSlot",
+            "type": "int"
+        },
+        {
+            "name": "iPosition",
+            "type": "int"
+        },
+        {
+            "name": "pszAmmo1",
+            "type": "const char*"
+        },
+        {
+            "name": "iMaxAmmo1",
+            "type": "int"
+        },
+        {
+            "name": "pszAmmo2",
+            "type": "const char*"
+        },
+        {
+            "name": "iMaxAmmo2",
+            "type": "int"
+        },
+        {
+            "name": "pszName",
+            "type": "const char*"
+        },
+        {
+            "name": "iMaxClip",
+            "type": "int"
+        },
+        {
+            "name": "iId",
+            "type": "int"
+        },
+        {
+            "name": "iFlags",
+            "type": "int"
+        },
+        {
+            "name": "iWeight",
+            "type": "int"
+        }
+    ]
+}

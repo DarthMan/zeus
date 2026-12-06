@@ -1,0 +1,13 @@
+{
+    "CUnifiedSignals":
+    [
+        {
+            "name": "m_flSignal",
+            "type": "int"
+        },
+        {
+            "name": "m_flState",
+            "type": "int"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+	"name": "EndMultiplayerGame",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 59,
+		"linux": 59
+	}
+}

@@ -1,0 +1,24 @@
+{
+    "class": "CHornet",
+    "offsets":
+    {
+        "m_flStopAttack":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_iHornetType":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_flFlySpeed":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+	"name": "RemoveGuns",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 67,
+		"linux": 68
+	}
+}

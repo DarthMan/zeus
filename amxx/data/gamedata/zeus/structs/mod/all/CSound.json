@@ -1,0 +1,29 @@
+{
+    "CSound":
+    [
+        {
+            "name": "m_vecOrigin",
+            "type": "Vector"
+        },
+        {
+            "name": "m_iType",
+            "type": "int"
+        },
+        {
+            "name": "m_iVolume",
+            "type": "int"
+        },
+        {
+            "name": "m_flExpireTime",
+            "type": "float"
+        },
+        {
+            "name": "m_iNext",
+            "type": "int"
+        },
+        {
+            "name": "m_iNextAudible",
+            "type": "int"
+        }
+    ]
+}

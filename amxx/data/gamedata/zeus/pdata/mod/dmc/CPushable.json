@@ -1,0 +1,24 @@
+{
+    "class": "CPushable",
+    "offsets":
+    {
+        "m_lastSound":
+        {
+            "type": "int",
+            "windows": 80,
+            "linux": 96
+        },
+        "m_maxSpeed":
+        {
+            "type": "float",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_soundTime":
+        {
+            "type": "float",
+            "windows": 88,
+            "linux": 104
+        }
+    }
+}

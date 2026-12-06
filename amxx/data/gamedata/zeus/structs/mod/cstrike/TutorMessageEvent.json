@@ -1,0 +1,41 @@
+{
+    "TutorMessageEvent":
+    [
+        {
+            "name": "vtable",
+            "type": "void*"
+        },
+        {
+            "name": "m_messageID",
+            "type": "int"
+        },
+        {
+            "name": "m_duplicateID",
+            "type": "int"
+        },
+        {
+            "name": "m_activationTime",
+            "type": "float"
+        },
+        {
+            "name": "m_lifetime",
+            "type": "float"
+        },
+        {
+            "name": "m_priority",
+            "type": "int"
+        },
+        {
+            "name": "m_numParameters",
+            "type": "int"
+        },
+        {
+            "name": "m_paramList",
+            "type": "TutorMessageEventParam*"
+        },
+        {
+            "name": "m_next",
+            "type": "TutorMessageEvent*"
+        }
+    ]
+}

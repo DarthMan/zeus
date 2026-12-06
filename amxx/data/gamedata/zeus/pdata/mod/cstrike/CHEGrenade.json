@@ -1,0 +1,12 @@
+{
+    "class": "CHEGrenade",
+    "offsets":
+    {
+        "m_usCreateExplosion":
+        {
+            "type": "unsigned short",
+            "windows": 320,
+            "linux": 336
+        }
+    }
+}

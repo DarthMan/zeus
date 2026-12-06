@@ -1,0 +1,11 @@
+{
+	"name": "pfnFindEntityByVars",
+	"library": "engine",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "entvars_t*"
+		}
+	]
+}

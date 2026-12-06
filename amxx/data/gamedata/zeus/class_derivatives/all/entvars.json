@@ -1,0 +1,8 @@
+{
+ 	"base_class": "entvars",
+ 	"derivatives":
+	[
+ 	 	"entvars_s*",
+ 	 	"entvars_t*"
+	]
+}

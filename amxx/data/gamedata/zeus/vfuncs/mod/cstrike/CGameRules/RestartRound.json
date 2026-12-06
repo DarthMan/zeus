@@ -1,0 +1,11 @@
+{
+	"name": "RestartRound",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 65,
+		"linux": 66
+	}
+}

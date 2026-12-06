@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetApproxWavePlayLen",
+	"library": "engine",
+	"return_type": "unsigned int",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"name": "pfnRandomFloat",
+	"library": "engine",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		}
+	]
+}

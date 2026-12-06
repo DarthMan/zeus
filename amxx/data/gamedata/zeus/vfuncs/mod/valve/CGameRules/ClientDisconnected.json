@@ -1,0 +1,17 @@
+{
+	"name": "ClientDisconnected",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 13,
+		"linux": 13
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"base_class": "cbase",
+	"derivatives":
+	[
+		"CItemAmmo*",
+		"CItemAmmoCells*",
+		"CItemAmmoRockets*",
+		"CItemAmmoShells*",
+		"CItemAmmoSpikes*",
+		"CItemAmmoWeapon*",
+		"CItemArmor*",
+		"CItemArmorGreen*",
+		"CItemArmorRed*",
+		"CItemArmorYellow*",
+		"CItemBackpack*",
+		"CItemHealth*",
+		"CItemPowerup*",
+		"CItemPowerupInvincible*",
+		"CItemPowerupInvisibility*",
+		"CItemPowerupQuad*",
+		"CItemPowerupRadsuit*",
+		"CItemWeapon*",
+		"CItemWeaponGrenadeLauncher*",
+		"CItemWeaponLightning*",
+		"CItemWeaponNailgun*",
+		"CItemWeaponRocketLauncher*",
+		"CItemWeaponSuperNailgun*",
+		"CItemWeaponSuperShotgun*",
+		"CQuakeGun*",
+		"CQuakeItem*",
+		"CQuakeNail*",
+		"CQuakeRocket*",
+		"CTeleDeath*",
+		"CTriggerEnvHurt*",
+		"CTriggerTeleportDest*"
+	],
+	"base":
+	{
+		"windows": 0,
+		"linux": 0
+	},
+	"pev":
+	{
+		"windows": 4,
+		"linux": 4
+	}
+}

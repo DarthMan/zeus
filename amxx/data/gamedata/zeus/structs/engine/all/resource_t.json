@@ -1,0 +1,48 @@
+{
+    "resource_t":
+    [
+        {
+            "name": "szFileName",
+            "type": "char",
+            "array_size": 64
+        },
+        {
+            "name": "type",
+            "type": "int"
+        },
+        {
+            "name": "nIndex",
+            "type": "int"
+        },
+        {
+            "name": "nDownloadSize",
+            "type": "int"
+        },
+        {
+            "name": "ucFlags",
+            "type": "byte"
+        },
+        {
+            "name": "rgucMD5_hash",
+            "type": "byte",
+            "array_size": 16
+        },
+        {
+            "name": "playernum",
+            "type": "byte"
+        },
+        {
+            "name": "rguc_reserved",
+            "type": "byte",
+            "array_size": 32
+        },
+        {
+            "name": "pNext",
+            "type": "resource_t*"
+        },
+        {
+            "name": "pPrev",
+            "type": "resource_t*"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "netadr_s":
+    [
+        {
+            "name": "type",
+            "type": "int"
+        },
+        {
+            "name": "ip",
+            "type": "byte",
+            "array_size": 4
+        },
+        {
+            "name": "ipx",
+            "type": "byte",
+            "array_size": 10
+        },
+        {
+            "name": "port",
+            "type": "unsigned short"
+        }
+    ]
+}

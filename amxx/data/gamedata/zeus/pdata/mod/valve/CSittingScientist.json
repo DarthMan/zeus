@@ -1,0 +1,24 @@
+{
+    "class": "CSittingScientist",
+    "offsets":
+    {
+        "m_baseSequence":
+        {
+            "type": "int",
+            "windows": 788,
+            "linux": 808
+        },
+        "m_headTurn":
+        {
+            "type": "int",
+            "windows": 792,
+            "linux": 812
+        },
+        "m_flResponseDelay":
+        {
+            "type": "float",
+            "windows": 796,
+            "linux": 816
+        }
+    }
+}

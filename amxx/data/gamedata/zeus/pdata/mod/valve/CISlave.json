@@ -1,0 +1,43 @@
+{
+    "class": "CISlave",
+    "offsets":
+    {
+        "m_iBravery":
+        {
+            "type": "int",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "array_size": 8,
+            "windows": 724,
+            "linux": 744
+        },
+        "m_iBeams":
+        {
+            "type": "int",
+            "windows": 756,
+            "linux": 776
+        },
+        "m_flNextAttack":
+        {
+            "type": "float",
+            "windows": 760,
+            "linux": 780
+        },
+        "m_voicePitch":
+        {
+            "type": "int",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_hDead":
+        {
+            "type": "ehandle",
+            "windows": 768,
+            "linux": 788
+        }
+    }
+}

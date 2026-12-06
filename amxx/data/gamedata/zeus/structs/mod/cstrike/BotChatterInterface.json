@@ -1,0 +1,43 @@
+{
+    "BotChatterInterface":
+    [
+        {
+            "name": "m_statementList",
+            "type": "void*"
+        },
+        {
+            "name": "m_me",
+            "type": "CBasePlayer*"
+        },
+        {
+            "name": "m_seeAtLeastOneEnemy",
+            "type": "bool"
+        },
+        {
+            "name": "m_timeSinceLastRadio",
+            "type": "IntervalTimer"
+        },
+        {
+            "name": "m_bState10",
+            "type": "bool"
+        },
+        {
+            "name": "m_bState11",
+            "type": "bool"
+        },
+        {
+            "name": "m_radioSilenceIntervalIndex",
+            "type": "int"
+        },
+        {
+            "name": "m_intervalTimers",
+            "type": "IntervalTimer",
+            "array_size": 4
+        },
+        {
+            "name": "m_countdownTimers",
+            "type": "CountdownTimer",
+            "array_size": 3
+        }
+    ]
+}

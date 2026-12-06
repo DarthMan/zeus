@@ -1,0 +1,32 @@
+{
+    "class": "CChangeLevel",
+    "offsets":
+    {
+        "m_szMapName":
+        {
+            "type": "char",
+            "array_size": 32,
+            "windows": 204,
+            "linux": 224
+        },
+        "m_szLandmarkName":
+        {
+            "type": "char",
+            "array_size": 32,
+            "windows": 236,
+            "linux": 256
+        },
+        "m_changeTarget":
+        {
+            "type": "int",
+            "windows": 268,
+            "linux": 288
+        },
+        "m_changeTargetDelay":
+        {
+            "type": "float",
+            "windows": 272,
+            "linux": 292
+        }
+    }
+}

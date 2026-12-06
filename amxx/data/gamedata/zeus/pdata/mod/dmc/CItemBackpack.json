@@ -1,0 +1,36 @@
+{
+    "class": "CItemBackpack",
+    "offsets":
+    {
+        "m_iItems":
+        {
+            "type": "int",
+            "windows": 52,
+            "linux": 68
+        },
+        "ammo_shells":
+        {
+            "type": "int",
+            "windows": 56,
+            "linux": 72
+        },
+        "ammo_nails":
+        {
+            "type": "int",
+            "windows": 60,
+            "linux": 76
+        },
+        "ammo_rockets":
+        {
+            "type": "int",
+            "windows": 64,
+            "linux": 80
+        },
+        "ammo_cells":
+        {
+            "type": "int",
+            "windows": 68,
+            "linux": 84
+        }
+    }
+}

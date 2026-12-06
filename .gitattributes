@@ -1,0 +1,9 @@
+* text=auto
+
+# Preserve Unix LF line endings for gamedata, scripts, linker scripts, and CI
+amxx/data/**/*.json text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.lds text eol=lf
+*.yml text eol=lf
+

@@ -1,0 +1,36 @@
+{
+    "class": "CPathTrack",
+    "offsets":
+    {
+        "m_length":
+        {
+            "type": "float",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_altName":
+        {
+            "type": "string_t",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_pnext":
+        {
+            "type": "CPathTrack*",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_pprevious":
+        {
+            "type": "CPathTrack*",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_paltpath":
+        {
+            "type": "CPathTrack*",
+            "windows": 100,
+            "linux": 116
+        }
+    }
+}

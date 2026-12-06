@@ -1,0 +1,11 @@
+{
+	"name": "TeamID",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "const char*",
+	"indexes":
+	{
+		"windows": 42,
+		"linux": 42
+	}
+}

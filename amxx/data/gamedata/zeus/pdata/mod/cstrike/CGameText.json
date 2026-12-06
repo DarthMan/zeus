@@ -1,0 +1,12 @@
+{
+    "class": "CGameText",
+    "offsets":
+    {
+        "m_textParms":
+        {
+            "type": "hudtextparms_t",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

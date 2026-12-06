@@ -1,0 +1,29 @@
+{
+    "localnode_t":
+    [
+        {
+            "name": "vecLoc",
+            "type": "Vector"
+        },
+        {
+            "name": "offsetX",
+            "type": "int"
+        },
+        {
+            "name": "offsetY",
+            "type": "int"
+        },
+        {
+            "name": "bDepth",
+            "type": "byte"
+        },
+        {
+            "name": "fSearched",
+            "type": "BOOL"
+        },
+        {
+            "name": "nindexParent",
+            "type": "int"
+        }
+    ]
+}

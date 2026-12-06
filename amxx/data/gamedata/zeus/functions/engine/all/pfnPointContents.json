@@ -1,0 +1,12 @@
+{
+	"name": "pfnPointContents",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}

@@ -1,0 +1,150 @@
+{
+    "class": "CGrenade",
+    "offsets":
+    {
+        "m_bStartDefuse":
+        {
+            "type": "bool",
+            "windows": 384,
+            "linux": 404
+        },
+        "m_bIsC4":
+        {
+            "type": "bool",
+            "windows": 385,
+            "linux": 405
+        },
+        "m_pBombDefuser":
+        {
+            "type": "ehandle",
+            "windows": 388,
+            "linux": 408
+        },
+        "m_flDefuseCountDown":
+        {
+            "type": "float",
+            "windows": 396,
+            "linux": 416
+        },
+        "m_flC4Blow":
+        {
+            "type": "float",
+            "windows": 400,
+            "linux": 420
+        },
+        "m_flNextFreqInterval":
+        {
+            "type": "float",
+            "windows": 404,
+            "linux": 424
+        },
+        "m_flNextBeep":
+        {
+            "type": "float",
+            "windows": 408,
+            "linux": 428
+        },
+        "m_flNextFreq":
+        {
+            "type": "float",
+            "windows": 412,
+            "linux": 432
+        },
+        "m_sBeepName":
+        {
+            "type": "char*",
+            "windows": 416,
+            "linux": 436
+        },
+        "m_fAttenu":
+        {
+            "type": "float",
+            "windows": 420,
+            "linux": 440
+        },
+        "m_flNextBlink":
+        {
+            "type": "float",
+            "windows": 424,
+            "linux": 444
+        },
+        "m_fNextDefuse":
+        {
+            "type": "float",
+            "windows": 428,
+            "linux": 448
+        },
+        "m_bJustBlew":
+        {
+            "type": "bool",
+            "windows": 432,
+            "linux": 452
+        },
+        "m_iTeam":
+        {
+            "type": "int",
+            "windows": 436,
+            "linux": 456
+        },
+        "m_iCurWave":
+        {
+            "type": "int",
+            "windows": 440,
+            "linux": 460
+        },
+        "m_pentCurBombTarget":
+        {
+            "type": "edict_t*",
+            "windows": 444,
+            "linux": 464
+        },
+        "m_SGSmoke":
+        {
+            "type": "int",
+            "windows": 448,
+            "linux": 468
+        },
+        "m_angle":
+        {
+            "type": "int",
+            "windows": 452,
+            "linux": 472
+        },
+        "m_usEvent":
+        {
+            "type": "unsigned short",
+            "windows": 456,
+            "linux": 476
+        },
+        "m_bLightSmoke":
+        {
+            "type": "bool",
+            "windows": 458,
+            "linux": 478
+        },
+        "m_bDetonated":
+        {
+            "type": "bool",
+            "windows": 459,
+            "linux": 479
+        },
+        "m_vSmokeDetonate":
+        {
+            "type": "Vector",
+            "windows": 460,
+            "linux": 480
+        },
+        "m_iBounceCount":
+        {
+            "type": "int",
+            "windows": 472,
+            "linux": 492
+        },
+        "m_fRegisteredSound":
+        {
+            "type": "BOOL",
+            "windows": 476,
+            "linux": 496
+        }
+    }
+}

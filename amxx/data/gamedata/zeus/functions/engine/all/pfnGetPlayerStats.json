@@ -1,0 +1,17 @@
+{
+	"name": "pfnGetPlayerStats",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "int*"
+		},
+		{
+			"type": "int*"
+		}
+	]
+}

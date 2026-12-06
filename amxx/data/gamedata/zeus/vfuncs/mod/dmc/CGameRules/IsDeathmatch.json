@@ -1,0 +1,11 @@
+{
+	"name": "IsDeathmatch",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 7,
+		"linux": 7
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"name": "IsNetClient",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 40,
+		"linux": 40
+	}
+}

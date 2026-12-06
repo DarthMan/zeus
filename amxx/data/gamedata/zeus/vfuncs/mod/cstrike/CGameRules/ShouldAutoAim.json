@@ -1,0 +1,20 @@
+{
+	"name": "ShouldAutoAim",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "edict_t*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 18,
+		"linux": 19
+	}
+}

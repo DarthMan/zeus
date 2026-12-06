@@ -1,0 +1,11 @@
+{
+	"name": "IsCoOp",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 10,
+		"linux": 11
+	}
+}

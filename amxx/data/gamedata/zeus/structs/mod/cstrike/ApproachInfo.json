@@ -1,0 +1,25 @@
+{
+    "ApproachInfo":
+    [
+        {
+            "name": "here",
+            "type": "NavConnect"
+        },
+        {
+            "name": "prev",
+            "type": "NavConnect"
+        },
+        {
+            "name": "prevToHereHow",
+            "type": "int"
+        },
+        {
+            "name": "next",
+            "type": "NavConnect"
+        },
+        {
+            "name": "hereToNextHow",
+            "type": "int"
+        }
+    ]
+}

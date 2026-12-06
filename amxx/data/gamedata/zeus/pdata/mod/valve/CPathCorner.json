@@ -1,0 +1,12 @@
+{
+    "class": "CPathCorner",
+    "offsets":
+    {
+        "m_flWait":
+        {
+            "type": "float",
+            "windows": 84,
+            "linux": 100
+        }
+    }
+}

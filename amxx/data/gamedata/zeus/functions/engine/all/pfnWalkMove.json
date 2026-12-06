@@ -1,0 +1,20 @@
+{
+	"name": "pfnWalkMove",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

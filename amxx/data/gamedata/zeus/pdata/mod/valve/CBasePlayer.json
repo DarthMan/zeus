@@ -1,0 +1,553 @@
+{
+    "class": "CBasePlayer",
+    "offsets":
+    {
+        "m_hObserverTarget":
+        {
+            "type": "ehandle",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flNextObserverInput":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_iObserverWeapon":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_iObserverLastMode":
+        {
+            "type": "int",
+            "windows": 680,
+            "linux": 700
+        },
+        "random_seed":
+        {
+            "type": "int",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_iPlayerSound":
+        {
+            "type": "int",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_iTargetVolume":
+        {
+            "type": "int",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_iWeaponVolume":
+        {
+            "type": "int",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_iExtraSoundTypes":
+        {
+            "type": "int",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_iWeaponFlash":
+        {
+            "type": "int",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_flStopExtraSoundTime":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_flFlashLightTime":
+        {
+            "type": "float",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_iFlashBattery":
+        {
+            "type": "int",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_afButtonLast":
+        {
+            "type": "int",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_afButtonPressed":
+        {
+            "type": "int",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_afButtonReleased":
+        {
+            "type": "int",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_pentSndLast":
+        {
+            "type": "edict_t*",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_flSndRoomtype":
+        {
+            "type": "float",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_flSndRange":
+        {
+            "type": "float",
+            "windows": 740,
+            "linux": 760
+        },
+        "m_flFallVelocity":
+        {
+            "type": "float",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_rgItems":
+        {
+            "type": "int",
+            "array_size": 5,
+            "windows": 748,
+            "linux": 768
+        },
+        "m_fKnownItem":
+        {
+            "type": "int",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_fNewAmmo":
+        {
+            "type": "int",
+            "windows": 772,
+            "linux": 792
+        },
+        "m_afPhysicsFlags":
+        {
+            "type": "unsigned int",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_fNextSuicideTime":
+        {
+            "type": "float",
+            "windows": 780,
+            "linux": 800
+        },
+        "m_flTimeStepSound":
+        {
+            "type": "float",
+            "windows": 784,
+            "linux": 804
+        },
+        "m_flTimeWeaponIdle":
+        {
+            "type": "float",
+            "windows": 788,
+            "linux": 808
+        },
+        "m_flSwimTime":
+        {
+            "type": "float",
+            "windows": 792,
+            "linux": 812
+        },
+        "m_flDuckTime":
+        {
+            "type": "float",
+            "windows": 796,
+            "linux": 816
+        },
+        "m_flWallJumpTime":
+        {
+            "type": "float",
+            "windows": 800,
+            "linux": 820
+        },
+        "m_flSuitUpdate":
+        {
+            "type": "float",
+            "windows": 804,
+            "linux": 824
+        },
+        "m_rgSuitPlayList":
+        {
+            "type": "int",
+            "array_size": 4,
+            "windows": 808,
+            "linux": 828
+        },
+        "m_iSuitPlayNext":
+        {
+            "type": "int",
+            "windows": 824,
+            "linux": 844
+        },
+        "m_rgiSuitNoRepeat":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 828,
+            "linux": 848
+        },
+        "m_rgflSuitNoRepeatTime":
+        {
+            "type": "float",
+            "array_size": 32,
+            "windows": 956,
+            "linux": 976
+        },
+        "m_lastDamageAmount":
+        {
+            "type": "int",
+            "windows": 1084,
+            "linux": 1104
+        },
+        "m_tbdPrev":
+        {
+            "type": "float",
+            "windows": 1088,
+            "linux": 1108
+        },
+        "m_flgeigerRange":
+        {
+            "type": "float",
+            "windows": 1092,
+            "linux": 1112
+        },
+        "m_flgeigerDelay":
+        {
+            "type": "float",
+            "windows": 1096,
+            "linux": 1116
+        },
+        "m_igeigerRangePrev":
+        {
+            "type": "int",
+            "windows": 1100,
+            "linux": 1120
+        },
+        "m_iStepLeft":
+        {
+            "type": "int",
+            "windows": 1104,
+            "linux": 1124
+        },
+        "m_szTextureName":
+        {
+            "type": "char",
+            "array_size": 13,
+            "windows": 1108,
+            "linux": 1128
+        },
+        "m_chTextureType":
+        {
+            "type": "byte",
+            "windows": 1121,
+            "linux": 1141
+        },
+        "m_idrowndmg":
+        {
+            "type": "int",
+            "windows": 1124,
+            "linux": 1144
+        },
+        "m_idrownrestored":
+        {
+            "type": "int",
+            "windows": 1128,
+            "linux": 1148
+        },
+        "m_bitsHUDDamage":
+        {
+            "type": "int",
+            "windows": 1132,
+            "linux": 1152
+        },
+        "m_fInitHUD":
+        {
+            "type": "BOOL",
+            "windows": 1136,
+            "linux": 1156
+        },
+        "m_fGameHUDInitialized":
+        {
+            "type": "BOOL",
+            "windows": 1140,
+            "linux": 1160
+        },
+        "m_iTrain":
+        {
+            "type": "int",
+            "windows": 1144,
+            "linux": 1164
+        },
+        "m_fWeapon":
+        {
+            "type": "BOOL",
+            "windows": 1148,
+            "linux": 1168
+        },
+        "m_pTank":
+        {
+            "type": "ehandle",
+            "windows": 1152,
+            "linux": 1172
+        },
+        "m_fDeadTime":
+        {
+            "type": "float",
+            "windows": 1160,
+            "linux": 1180
+        },
+        "m_fNoPlayerSound":
+        {
+            "type": "BOOL",
+            "windows": 1164,
+            "linux": 1184
+        },
+        "m_fLongJump":
+        {
+            "type": "BOOL",
+            "windows": 1168,
+            "linux": 1188
+        },
+        "m_tSneaking":
+        {
+            "type": "float",
+            "windows": 1172,
+            "linux": 1192
+        },
+        "m_iUpdateTime":
+        {
+            "type": "int",
+            "windows": 1176,
+            "linux": 1196
+        },
+        "m_iClientHealth":
+        {
+            "type": "int",
+            "windows": 1180,
+            "linux": 1200
+        },
+        "m_iClientBattery":
+        {
+            "type": "int",
+            "windows": 1184,
+            "linux": 1204
+        },
+        "m_iHideHUD":
+        {
+            "type": "int",
+            "windows": 1188,
+            "linux": 1208
+        },
+        "m_iClientHideHUD":
+        {
+            "type": "int",
+            "windows": 1192,
+            "linux": 1212
+        },
+        "m_iFOV":
+        {
+            "type": "int",
+            "windows": 1196,
+            "linux": 1216
+        },
+        "m_iClientFOV":
+        {
+            "type": "int",
+            "windows": 1200,
+            "linux": 1220
+        },
+        "m_rgpPlayerItems":
+        {
+            "type": "CBasePlayerItem*",
+            "array_size": 6,
+            "windows": 1204,
+            "linux": 1224
+        },
+        "m_pActiveItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1228,
+            "linux": 1248
+        },
+        "m_pClientActiveItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1232,
+            "linux": 1252
+        },
+        "m_pLastItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1236,
+            "linux": 1256
+        },
+        "m_rgAmmo":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 1240,
+            "linux": 1260
+        },
+        "m_rgAmmoLast":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 1368,
+            "linux": 1388
+        },
+        "m_vecAutoAim":
+        {
+            "type": "Vector",
+            "windows": 1496,
+            "linux": 1516
+        },
+        "m_fOnTarget":
+        {
+            "type": "BOOL",
+            "windows": 1508,
+            "linux": 1528
+        },
+        "m_iDeaths":
+        {
+            "type": "int",
+            "windows": 1512,
+            "linux": 1532
+        },
+        "m_iRespawnFrames":
+        {
+            "type": "float",
+            "windows": 1516,
+            "linux": 1536
+        },
+        "m_lastx":
+        {
+            "type": "int",
+            "windows": 1520,
+            "linux": 1540
+        },
+        "m_lasty":
+        {
+            "type": "int",
+            "windows": 1524,
+            "linux": 1544
+        },
+        "m_nCustomSprayFrames":
+        {
+            "type": "int",
+            "windows": 1528,
+            "linux": 1548
+        },
+        "m_flNextDecalTime":
+        {
+            "type": "float",
+            "windows": 1532,
+            "linux": 1552
+        },
+        "m_szTeamName":
+        {
+            "type": "char",
+            "array_size": 16,
+            "windows": 1536,
+            "linux": 1556
+        },
+        "m_szAnimExtention":
+        {
+            "type": "char",
+            "array_size": 32,
+            "windows": 1552,
+            "linux": 1572
+        },
+        "m_flStartCharge":
+        {
+            "type": "float",
+            "windows": 1584,
+            "linux": 1604
+        },
+        "m_flAmmoStartCharge":
+        {
+            "type": "float",
+            "windows": 1588,
+            "linux": 1608
+        },
+        "m_flPlayAftershock":
+        {
+            "type": "float",
+            "windows": 1592,
+            "linux": 1612
+        },
+        "m_flNextAmmoBurn":
+        {
+            "type": "float",
+            "windows": 1596,
+            "linux": 1616
+        },
+        "m_izSBarState":
+        {
+            "type": "int",
+            "array_size": 4,
+            "windows": 1600,
+            "linux": 1620
+        },
+        "m_flNextSBarUpdateTime":
+        {
+            "type": "float",
+            "windows": 1616,
+            "linux": 1636
+        },
+        "m_flStatusBarDisappearDelay":
+        {
+            "type": "float",
+            "windows": 1620,
+            "linux": 1640
+        },
+        "m_SbarString0":
+        {
+            "type": "char",
+            "array_size": 128,
+            "windows": 1624,
+            "linux": 1644
+        },
+        "m_SbarString1":
+        {
+            "type": "char",
+            "array_size": 128,
+            "windows": 1752,
+            "linux": 1772
+        },
+        "m_flNextChatTime":
+        {
+            "type": "float",
+            "windows": 1880,
+            "linux": 1900
+        },
+        "m_iAutoWepSwitch":
+        {
+            "type": "int",
+            "windows": 1884,
+            "linux": 1904
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "class": "CPython",
+    "offsets":
+    {
+        "m_fInZoom":
+        {
+            "type": "BOOL",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_usFirePython":
+        {
+            "type": "unsigned short",
+            "windows": 192,
+            "linux": 208
+        }
+    }
+}

@@ -1,0 +1,499 @@
+{
+    "entvars_t":
+    [
+        {
+            "name": "classname",
+            "type": "string_t"
+        },
+        {
+            "name": "globalname",
+            "type": "string_t"
+        },
+        {
+            "name": "origin",
+            "type": "Vector"
+        },
+        {
+            "name": "oldorigin",
+            "type": "Vector"
+        },
+        {
+            "name": "velocity",
+            "type": "Vector"
+        },
+        {
+            "name": "basevelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "clbasevelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "movedir",
+            "type": "Vector"
+        },
+        {
+            "name": "angles",
+            "type": "Vector"
+        },
+        {
+            "name": "avelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "punchangle",
+            "type": "Vector"
+        },
+        {
+            "name": "v_angle",
+            "type": "Vector"
+        },
+        {
+            "name": "endpos",
+            "type": "Vector"
+        },
+        {
+            "name": "startpos",
+            "type": "Vector"
+        },
+        {
+            "name": "impacttime",
+            "type": "float"
+        },
+        {
+            "name": "starttime",
+            "type": "float"
+        },
+        {
+            "name": "fixangle",
+            "type": "int"
+        },
+        {
+            "name": "idealpitch",
+            "type": "float"
+        },
+        {
+            "name": "pitch_speed",
+            "type": "float"
+        },
+        {
+            "name": "ideal_yaw",
+            "type": "float"
+        },
+        {
+            "name": "yaw_speed",
+            "type": "float"
+        },
+        {
+            "name": "modelindex",
+            "type": "int"
+        },
+        {
+            "name": "model",
+            "type": "string_t"
+        },
+        {
+            "name": "viewmodel",
+            "type": "int"
+        },
+        {
+            "name": "weaponmodel",
+            "type": "int"
+        },
+        {
+            "name": "absmin",
+            "type": "Vector"
+        },
+        {
+            "name": "absmax",
+            "type": "Vector"
+        },
+        {
+            "name": "mins",
+            "type": "Vector"
+        },
+        {
+            "name": "maxs",
+            "type": "Vector"
+        },
+        {
+            "name": "size",
+            "type": "Vector"
+        },
+        {
+            "name": "ltime",
+            "type": "float"
+        },
+        {
+            "name": "nextthink",
+            "type": "float"
+        },
+        {
+            "name": "movetype",
+            "type": "int"
+        },
+        {
+            "name": "solid",
+            "type": "int"
+        },
+        {
+            "name": "skin",
+            "type": "int"
+        },
+        {
+            "name": "body",
+            "type": "int"
+        },
+        {
+            "name": "effects",
+            "type": "int"
+        },
+        {
+            "name": "gravity",
+            "type": "float"
+        },
+        {
+            "name": "friction",
+            "type": "float"
+        },
+        {
+            "name": "light_level",
+            "type": "int"
+        },
+        {
+            "name": "sequence",
+            "type": "int"
+        },
+        {
+            "name": "gaitsequence",
+            "type": "int"
+        },
+        {
+            "name": "frame",
+            "type": "float"
+        },
+        {
+            "name": "animtime",
+            "type": "float"
+        },
+        {
+            "name": "framerate",
+            "type": "float"
+        },
+        {
+            "name": "controller",
+            "type": "byte",
+            "size": 4
+        },
+        {
+            "name": "blending",
+            "type": "byte",
+            "size": 2
+        },
+        {
+            "name": "scale",
+            "type": "float"
+        },
+        {
+            "name": "rendermode",
+            "type": "int"
+        },
+        {
+            "name": "renderamt",
+            "type": "float"
+        },
+        {
+            "name": "rendercolor",
+            "type": "Vector"
+        },
+        {
+            "name": "renderfx",
+            "type": "int"
+        },
+        {
+            "name": "health",
+            "type": "float"
+        },
+        {
+            "name": "frags",
+            "type": "float"
+        },
+        {
+            "name": "weapons",
+            "type": "int"
+        },
+        {
+            "name": "takedamage",
+            "type": "float"
+        },
+        {
+            "name": "deadflag",
+            "type": "int"
+        },
+        {
+            "name": "view_ofs",
+            "type": "Vector"
+        },
+        {
+            "name": "button",
+            "type": "int"
+        },
+        {
+            "name": "impulse",
+            "type": "int"
+        },
+        {
+            "name": "chain",
+            "type": "edict_t*"
+        },
+        {
+            "name": "dmg_inflictor",
+            "type": "edict_t*"
+        },
+        {
+            "name": "enemy",
+            "type": "edict_t*"
+        },
+        {
+            "name": "aiment",
+            "type": "edict_t*"
+        },
+        {
+            "name": "owner",
+            "type": "edict_t*"
+        },
+        {
+            "name": "groundentity",
+            "type": "edict_t*"
+        },
+        {
+            "name": "spawnflags",
+            "type": "int"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "colormap",
+            "type": "int"
+        },
+        {
+            "name": "team",
+            "type": "int"
+        },
+        {
+            "name": "max_health",
+            "type": "float"
+        },
+        {
+            "name": "teleport_time",
+            "type": "float"
+        },
+        {
+            "name": "armortype",
+            "type": "float"
+        },
+        {
+            "name": "armorvalue",
+            "type": "float"
+        },
+        {
+            "name": "waterlevel",
+            "type": "int"
+        },
+        {
+            "name": "watertype",
+            "type": "int"
+        },
+        {
+            "name": "target",
+            "type": "string_t"
+        },
+        {
+            "name": "targetname",
+            "type": "string_t"
+        },
+        {
+            "name": "netname",
+            "type": "string_t"
+        },
+        {
+            "name": "message",
+            "type": "string_t"
+        },
+        {
+            "name": "dmg_take",
+            "type": "float"
+        },
+        {
+            "name": "dmg_save",
+            "type": "float"
+        },
+        {
+            "name": "dmg",
+            "type": "float"
+        },
+        {
+            "name": "dmgtime",
+            "type": "float"
+        },
+        {
+            "name": "noise",
+            "type": "string_t"
+        },
+        {
+            "name": "noise1",
+            "type": "string_t"
+        },
+        {
+            "name": "noise2",
+            "type": "string_t"
+        },
+        {
+            "name": "noise3",
+            "type": "string_t"
+        },
+        {
+            "name": "speed",
+            "type": "float"
+        },
+        {
+            "name": "air_finished",
+            "type": "float"
+        },
+        {
+            "name": "pain_finished",
+            "type": "float"
+        },
+        {
+            "name": "radsuit_finished",
+            "type": "float"
+        },
+        {
+            "name": "pContainingEntity",
+            "type": "edict_t*"
+        },
+        {
+            "name": "playerclass",
+            "type": "int"
+        },
+        {
+            "name": "maxspeed",
+            "type": "float"
+        },
+        {
+            "name": "fov",
+            "type": "float"
+        },
+        {
+            "name": "weaponanim",
+            "type": "int"
+        },
+        {
+            "name": "pushmsec",
+            "type": "int"
+        },
+        {
+            "name": "bInDuck",
+            "type": "int"
+        },
+        {
+            "name": "flTimeStepSound",
+            "type": "int"
+        },
+        {
+            "name": "flSwimTime",
+            "type": "int"
+        },
+        {
+            "name": "flDuckTime",
+            "type": "int"
+        },
+        {
+            "name": "iStepLeft",
+            "type": "int"
+        },
+        {
+            "name": "flFallVelocity",
+            "type": "float"
+        },
+        {
+            "name": "gamestate",
+            "type": "int"
+        },
+        {
+            "name": "oldbuttons",
+            "type": "int"
+        },
+        {
+            "name": "groupinfo",
+            "type": "int"
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        },
+        {
+            "name": "vuser1",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser2",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser3",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser4",
+            "type": "Vector"
+        },
+        {
+            "name": "euser1",
+            "type": "edict_t*"
+        },
+        {
+            "name": "euser2",
+            "type": "edict_t*"
+        },
+        {
+            "name": "euser3",
+            "type": "edict_t*"
+        },
+        {
+            "name": "euser4",
+            "type": "edict_t*"
+        }
+    ]
+}

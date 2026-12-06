@@ -1,0 +1,138 @@
+{
+    "class": "CBaseTurret",
+    "offsets":
+    {
+        "m_flMaxSpin":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_iSpin":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_pEyeGlow":
+        {
+            "type": "CSprite*",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_eyeBrightness":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_iDeployHeight":
+        {
+            "type": "int",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_iRetractHeight":
+        {
+            "type": "int",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_iMinPitch":
+        {
+            "type": "int",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_iBaseTurnRate":
+        {
+            "type": "int",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_fTurnRate":
+        {
+            "type": "float",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_iOrientation":
+        {
+            "type": "int",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_iOn":
+        {
+            "type": "int",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_fBeserk":
+        {
+            "type": "int",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_iAutoStart":
+        {
+            "type": "int",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_vecLastSight":
+        {
+            "type": "Vector",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_flLastSight":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_flMaxWait":
+        {
+            "type": "float",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_iSearchSpeed":
+        {
+            "type": "int",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_flStartYaw":
+        {
+            "type": "float",
+            "windows": 740,
+            "linux": 760
+        },
+        "m_vecCurAngles":
+        {
+            "type": "Vector",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_vecGoalAngles":
+        {
+            "type": "Vector",
+            "windows": 756,
+            "linux": 776
+        },
+        "m_flPingTime":
+        {
+            "type": "float",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_flSpinUpTime":
+        {
+            "type": "float",
+            "windows": 772,
+            "linux": 792
+        }
+    }
+}

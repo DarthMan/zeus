@@ -1,0 +1,43 @@
+{
+    "class": "CSquadMonster",
+    "offsets":
+    {
+        "m_hSquadLeader":
+        {
+            "type": "ehandle",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_hSquadMember":
+        {
+            "type": "ehandle",
+            "array_size": 4,
+            "windows": 672,
+            "linux": 692
+        },
+        "m_afSquadSlots":
+        {
+            "type": "int",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_flLastEnemySightTime":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_fEnemyEluded":
+        {
+            "type": "BOOL",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_iMySlot":
+        {
+            "type": "int",
+            "windows": 716,
+            "linux": 736
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "SpotOrderList":
+    [
+        {
+            "name": "_M_next",
+            "type": "void*"
+        },
+        {
+            "name": "_M_prev",
+            "type": "void*"
+        }
+    ]
+}

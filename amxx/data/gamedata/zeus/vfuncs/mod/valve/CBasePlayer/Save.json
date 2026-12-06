@@ -1,0 +1,17 @@
+{
+	"name": "Save",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 3,
+		"linux": 3
+	}
+}

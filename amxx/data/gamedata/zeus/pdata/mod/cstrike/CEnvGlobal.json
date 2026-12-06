@@ -1,0 +1,24 @@
+{
+    "class": "CEnvGlobal",
+    "offsets":
+    {
+        "m_globalstate":
+        {
+            "type": "string_t",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_triggermode":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_initialstate":
+        {
+            "type": "int",
+            "windows": 144,
+            "linux": 160
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+	"name": "PlayerGotWeapon",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 32,
+		"linux": 33
+	}
+}

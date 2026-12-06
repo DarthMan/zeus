@@ -1,0 +1,11 @@
+{
+	"name": "pfnCVarGetString",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

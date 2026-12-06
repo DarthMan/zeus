@@ -1,0 +1,17 @@
+{
+	"name": "pfnFindEntityByString",
+	"library": "engine",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

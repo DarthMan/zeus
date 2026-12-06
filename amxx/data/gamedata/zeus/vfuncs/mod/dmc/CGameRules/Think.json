@@ -1,0 +1,11 @@
+{
+	"name": "Think",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 1,
+		"linux": 1
+	}
+}

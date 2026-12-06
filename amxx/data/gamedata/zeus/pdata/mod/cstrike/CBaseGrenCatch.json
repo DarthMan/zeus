@@ -1,0 +1,36 @@
+{
+    "class": "CBaseGrenCatch",
+    "offsets":
+    {
+        "m_NeedGrenadeType":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "sTriggerOnGrenade":
+        {
+            "type": "string_t",
+            "windows": 140,
+            "linux": 156
+        },
+        "sDisableOnGrenade":
+        {
+            "type": "string_t",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_fSmokeTouching":
+        {
+            "type": "bool",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_fFlashTouched":
+        {
+            "type": "bool",
+            "windows": 149,
+            "linux": 165
+        }
+    }
+}

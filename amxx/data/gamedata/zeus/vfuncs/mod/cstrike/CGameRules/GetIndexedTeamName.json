@@ -1,0 +1,17 @@
+{
+	"name": "GetIndexedTeamName",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 54,
+		"linux": 55
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"name": "pfnCRC32_ProcessBuffer",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "unsigned int*"
+		},
+		{
+			"type": "void*"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "GetAccountRules",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 77,
+		"linux": 78
+	}
+}

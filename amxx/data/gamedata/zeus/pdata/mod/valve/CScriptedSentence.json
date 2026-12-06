@@ -1,0 +1,60 @@
+{
+    "class": "CScriptedSentence",
+    "offsets":
+    {
+        "m_iszSentence":
+        {
+            "type": "int",
+            "windows": 240,
+            "linux": 260
+        },
+        "m_iszEntity":
+        {
+            "type": "int",
+            "windows": 244,
+            "linux": 264
+        },
+        "m_flRadius":
+        {
+            "type": "float",
+            "windows": 248,
+            "linux": 268
+        },
+        "m_flDuration":
+        {
+            "type": "float",
+            "windows": 252,
+            "linux": 272
+        },
+        "m_flRepeat":
+        {
+            "type": "float",
+            "windows": 256,
+            "linux": 276
+        },
+        "m_flAttenuation":
+        {
+            "type": "float",
+            "windows": 260,
+            "linux": 280
+        },
+        "m_flVolume":
+        {
+            "type": "float",
+            "windows": 264,
+            "linux": 284
+        },
+        "m_active":
+        {
+            "type": "BOOL",
+            "windows": 268,
+            "linux": 288
+        },
+        "m_iszListener":
+        {
+            "type": "int",
+            "windows": 272,
+            "linux": 292
+        }
+    }
+}

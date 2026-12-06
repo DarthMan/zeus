@@ -1,0 +1,11 @@
+{
+	"name": "ImpulseCommands",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 130,
+		"linux": 130
+	}
+}

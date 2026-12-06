@@ -1,0 +1,18 @@
+{
+    "class": "CSqueak",
+    "offsets":
+    {
+        "m_fJustThrown":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_usSnarkFire":
+        {
+            "type": "unsigned short",
+            "windows": 192,
+            "linux": 208
+        }
+    }
+}

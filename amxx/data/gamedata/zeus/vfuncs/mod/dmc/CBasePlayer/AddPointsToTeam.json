@@ -1,0 +1,20 @@
+{
+	"name": "AddPointsToTeam",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "BOOL"
+		}
+	],
+	"indexes":
+	{
+		"windows": 21,
+		"linux": 21
+	}
+}

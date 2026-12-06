@@ -1,0 +1,32 @@
+{
+    "class": "CMultiSource",
+    "offsets":
+    {
+        "m_rgEntities":
+        {
+            "type": "ehandle",
+            "array_size": 32,
+            "windows": 136,
+            "linux": 152
+        },
+        "m_rgTriggered":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 392,
+            "linux": 408
+        },
+        "m_iTotal":
+        {
+            "type": "int",
+            "windows": 520,
+            "linux": 536
+        },
+        "m_globalstate":
+        {
+            "type": "string_t",
+            "windows": 524,
+            "linux": 540
+        }
+    }
+}

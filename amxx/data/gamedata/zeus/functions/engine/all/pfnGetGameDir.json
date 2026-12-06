@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetGameDir",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "char*"
+		}
+	]
+}

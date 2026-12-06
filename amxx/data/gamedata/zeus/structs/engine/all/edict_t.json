@@ -1,0 +1,43 @@
+{
+    "edict_t":
+    [
+        {
+            "name": "free",
+            "type": "qboolean"
+        },
+        {
+            "name": "serialnumber",
+            "type": "int"
+        },
+        {
+            "name": "area",
+            "type": "link_t"
+        },
+        {
+            "name": "headnode",
+            "type": "int"
+        },
+        {
+            "name": "num_leafs",
+            "type": "int"
+        },
+        {
+            "name": "leafnums",
+            "type": "short",
+            "array_size": 48
+        },
+        {
+            "name": "freetime",
+            "type": "float"
+        },
+        {
+            "name": "pvPrivateData",
+            "type": "void*"
+        },
+        {
+            "name": "v",
+            "type": "entvars_t",
+            "size": 676
+        }
+    ]
+}

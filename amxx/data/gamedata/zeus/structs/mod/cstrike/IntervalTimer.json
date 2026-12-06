@@ -1,0 +1,9 @@
+{
+    "IntervalTimer":
+    [
+        {
+            "name": "m_timestamp",
+            "type": "float"
+        }
+    ]
+}

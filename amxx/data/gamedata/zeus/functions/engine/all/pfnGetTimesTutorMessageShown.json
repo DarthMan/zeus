@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetTimesTutorMessageShown",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CTestHull",
+    "offsets":
+    {
+        "vecBadNodeOrigin":
+        {
+            "type": "Vector",
+            "windows": 628,
+            "linux": 648
+        }
+    }
+}

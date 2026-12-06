@@ -1,0 +1,42 @@
+{
+	"name": "pfnBuildSoundMsg",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "edict_t*"
+		}
+	]
+}

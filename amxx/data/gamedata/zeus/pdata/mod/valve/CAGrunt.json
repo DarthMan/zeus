@@ -1,0 +1,42 @@
+{
+    "class": "CAGrunt",
+    "offsets":
+    {
+        "m_fCanHornetAttack":
+        {
+            "type": "BOOL",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_flNextHornetAttackCheck":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flNextPainTime":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_flNextSpeakTime":
+        {
+            "type": "float",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_flNextWordTime":
+        {
+            "type": "float",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_iLastWord":
+        {
+            "type": "int",
+            "windows": 740,
+            "linux": 760
+        }
+    }
+}

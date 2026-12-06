@@ -1,0 +1,11 @@
+{
+	"name": "IsFreezePeriod",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 61,
+		"linux": 62
+	}
+}

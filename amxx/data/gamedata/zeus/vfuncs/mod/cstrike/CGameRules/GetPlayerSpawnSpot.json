@@ -1,0 +1,17 @@
+{
+	"name": "GetPlayerSpawnSpot",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 23,
+		"linux": 24
+	}
+}

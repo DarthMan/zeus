@@ -1,0 +1,24 @@
+{
+    "class": "CSG552",
+    "offsets":
+    {
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 336
+        },
+        "iShellOn":
+        {
+            "type": "int",
+            "windows": 324,
+            "linux": 340
+        },
+        "m_usFireSG552":
+        {
+            "type": "unsigned short",
+            "windows": 328,
+            "linux": 344
+        }
+    }
+}

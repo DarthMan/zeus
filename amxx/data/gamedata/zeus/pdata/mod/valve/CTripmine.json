@@ -1,0 +1,12 @@
+{
+    "class": "CTripmine",
+    "offsets":
+    {
+        "m_usTripFire":
+        {
+            "type": "unsigned short",
+            "windows": 188,
+            "linux": 204
+        }
+    }
+}

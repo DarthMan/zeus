@@ -1,0 +1,255 @@
+{
+    "entity_state_t":
+    [
+        {
+            "name": "entityType",
+            "type": "int"
+        },
+        {
+            "name": "number",
+            "type": "int"
+        },
+        {
+            "name": "msg_time",
+            "type": "float"
+        },
+        {
+            "name": "messagenum",
+            "type": "int"
+        },
+        {
+            "name": "origin",
+            "type": "Vector"
+        },
+        {
+            "name": "angles",
+            "type": "Vector"
+        },
+        {
+            "name": "modelindex",
+            "type": "int"
+        },
+        {
+            "name": "sequence",
+            "type": "int"
+        },
+        {
+            "name": "frame",
+            "type": "float"
+        },
+        {
+            "name": "colormap",
+            "type": "int"
+        },
+        {
+            "name": "skin",
+            "type": "short"
+        },
+        {
+            "name": "solid",
+            "type": "short"
+        },
+        {
+            "name": "effects",
+            "type": "int"
+        },
+        {
+            "name": "scale",
+            "type": "float"
+        },
+        {
+            "name": "eflags",
+            "type": "byte"
+        },
+        {
+            "name": "rendermode",
+            "type": "int"
+        },
+        {
+            "name": "renderamt",
+            "type": "int"
+        },
+        {
+            "name": "rendercolor",
+            "type": "color24"
+        },
+        {
+            "name": "renderfx",
+            "type": "int"
+        },
+        {
+            "name": "movetype",
+            "type": "int"
+        },
+        {
+            "name": "animtime",
+            "type": "float"
+        },
+        {
+            "name": "framerate",
+            "type": "float"
+        },
+        {
+            "name": "body",
+            "type": "int"
+        },
+        {
+            "name": "controller",
+            "type": "byte",
+            "array_size": 4
+        },
+        {
+            "name": "blending",
+            "type": "byte",
+            "array_size": 4
+        },
+        {
+            "name": "velocity",
+            "type": "Vector"
+        },
+        {
+            "name": "mins",
+            "type": "Vector"
+        },
+        {
+            "name": "maxs",
+            "type": "Vector"
+        },
+        {
+            "name": "aiment",
+            "type": "int"
+        },
+        {
+            "name": "owner",
+            "type": "int"
+        },
+        {
+            "name": "friction",
+            "type": "float"
+        },
+        {
+            "name": "gravity",
+            "type": "float"
+        },
+        {
+            "name": "team",
+            "type": "int"
+        },
+        {
+            "name": "playerclass",
+            "type": "int"
+        },
+        {
+            "name": "health",
+            "type": "int"
+        },
+        {
+            "name": "spectator",
+            "type": "qboolean"
+        },
+        {
+            "name": "weaponmodel",
+            "type": "int"
+        },
+        {
+            "name": "gaitsequence",
+            "type": "int"
+        },
+        {
+            "name": "basevelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "usehull",
+            "type": "int"
+        },
+        {
+            "name": "oldbuttons",
+            "type": "int"
+        },
+        {
+            "name": "onground",
+            "type": "int"
+        },
+        {
+            "name": "iStepLeft",
+            "type": "int"
+        },
+        {
+            "name": "flFallVelocity",
+            "type": "float"
+        },
+        {
+            "name": "fov",
+            "type": "float"
+        },
+        {
+            "name": "weaponanim",
+            "type": "int"
+        },
+        {
+            "name": "startpos",
+            "type": "Vector"
+        },
+        {
+            "name": "endpos",
+            "type": "Vector"
+        },
+        {
+            "name": "impacttime",
+            "type": "float"
+        },
+        {
+            "name": "starttime",
+            "type": "float"
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        },
+        {
+            "name": "vuser1",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser2",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser3",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser4",
+            "type": "Vector"
+        }
+    ]
+}

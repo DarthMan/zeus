@@ -1,0 +1,24 @@
+{
+    "class": "CBombGlow",
+    "offsets":
+    {
+        "m_lastTime":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_tmBeepPeriod":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_bSetModel":
+        {
+            "type": "bool",
+            "windows": 152,
+            "linux": 168
+        }
+    }
+}

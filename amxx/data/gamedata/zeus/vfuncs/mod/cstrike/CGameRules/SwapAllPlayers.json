@@ -1,0 +1,11 @@
+{
+	"name": "SwapAllPlayers",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 73,
+		"linux": 74
+	}
+}

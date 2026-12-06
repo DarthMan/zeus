@@ -1,0 +1,18 @@
+{
+    "class": "CFlockingFlyerFlock",
+    "offsets":
+    {
+        "m_cFlockSize":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flFlockRadius":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        }
+    }
+}

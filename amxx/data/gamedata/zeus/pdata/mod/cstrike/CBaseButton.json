@@ -1,0 +1,60 @@
+{
+    "class": "CBaseButton",
+    "offsets":
+    {
+        "m_fStayPushed":
+        {
+            "type": "BOOL",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_fRotating":
+        {
+            "type": "BOOL",
+            "windows": 296,
+            "linux": 316
+        },
+        "m_strChangeTarget":
+        {
+            "type": "string_t",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_ls":
+        {
+            "type": "locksound_t",
+            "windows": 304,
+            "linux": 324
+        },
+        "m_bLockedSound":
+        {
+            "type": "byte",
+            "windows": 340,
+            "linux": 360
+        },
+        "m_bLockedSentence":
+        {
+            "type": "byte",
+            "windows": 341,
+            "linux": 361
+        },
+        "m_bUnlockedSound":
+        {
+            "type": "byte",
+            "windows": 342,
+            "linux": 362
+        },
+        "m_bUnlockedSentence":
+        {
+            "type": "byte",
+            "windows": 343,
+            "linux": 363
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 344,
+            "linux": 364
+        }
+    }
+}

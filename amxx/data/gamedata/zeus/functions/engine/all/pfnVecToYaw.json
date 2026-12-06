@@ -1,0 +1,12 @@
+{
+	"name": "pfnVecToYaw",
+	"library": "engine",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}

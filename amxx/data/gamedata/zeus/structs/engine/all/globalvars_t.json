@@ -1,0 +1,129 @@
+{
+    "globalvars_t":
+    [
+        {
+            "name": "time",
+            "type": "float"
+        },
+        {
+            "name": "frametime",
+            "type": "float"
+        },
+        {
+            "name": "force_retouch",
+            "type": "float"
+        },
+        {
+            "name": "mapname",
+            "type": "string_t"
+        },
+        {
+            "name": "startspot",
+            "type": "string_t"
+        },
+        {
+            "name": "deathmatch_",
+            "type": "float"
+        },
+        {
+            "name": "coop_",
+            "type": "float"
+        },
+        {
+            "name": "teamplay",
+            "type": "float"
+        },
+        {
+            "name": "serverflags",
+            "type": "float"
+        },
+        {
+            "name": "found_secrets",
+            "type": "float"
+        },
+        {
+            "name": "v_forward",
+            "type": "Vector"
+        },
+        {
+            "name": "v_up",
+            "type": "Vector"
+        },
+        {
+            "name": "v_right",
+            "type": "Vector"
+        },
+        {
+            "name": "trace_allsolid",
+            "type": "float"
+        },
+        {
+            "name": "trace_startsolid",
+            "type": "float"
+        },
+        {
+            "name": "trace_fraction",
+            "type": "float"
+        },
+        {
+            "name": "trace_endpos",
+            "type": "Vector"
+        },
+        {
+            "name": "trace_plane_normal",
+            "type": "Vector"
+        },
+        {
+            "name": "trace_plane_dist",
+            "type": "float"
+        },
+        {
+            "name": "trace_ent",
+            "type": "edict_t*"
+        },
+        {
+            "name": "trace_inopen",
+            "type": "float"
+        },
+        {
+            "name": "trace_inwater",
+            "type": "float"
+        },
+        {
+            "name": "trace_hitgroup",
+            "type": "int"
+        },
+        {
+            "name": "trace_flags",
+            "type": "int"
+        },
+        {
+            "name": "msg_entity",
+            "type": "int"
+        },
+        {
+            "name": "cdAudioTrack",
+            "type": "int"
+        },
+        {
+            "name": "maxClients",
+            "type": "int"
+        },
+        {
+            "name": "maxEntities",
+            "type": "int"
+        },
+        {
+            "name": "pStringBase",
+            "type": "const char*"
+        },
+        {
+            "name": "pSaveData",
+            "type": "void*"
+        },
+        {
+            "name": "vecLandmarkOffset",
+            "type": "Vector"
+        }
+    ]
+}

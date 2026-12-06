@@ -1,0 +1,13 @@
+{
+    "PostureContext":
+    [
+        {
+            "name": "isRunning",
+            "type": "bool"
+        },
+        {
+            "name": "isCrouching",
+            "type": "bool"
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "WeaponInfoStruct":
+    [
+        {
+            "name": "id",
+            "type": "int"
+        },
+        {
+            "name": "cost",
+            "type": "int"
+        },
+        {
+            "name": "clipCost",
+            "type": "int"
+        },
+        {
+            "name": "buyClipSize",
+            "type": "int"
+        },
+        {
+            "name": "gunClipSize",
+            "type": "int"
+        },
+        {
+            "name": "maxRounds",
+            "type": "int"
+        },
+        {
+            "name": "ammoType",
+            "type": "int"
+        },
+        {
+            "name": "entityName",
+            "type": "const char*"
+        }
+    ]
+}

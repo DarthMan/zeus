@@ -1,0 +1,29 @@
+{
+    "ENTITYTABLE":
+    [
+        {
+            "name": "id",
+            "type": "int"
+        },
+        {
+            "name": "pent",
+            "type": "edict_t*"
+        },
+        {
+            "name": "location",
+            "type": "int"
+        },
+        {
+            "name": "size",
+            "type": "int"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "classname",
+            "type": "string_t"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+	"name": "IsBot",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 81,
+		"linux": 81
+	}
+}

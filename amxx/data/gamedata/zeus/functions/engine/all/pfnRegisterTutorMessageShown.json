@@ -1,0 +1,11 @@
+{
+	"name": "pfnRegisterTutorMessageShown",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

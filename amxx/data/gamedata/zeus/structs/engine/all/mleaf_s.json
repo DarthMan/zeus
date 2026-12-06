@@ -1,0 +1,47 @@
+{
+    "mleaf_s":
+    [
+        {
+            "name": "contents",
+            "type": "int"
+        },
+        {
+            "name": "visframe",
+            "type": "int"
+        },
+        {
+            "name": "minmaxs",
+            "type": "short",
+            "array_size": 6
+        },
+        {
+            "name": "parent",
+            "type": "mnode_t*"
+        },
+        {
+            "name": "compressed_vis",
+            "type": "void*"
+        },
+        {
+            "name": "efrags",
+            "type": "void*"
+        },
+        {
+            "name": "firstmarksurface",
+            "type": "void*"
+        },
+        {
+            "name": "nummarksurfaces",
+            "type": "int"
+        },
+        {
+            "name": "key",
+            "type": "int"
+        },
+        {
+            "name": "ambient_sound_level",
+            "type": "byte",
+            "array_size": 4
+        }
+    ]
+}

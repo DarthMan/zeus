@@ -1,0 +1,78 @@
+{
+    "class": "CHGrunt",
+    "offsets":
+    {
+        "m_flNextGrenadeCheck":
+        {
+            "type": "float",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_flNextPainTime":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flLastEnemySightTime":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_vecTossVelocity":
+        {
+            "type": "Vector",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_fThrowGrenade":
+        {
+            "type": "BOOL",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_fStanding":
+        {
+            "type": "BOOL",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_fFirstEncounter":
+        {
+            "type": "BOOL",
+            "windows": 752,
+            "linux": 772
+        },
+        "m_cClipSize":
+        {
+            "type": "int",
+            "windows": 756,
+            "linux": 776
+        },
+        "m_voicePitch":
+        {
+            "type": "int",
+            "windows": 760,
+            "linux": 780
+        },
+        "m_iBrassShell":
+        {
+            "type": "int",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_iShotgunShell":
+        {
+            "type": "int",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_iSentence":
+        {
+            "type": "int",
+            "windows": 772,
+            "linux": 792
+        }
+    }
+}

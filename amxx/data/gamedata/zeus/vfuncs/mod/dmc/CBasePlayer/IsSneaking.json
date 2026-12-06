@@ -1,0 +1,11 @@
+{
+	"name": "IsSneaking",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 33,
+		"linux": 33
+	}
+}

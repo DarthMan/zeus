@@ -1,0 +1,17 @@
+{
+	"name": "ItemShouldRespawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 39,
+		"linux": 40
+	}
+}

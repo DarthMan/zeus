@@ -1,0 +1,13 @@
+{
+    "link_t":
+    [
+        {
+            "name": "prev",
+            "type": "link_t*"
+        },
+        {
+            "name": "next",
+            "type": "link_t*"
+        }
+    ]
+}

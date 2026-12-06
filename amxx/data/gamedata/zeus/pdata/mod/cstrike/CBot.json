@@ -1,0 +1,91 @@
+{
+    "class": "CBot",
+    "offsets":
+    {
+        "m_profile":
+        {
+            "type": "class_pointer",
+            "windows": 2492,
+            "linux": 2512
+        },
+        "m_id":
+        {
+            "type": "unsigned int",
+            "windows": 2496,
+            "linux": 2516
+        },
+        "m_flNextBotThink":
+        {
+            "type": "float",
+            "windows": 2500,
+            "linux": 2520
+        },
+        "m_flNextFullBotThink":
+        {
+            "type": "float",
+            "windows": 2504,
+            "linux": 2524
+        },
+        "m_flPreviousCommandTime":
+        {
+            "type": "float",
+            "windows": 2508,
+            "linux": 2528
+        },
+        "m_isRunning":
+        {
+            "type": "bool",
+            "windows": 2512,
+            "linux": 2532
+        },
+        "m_isCrouching":
+        {
+            "type": "bool",
+            "windows": 2513,
+            "linux": 2533
+        },
+        "m_forwardSpeed":
+        {
+            "type": "float",
+            "windows": 2516,
+            "linux": 2536
+        },
+        "m_strafeSpeed":
+        {
+            "type": "float",
+            "windows": 2520,
+            "linux": 2540
+        },
+        "m_verticalSpeed":
+        {
+            "type": "float",
+            "windows": 2524,
+            "linux": 2544
+        },
+        "m_buttonFlags":
+        {
+            "type": "unsigned short",
+            "windows": 2528,
+            "linux": 2548
+        },
+        "m_jumpTimestamp":
+        {
+            "type": "float",
+            "windows": 2532,
+            "linux": 2552
+        },
+        "m_postureStack":
+        {
+            "type": "PostureContext",
+            "array_size": 8,
+            "windows": 2536,
+            "linux": 2556
+        },
+        "m_postureStackIndex":
+        {
+            "type": "int",
+            "windows": 2552,
+            "linux": 2572
+        }
+    }
+}

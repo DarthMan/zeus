@@ -1,0 +1,641 @@
+{
+    "enginefuncs_t":
+    [
+        {
+            "name": "pfnPrecacheModel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPrecacheSound",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetModel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnModelIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnModelFrames",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetSize",
+            "type": "void*"
+        },
+        {
+            "name": "pfnChangeLevel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetSpawnParms",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSaveSpawnParms",
+            "type": "void*"
+        },
+        {
+            "name": "pfnVecToYaw",
+            "type": "void*"
+        },
+        {
+            "name": "pfnVecToAngles",
+            "type": "void*"
+        },
+        {
+            "name": "pfnMoveToOrigin",
+            "type": "void*"
+        },
+        {
+            "name": "pfnChangeYaw",
+            "type": "void*"
+        },
+        {
+            "name": "pfnChangePitch",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFindEntityByString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetEntityIllum",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFindEntityInSphere",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFindClientInPVS",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEntitiesInPVS",
+            "type": "void*"
+        },
+        {
+            "name": "pfnMakeVectors",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAngleVectors",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateEntity",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRemoveEntity",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateNamedEntity",
+            "type": "void*"
+        },
+        {
+            "name": "pfnMakeStatic",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEntIsOnFloor",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDropToFloor",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWalkMove",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetOrigin",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEmitSound",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEmitAmbientSound",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceLine",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceToss",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceMonsterHull",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceHull",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceModel",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceTexture",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTraceSphere",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetAimVector",
+            "type": "void*"
+        },
+        {
+            "name": "pfnServerCommand",
+            "type": "void*"
+        },
+        {
+            "name": "pfnServerExecute",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientCommand",
+            "type": "void*"
+        },
+        {
+            "name": "pfnParticleEffect",
+            "type": "void*"
+        },
+        {
+            "name": "pfnLightStyle",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDecalIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPointContents",
+            "type": "void*"
+        },
+        {
+            "name": "pfnMessageBegin",
+            "type": "void*"
+        },
+        {
+            "name": "pfnMessageEnd",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteByte",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteChar",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteShort",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteLong",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteAngle",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteCoord",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnWriteEntity",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarRegister",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarGetFloat",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarGetString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarSetFloat",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarSetString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAlertMessage",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEngineFprintf",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPvAllocEntPrivateData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPvEntPrivateData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFreeEntPrivateData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSzFromIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAllocString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetVarsOfEnt",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPEntityOfEntOffset",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEntOffsetOfPEntity",
+            "type": "void*"
+        },
+        {
+            "name": "pfnIndexOfEdict",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPEntityOfEntIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFindEntityByVars",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetModelPtr",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRegUserMsg",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAnimationAutomove",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetBonePosition",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFunctionFromName",
+            "type": "void*"
+        },
+        {
+            "name": "pfnNameForFunction",
+            "type": "void*"
+        },
+        {
+            "name": "pfnClientPrintf",
+            "type": "void*"
+        },
+        {
+            "name": "pfnServerPrint",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCmd_Args",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCmd_Argv",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCmd_Argc",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetAttachment",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCRC32_Init",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCRC32_ProcessBuffer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCRC32_ProcessByte",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCRC32_Final",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRandomLong",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRandomFloat",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetView",
+            "type": "void*"
+        },
+        {
+            "name": "pfnTime",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCrosshairAngle",
+            "type": "void*"
+        },
+        {
+            "name": "pfnLoadFileForMe",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFreeFile",
+            "type": "void*"
+        },
+        {
+            "name": "pfnEndSection",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCompareFileTime",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetGameDir",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCvar_RegisterVariable",
+            "type": "void*"
+        },
+        {
+            "name": "pfnFadeClientVolume",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetClientMaxspeed",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateFakeClient",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRunPlayerMove",
+            "type": "void*"
+        },
+        {
+            "name": "pfnNumberOfEntities",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetInfoKeyBuffer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnInfoKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetClientKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnIsMapValid",
+            "type": "void*"
+        },
+        {
+            "name": "pfnStaticDecal",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPrecacheGeneric",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPlayerUserId",
+            "type": "void*"
+        },
+        {
+            "name": "pfnBuildSoundMsg",
+            "type": "void*"
+        },
+        {
+            "name": "pfnIsDedicatedServer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCVarGetPointer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPlayerWONId",
+            "type": "void*"
+        },
+        {
+            "name": "pfnInfo_RemoveKey",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPhysicsKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetPhysicsKeyValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPhysicsInfoString",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPrecacheEvent",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPlaybackEvent",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetFatPVS",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetFatPAS",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCheckVisibility",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaSetField",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaUnsetField",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaAddEncoder",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetCurrentPlayer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCanSkipPlayer",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaFindField",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaSetFieldByIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnDeltaUnsetFieldByIndex",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSetGroupMask",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCreateInstancedBaseline",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCvar_DirectSet",
+            "type": "void*"
+        },
+        {
+            "name": "pfnForceUnmodified",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPlayerStats",
+            "type": "void*"
+        },
+        {
+            "name": "pfnAddServerCommand",
+            "type": "void*"
+        },
+        {
+            "name": "pfnVoice_GetClientListening",
+            "type": "void*"
+        },
+        {
+            "name": "pfnVoice_SetClientListening",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetPlayerAuthId",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSequenceGet",
+            "type": "void*"
+        },
+        {
+            "name": "pfnSequencePickSentence",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetFileSize",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetApproxWavePlayLen",
+            "type": "void*"
+        },
+        {
+            "name": "pfnIsCareerMatch",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetLocalizedStringLength",
+            "type": "void*"
+        },
+        {
+            "name": "pfnRegisterTutorMessageShown",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGetTimesTutorMessageShown",
+            "type": "void*"
+        },
+        {
+            "name": "ProcessTutorMessageDecayBuffer",
+            "type": "void*"
+        },
+        {
+            "name": "ConstructTutorMessageDecayBuffer",
+            "type": "void*"
+        },
+        {
+            "name": "ResetTutorMessageDecayData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnQueryClientCvarValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnQueryClientCvarValue2",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCheckParm",
+            "type": "void*"
+        },
+        {
+            "name": "pfnPEntityOfEntIndexAllEntities",
+            "type": "void*"
+        }
+    ]
+}

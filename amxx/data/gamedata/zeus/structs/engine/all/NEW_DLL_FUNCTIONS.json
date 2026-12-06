@@ -1,0 +1,25 @@
+{
+    "NEW_DLL_FUNCTIONS":
+    [
+        {
+            "name": "pfnOnFreeEntPrivateData",
+            "type": "void*"
+        },
+        {
+            "name": "pfnGameShutdown",
+            "type": "void*"
+        },
+        {
+            "name": "pfnShouldCollide",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCvarValue",
+            "type": "void*"
+        },
+        {
+            "name": "pfnCvarValue2",
+            "type": "void*"
+        }
+    ]
+}

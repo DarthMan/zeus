@@ -1,0 +1,18 @@
+{
+    "class": "CWeaponCycler",
+    "offsets":
+    {
+        "m_iszModel":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_iModel":
+        {
+            "type": "int",
+            "windows": 192,
+            "linux": 208
+        }
+    }
+}

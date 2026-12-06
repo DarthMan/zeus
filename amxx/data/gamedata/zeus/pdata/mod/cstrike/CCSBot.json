@@ -1,0 +1,971 @@
+{
+    "class": "CCSBot",
+    "offsets":
+    {
+        "m_name":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 2556,
+            "linux": 2576
+        },
+        "m_combatRange":
+        {
+            "type": "float",
+            "windows": 2620,
+            "linux": 2640
+        },
+        "m_isRogue":
+        {
+            "type": "bool",
+            "windows": 2624,
+            "linux": 2644
+        },
+        "m_rogueTimer":
+        {
+            "type": "class_value",
+            "windows": 2628,
+            "linux": 2648
+        },
+        "m_morale":
+        {
+            "type": "int",
+            "windows": 2636,
+            "linux": 2656
+        },
+        "m_diedLastRound":
+        {
+            "type": "bool",
+            "windows": 2640,
+            "linux": 2660
+        },
+        "m_safeTime":
+        {
+            "type": "float",
+            "windows": 2644,
+            "linux": 2664
+        },
+        "m_wasSafe":
+        {
+            "type": "bool",
+            "windows": 2648,
+            "linux": 2668
+        },
+        "m_blindMoveDir":
+        {
+            "type": "int",
+            "windows": 2652,
+            "linux": 2672
+        },
+        "m_blindFire":
+        {
+            "type": "bool",
+            "windows": 2656,
+            "linux": 2676
+        },
+        "m_surpriseDelay":
+        {
+            "type": "float",
+            "windows": 2660,
+            "linux": 2680
+        },
+        "m_surpriseTimestamp":
+        {
+            "type": "float",
+            "windows": 2664,
+            "linux": 2684
+        },
+        "m_isFollowing":
+        {
+            "type": "bool",
+            "windows": 2668,
+            "linux": 2688
+        },
+        "m_leader":
+        {
+            "type": "ehandle",
+            "windows": 2672,
+            "linux": 2692
+        },
+        "m_followTimestamp":
+        {
+            "type": "float",
+            "windows": 2680,
+            "linux": 2700
+        },
+        "m_allowAutoFollowTime":
+        {
+            "type": "float",
+            "windows": 2684,
+            "linux": 2704
+        },
+        "m_hurryTimer":
+        {
+            "type": "class_value",
+            "windows": 2688,
+            "linux": 2708
+        },
+        "m_idleState":
+        {
+            "type": "class_value",
+            "windows": 2696,
+            "linux": 2716
+        },
+        "m_huntState":
+        {
+            "type": "class_value",
+            "windows": 2700,
+            "linux": 2720
+        },
+        "m_attackState":
+        {
+            "type": "class_value",
+            "windows": 2708,
+            "linux": 2728
+        },
+        "m_investigateNoiseState":
+        {
+            "type": "class_value",
+            "windows": 2768,
+            "linux": 2788
+        },
+        "m_buyState":
+        {
+            "type": "class_value",
+            "windows": 2784,
+            "linux": 2804
+        },
+        "m_moveToState":
+        {
+            "type": "class_value",
+            "windows": 2812,
+            "linux": 2832
+        },
+        "m_fetchBombState":
+        {
+            "type": "class_value",
+            "windows": 2836,
+            "linux": 2856
+        },
+        "m_plantBombState":
+        {
+            "type": "class_value",
+            "windows": 2840,
+            "linux": 2860
+        },
+        "m_defuseBombState":
+        {
+            "type": "class_value",
+            "windows": 2844,
+            "linux": 2864
+        },
+        "m_hideState":
+        {
+            "type": "class_value",
+            "windows": 2848,
+            "linux": 2868
+        },
+        "m_escapeFromBombState":
+        {
+            "type": "class_value",
+            "windows": 2912,
+            "linux": 2932
+        },
+        "m_followState":
+        {
+            "type": "class_value",
+            "windows": 2916,
+            "linux": 2936
+        },
+        "m_useEntityState":
+        {
+            "type": "class_value",
+            "windows": 2992,
+            "linux": 3012
+        },
+        "m_state":
+        {
+            "type": "class_pointer",
+            "windows": 3004,
+            "linux": 3024
+        },
+        "m_stateTimestamp":
+        {
+            "type": "float",
+            "windows": 3008,
+            "linux": 3028
+        },
+        "m_isAttacking":
+        {
+            "type": "bool",
+            "windows": 3012,
+            "linux": 3032
+        },
+        "m_task":
+        {
+            "type": "int",
+            "windows": 3016,
+            "linux": 3036
+        },
+        "m_taskEntity":
+        {
+            "type": "ehandle",
+            "windows": 3020,
+            "linux": 3040
+        },
+        "m_goalPosition":
+        {
+            "type": "Vector",
+            "windows": 3028,
+            "linux": 3048
+        },
+        "m_goalEntity":
+        {
+            "type": "ehandle",
+            "windows": 3040,
+            "linux": 3060
+        },
+        "m_currentArea":
+        {
+            "type": "class_pointer",
+            "windows": 3048,
+            "linux": 3068
+        },
+        "m_lastKnownArea":
+        {
+            "type": "class_pointer",
+            "windows": 3052,
+            "linux": 3072
+        },
+        "m_avoid":
+        {
+            "type": "ehandle",
+            "windows": 3056,
+            "linux": 3076
+        },
+        "m_avoidTimestamp":
+        {
+            "type": "float",
+            "windows": 3064,
+            "linux": 3084
+        },
+        "m_isJumpCrouching":
+        {
+            "type": "bool",
+            "windows": 3068,
+            "linux": 3088
+        },
+        "m_isJumpCrouched":
+        {
+            "type": "bool",
+            "windows": 3069,
+            "linux": 3089
+        },
+        "m_jumpCrouchTimestamp":
+        {
+            "type": "float",
+            "windows": 3072,
+            "linux": 3092
+        },
+        "m_path":
+        {
+            "type": "class_value",
+            "windows": 3076,
+            "linux": 3096
+        },
+        "m_pathLength":
+        {
+            "type": "int",
+            "windows": 9220,
+            "linux": 9240
+        },
+        "m_pathIndex":
+        {
+            "type": "int",
+            "windows": 9224,
+            "linux": 9244
+        },
+        "m_areaEnteredTimestamp":
+        {
+            "type": "float",
+            "windows": 9228,
+            "linux": 9248
+        },
+        "m_repathTimer":
+        {
+            "type": "class_value",
+            "windows": 9232,
+            "linux": 9252
+        },
+        "m_avoidFriendTimer":
+        {
+            "type": "class_value",
+            "windows": 9240,
+            "linux": 9260
+        },
+        "m_isFriendInTheWay":
+        {
+            "type": "bool",
+            "windows": 9248,
+            "linux": 9268
+        },
+        "m_politeTimer":
+        {
+            "type": "class_value",
+            "windows": 9252,
+            "linux": 9272
+        },
+        "m_isWaitingBehindFriend":
+        {
+            "type": "bool",
+            "windows": 9260,
+            "linux": 9280
+        },
+        "m_pathLadderState":
+        {
+            "type": "int",
+            "windows": 9264,
+            "linux": 9284
+        },
+        "m_pathLadderFaceIn":
+        {
+            "type": "bool",
+            "windows": 9268,
+            "linux": 9288
+        },
+        "m_pathLadder":
+        {
+            "type": "class_pointer",
+            "windows": 9272,
+            "linux": 9292
+        },
+        "m_pathLadderDismountDir":
+        {
+            "type": "int",
+            "windows": 9276,
+            "linux": 9296
+        },
+        "m_pathLadderDismountTimestamp":
+        {
+            "type": "float",
+            "windows": 9280,
+            "linux": 9300
+        },
+        "m_pathLadderEnd":
+        {
+            "type": "float",
+            "windows": 9284,
+            "linux": 9304
+        },
+        "m_pathLadderTimestamp":
+        {
+            "type": "float",
+            "windows": 9288,
+            "linux": 9308
+        },
+        "m_mustRunTimer":
+        {
+            "type": "class_value",
+            "windows": 9292,
+            "linux": 9312
+        },
+        "m_gameState":
+        {
+            "type": "class_value",
+            "windows": 9300,
+            "linux": 9320
+        },
+        "m_hostageEscortCount":
+        {
+            "type": "byte",
+            "windows": 9648,
+            "linux": 9668
+        },
+        "m_hostageEscortCountTimestamp":
+        {
+            "type": "float",
+            "windows": 9652,
+            "linux": 9672
+        },
+        "m_isWaitingForHostage":
+        {
+            "type": "bool",
+            "windows": 9656,
+            "linux": 9676
+        },
+        "m_inhibitWaitingForHostageTimer":
+        {
+            "type": "class_value",
+            "windows": 9660,
+            "linux": 9680
+        },
+        "m_waitForHostageTimer":
+        {
+            "type": "class_value",
+            "windows": 9668,
+            "linux": 9688
+        },
+        "m_noisePosition":
+        {
+            "type": "Vector",
+            "windows": 9676,
+            "linux": 9696
+        },
+        "m_noiseTimestamp":
+        {
+            "type": "float",
+            "windows": 9688,
+            "linux": 9708
+        },
+        "m_noiseArea":
+        {
+            "type": "class_pointer",
+            "windows": 9692,
+            "linux": 9712
+        },
+        "m_noiseCheckTimestamp":
+        {
+            "type": "float",
+            "windows": 9696,
+            "linux": 9716
+        },
+        "m_noisePriority":
+        {
+            "type": "int",
+            "windows": 9700,
+            "linux": 9720
+        },
+        "m_isNoiseTravelRangeChecked":
+        {
+            "type": "bool",
+            "windows": 9704,
+            "linux": 9724
+        },
+        "m_lookAroundStateTimestamp":
+        {
+            "type": "float",
+            "windows": 9708,
+            "linux": 9728
+        },
+        "m_lookAheadAngle":
+        {
+            "type": "float",
+            "windows": 9712,
+            "linux": 9732
+        },
+        "m_forwardAngle":
+        {
+            "type": "float",
+            "windows": 9716,
+            "linux": 9736
+        },
+        "m_inhibitLookAroundTimestamp":
+        {
+            "type": "float",
+            "windows": 9720,
+            "linux": 9740
+        },
+        "m_lookAtSpotState":
+        {
+            "type": "int",
+            "windows": 9724,
+            "linux": 9744
+        },
+        "m_lookAtSpot":
+        {
+            "type": "Vector",
+            "windows": 9728,
+            "linux": 9748
+        },
+        "m_lookAtSpotPriority":
+        {
+            "type": "int",
+            "windows": 9740,
+            "linux": 9760
+        },
+        "m_lookAtSpotDuration":
+        {
+            "type": "float",
+            "windows": 9744,
+            "linux": 9764
+        },
+        "m_lookAtSpotTimestamp":
+        {
+            "type": "float",
+            "windows": 9748,
+            "linux": 9768
+        },
+        "m_lookAtSpotAngleTolerance":
+        {
+            "type": "float",
+            "windows": 9752,
+            "linux": 9772
+        },
+        "m_lookAtSpotClearIfClose":
+        {
+            "type": "bool",
+            "windows": 9756,
+            "linux": 9776
+        },
+        "m_lookAtDesc":
+        {
+            "type": "const char*",
+            "windows": 9760,
+            "linux": 9780
+        },
+        "m_peripheralTimestamp":
+        {
+            "type": "float",
+            "windows": 9764,
+            "linux": 9784
+        },
+        "m_approachPoint":
+        {
+            "type": "Vector",
+            "array_size": 16,
+            "windows": 9768,
+            "linux": 9788
+        },
+        "m_approachPointCount":
+        {
+            "type": "byte",
+            "windows": 9960,
+            "linux": 9980
+        },
+        "m_approachPointViewPosition":
+        {
+            "type": "Vector",
+            "windows": 9964,
+            "linux": 9984
+        },
+        "m_isWaitingToTossGrenade":
+        {
+            "type": "bool",
+            "windows": 9976,
+            "linux": 9996
+        },
+        "m_tossGrenadeTimer":
+        {
+            "type": "class_value",
+            "windows": 9980,
+            "linux": 10000
+        },
+        "m_spotEncounter":
+        {
+            "type": "class_pointer",
+            "windows": 9988,
+            "linux": 10008
+        },
+        "m_spotCheckTimestamp":
+        {
+            "type": "float",
+            "windows": 9992,
+            "linux": 10012
+        },
+        "m_checkedHidingSpot":
+        {
+            "type": "HidingSpotCheckInfo",
+            "array_size": 64,
+            "windows": 9996,
+            "linux": 10016
+        },
+        "m_checkedHidingSpotCount":
+        {
+            "type": "int",
+            "windows": 10508,
+            "linux": 10528
+        },
+        "m_lookPitch":
+        {
+            "type": "float",
+            "windows": 10512,
+            "linux": 10532
+        },
+        "m_lookPitchVel":
+        {
+            "type": "float",
+            "windows": 10516,
+            "linux": 10536
+        },
+        "m_lookYaw":
+        {
+            "type": "float",
+            "windows": 10520,
+            "linux": 10540
+        },
+        "m_lookYawVel":
+        {
+            "type": "float",
+            "windows": 10524,
+            "linux": 10544
+        },
+        "m_eyePos":
+        {
+            "type": "Vector",
+            "windows": 10528,
+            "linux": 10548
+        },
+        "m_aimOffset":
+        {
+            "type": "Vector",
+            "windows": 10540,
+            "linux": 10560
+        },
+        "m_aimOffsetGoal":
+        {
+            "type": "Vector",
+            "windows": 10552,
+            "linux": 10572
+        },
+        "m_aimOffsetTimestamp":
+        {
+            "type": "float",
+            "windows": 10564,
+            "linux": 10584
+        },
+        "m_aimSpreadTimestamp":
+        {
+            "type": "float",
+            "windows": 10568,
+            "linux": 10588
+        },
+        "m_aimSpot":
+        {
+            "type": "Vector",
+            "windows": 10572,
+            "linux": 10592
+        },
+        "m_disposition":
+        {
+            "type": "int",
+            "windows": 10584,
+            "linux": 10604
+        },
+        "m_ignoreEnemiesTimer":
+        {
+            "type": "class_value",
+            "windows": 10588,
+            "linux": 10608
+        },
+        "m_enemy":
+        {
+            "type": "ehandle",
+            "windows": 10596,
+            "linux": 10616
+        },
+        "m_isEnemyVisible":
+        {
+            "type": "bool",
+            "windows": 10604,
+            "linux": 10624
+        },
+        "m_visibleEnemyParts":
+        {
+            "type": "byte",
+            "windows": 10605,
+            "linux": 10625
+        },
+        "m_lastEnemyPosition":
+        {
+            "type": "Vector",
+            "windows": 10608,
+            "linux": 10628
+        },
+        "m_lastSawEnemyTimestamp":
+        {
+            "type": "float",
+            "windows": 10620,
+            "linux": 10640
+        },
+        "m_firstSawEnemyTimestamp":
+        {
+            "type": "float",
+            "windows": 10624,
+            "linux": 10644
+        },
+        "m_currentEnemyAcquireTimestamp":
+        {
+            "type": "float",
+            "windows": 10628,
+            "linux": 10648
+        },
+        "m_enemyDeathTimestamp":
+        {
+            "type": "float",
+            "windows": 10632,
+            "linux": 10652
+        },
+        "m_isLastEnemyDead":
+        {
+            "type": "bool",
+            "windows": 10636,
+            "linux": 10656
+        },
+        "m_nearbyEnemyCount":
+        {
+            "type": "int",
+            "windows": 10640,
+            "linux": 10660
+        },
+        "m_enemyPlace":
+        {
+            "type": "unsigned int",
+            "windows": 10644,
+            "linux": 10664
+        },
+        "m_watchInfo":
+        {
+            "type": "class_value",
+            "windows": 10648,
+            "linux": 10668
+        },
+        "m_bomber":
+        {
+            "type": "ehandle",
+            "windows": 10904,
+            "linux": 10924
+        },
+        "m_nearbyFriendCount":
+        {
+            "type": "int",
+            "windows": 10912,
+            "linux": 10932
+        },
+        "m_closestVisibleFriend":
+        {
+            "type": "ehandle",
+            "windows": 10916,
+            "linux": 10936
+        },
+        "m_closestVisibleHumanFriend":
+        {
+            "type": "ehandle",
+            "windows": 10924,
+            "linux": 10944
+        },
+        "m_attacker":
+        {
+            "type": "class_pointer",
+            "windows": 10932,
+            "linux": 10952
+        },
+        "m_attackedTimestamp":
+        {
+            "type": "float",
+            "windows": 10936,
+            "linux": 10956
+        },
+        "m_lastVictimID":
+        {
+            "type": "int",
+            "windows": 10940,
+            "linux": 10960
+        },
+        "m_isAimingAtEnemy":
+        {
+            "type": "bool",
+            "windows": 10944,
+            "linux": 10964
+        },
+        "m_isRapidFiring":
+        {
+            "type": "bool",
+            "windows": 10945,
+            "linux": 10965
+        },
+        "m_equipTimer":
+        {
+            "type": "class_value",
+            "windows": 10948,
+            "linux": 10968
+        },
+        "m_fireWeaponTimestamp":
+        {
+            "type": "float",
+            "windows": 10952,
+            "linux": 10972
+        },
+        "m_enemyQueue":
+        {
+            "type": "ReactionState",
+            "array_size": 20,
+            "windows": 10956,
+            "linux": 10976
+        },
+        "m_enemyQueueIndex":
+        {
+            "type": "byte",
+            "windows": 11196,
+            "linux": 11216
+        },
+        "m_enemyQueueCount":
+        {
+            "type": "byte",
+            "windows": 11197,
+            "linux": 11217
+        },
+        "m_enemyQueueAttendIndex":
+        {
+            "type": "byte",
+            "windows": 11198,
+            "linux": 11218
+        },
+        "m_isStuck":
+        {
+            "type": "bool",
+            "windows": 11199,
+            "linux": 11219
+        },
+        "m_stuckTimestamp":
+        {
+            "type": "float",
+            "windows": 11200,
+            "linux": 11220
+        },
+        "m_stuckSpot":
+        {
+            "type": "Vector",
+            "windows": 11204,
+            "linux": 11224
+        },
+        "m_wiggleDirection":
+        {
+            "type": "int",
+            "windows": 11216,
+            "linux": 11236
+        },
+        "m_wiggleTimestamp":
+        {
+            "type": "float",
+            "windows": 11220,
+            "linux": 11240
+        },
+        "m_stuckJumpTimestamp":
+        {
+            "type": "float",
+            "windows": 11224,
+            "linux": 11244
+        },
+        "m_avgVel":
+        {
+            "type": "float",
+            "array_size": 5,
+            "windows": 11228,
+            "linux": 11248
+        },
+        "m_avgVelIndex":
+        {
+            "type": "int",
+            "windows": 11248,
+            "linux": 11268
+        },
+        "m_avgVelCount":
+        {
+            "type": "int",
+            "windows": 11252,
+            "linux": 11272
+        },
+        "m_lastOrigin":
+        {
+            "type": "Vector",
+            "windows": 11256,
+            "linux": 11276
+        },
+        "m_lastRadioCommand":
+        {
+            "type": "int",
+            "windows": 11268,
+            "linux": 11288
+        },
+        "m_lastRadioRecievedTimestamp":
+        {
+            "type": "float",
+            "windows": 11272,
+            "linux": 11292
+        },
+        "m_lastRadioSentTimestamp":
+        {
+            "type": "float",
+            "windows": 11276,
+            "linux": 11296
+        },
+        "m_radioSubject":
+        {
+            "type": "ehandle",
+            "windows": 11280,
+            "linux": 11300
+        },
+        "m_radioPosition":
+        {
+            "type": "Vector",
+            "windows": 11288,
+            "linux": 11308
+        },
+        "m_voiceFeedbackStartTimestamp":
+        {
+            "type": "float",
+            "windows": 11300,
+            "linux": 11320
+        },
+        "m_voiceFeedbackEndTimestamp":
+        {
+            "type": "float",
+            "windows": 11304,
+            "linux": 11324
+        },
+        "m_chatter":
+        {
+            "type": "BotChatterInterface",
+            "windows": 11308,
+            "linux": 11328
+        },
+        "m_navNodeList":
+        {
+            "type": "class_pointer",
+            "windows": 11372,
+            "linux": 11392
+        },
+        "m_currentNode":
+        {
+            "type": "class_pointer",
+            "windows": 11376,
+            "linux": 11396
+        },
+        "m_generationDir":
+        {
+            "type": "int",
+            "windows": 11380,
+            "linux": 11400
+        },
+        "m_analyzeIter":
+        {
+            "type": "class_value",
+            "windows": 11384,
+            "linux": 11404
+        },
+        "m_processMode":
+        {
+            "type": "int",
+            "windows": 11388,
+            "linux": 11408
+        },
+        "m_mumbleTimer":
+        {
+            "type": "class_value",
+            "windows": 11392,
+            "linux": 11412
+        },
+        "m_booTimer":
+        {
+            "type": "class_value",
+            "windows": 11400,
+            "linux": 11420
+        },
+        "m_relocateTimer":
+        {
+            "type": "class_value",
+            "windows": 11408,
+            "linux": 11428
+        }
+    }
+}

@@ -1,0 +1,153 @@
+{
+    "int":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value"
+    },
+    "unsigned int":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value",
+        "unsigned": true
+    },
+    "float":
+    {
+        "baseType": "float",
+        "size": 4,
+        "pass": "value"
+    },
+    "float*":
+    {
+        "baseType": "float",
+        "pass": "pointer",
+        "array_dynamic": true
+    },
+    "short":
+    {
+        "baseType": "integer",
+        "size": 2,
+        "pass": "value"
+    },
+    "unsigned short":
+    {
+        "baseType": "integer",
+        "size": 2,
+        "pass": "value",
+        "unsigned": true
+    },
+    "bool":
+    {
+        "baseType": "integer",
+        "size": 1,
+        "pass": "value",
+        "is_boolean": true
+    },
+    "BOOL":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value",
+        "is_boolean": true
+    },
+    "qboolean":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value",
+        "is_boolean": true
+    },
+    "char":
+    {
+        "baseType": "string",
+        "size": 1,
+        "pass": "value"
+    },
+    "char*":
+    {
+        "baseType": "string",
+        "size": 4,
+        "pass": "value"
+    },
+    "const char*":
+    {
+        "baseType": "string",
+        "size": 4,
+        "pass": "value"
+    },
+    "Vector":
+    {
+        "baseType": "float",
+        "size": 12,
+        "elements": 3,
+        "pass": "value",
+        "handler": "VectorHandler",
+        "is_complex_struct_windows": true
+    },
+    "Vector&":
+    {
+        "baseType": "float",
+        "size": 4,
+        "elements": 3,
+        "pass": "reference",
+        "is_complex_struct_windows": true
+    },
+    "Vector*":
+    {
+        "baseType": "float",
+        "size": 4,
+        "elements": 3,
+        "pass": "pointer",
+        "is_complex_struct_windows": true
+    },
+    "Vector2D":
+    {
+        "baseType": "float",
+        "size": 8,
+        "elements": 2,
+        "pass": "value",
+        "handler": "VectorHandler",
+        "is_complex_struct_windows": true
+    },
+    "string_t":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value",
+        "handler": "StringTHandler"
+    },
+    "ehandle":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "value",
+        "handler": "EhandleHandler"
+    },
+    "class":
+    {
+        "baseType": "class",
+        "size": 4,
+        "pass": "value"
+    },
+    "byte":
+    {
+        "baseType": "integer",
+        "size": 1,
+        "pass": "value",
+        "unsigned": true
+    },
+    "void*":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "pass": "pointer",
+        "unsigned": true
+    },
+    "void":
+    {
+        "baseType": "void",
+        "size": 0,
+        "pass": "value"
+    }
+}

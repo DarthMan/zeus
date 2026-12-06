@@ -1,0 +1,11 @@
+{
+	"name": "IsBombPlanted",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "bool",
+	"indexes":
+	{
+		"windows": 82,
+		"linux": 83
+	}
+}

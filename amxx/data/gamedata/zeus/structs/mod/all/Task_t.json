@@ -1,0 +1,13 @@
+{
+    "Task_t":
+    [
+        {
+            "name": "iTask",
+            "type": "int"
+        },
+        {
+            "name": "flData",
+            "type": "float"
+        }
+    ]
+}

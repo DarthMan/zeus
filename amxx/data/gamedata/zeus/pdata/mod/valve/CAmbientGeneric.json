@@ -1,0 +1,30 @@
+{
+    "class": "CAmbientGeneric",
+    "offsets":
+    {
+        "m_flAttenuation":
+        {
+            "type": "float",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_dpv":
+        {
+            "type": "dynpitchvol_t",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_fActive":
+        {
+            "type": "BOOL",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_fLooping":
+        {
+            "type": "BOOL",
+            "windows": 192,
+            "linux": 208
+        }
+    }
+}

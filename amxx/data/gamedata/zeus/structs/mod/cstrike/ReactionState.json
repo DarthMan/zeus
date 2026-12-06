@@ -1,0 +1,21 @@
+{
+    "ReactionState":
+    [
+        {
+            "name": "player",
+            "type": "edict_t*"
+        },
+        {
+            "name": "player_serial",
+            "type": "int"
+        },
+        {
+            "name": "isReloading",
+            "type": "bool"
+        },
+        {
+            "name": "isProtectedByShield",
+            "type": "bool"
+        }
+    ]
+}

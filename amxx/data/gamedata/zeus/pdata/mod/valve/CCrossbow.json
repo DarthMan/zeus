@@ -1,0 +1,24 @@
+{
+    "class": "CCrossbow",
+    "offsets":
+    {
+        "m_fInZoom":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_usCrossbow":
+        {
+            "type": "unsigned short",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_usCrossbow2":
+        {
+            "type": "unsigned short",
+            "windows": 194,
+            "linux": 210
+        }
+    }
+}

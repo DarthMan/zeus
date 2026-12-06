@@ -1,0 +1,17 @@
+{
+	"name": "GetAutoaimVector",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "Vector",
+	"arguments":
+	[
+		{
+			"type": "float"
+		}
+	],
+	"indexes":
+	{
+		"windows": 85,
+		"linux": 85
+	}
+}

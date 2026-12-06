@@ -1,0 +1,17 @@
+{
+	"name": "UpdateGameMode",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 15,
+		"linux": 16
+	}
+}

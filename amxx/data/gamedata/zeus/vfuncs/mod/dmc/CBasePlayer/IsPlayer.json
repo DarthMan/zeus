@@ -1,0 +1,11 @@
+{
+	"name": "IsPlayer",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 39,
+		"linux": 39
+	}
+}

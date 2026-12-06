@@ -1,0 +1,18 @@
+{
+	"name": "pfnFindEntityInSphere",
+	"library": "engine",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float"
+		}
+	]
+}

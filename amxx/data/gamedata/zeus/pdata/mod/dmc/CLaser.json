@@ -1,0 +1,24 @@
+{
+    "class": "CLaser",
+    "offsets":
+    {
+        "m_pSprite":
+        {
+            "type": "CBaseEntity*",
+            "windows": 48,
+            "linux": 64
+        },
+        "m_iszSpriteName":
+        {
+            "type": "string_t",
+            "windows": 52,
+            "linux": 68
+        },
+        "m_firePosition":
+        {
+            "type": "Vector",
+            "windows": 56,
+            "linux": 72
+        }
+    }
+}

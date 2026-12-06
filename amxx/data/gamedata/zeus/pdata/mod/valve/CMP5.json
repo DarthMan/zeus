@@ -1,0 +1,30 @@
+{
+    "class": "CMP5",
+    "offsets":
+    {
+        "m_flNextAnimTime":
+        {
+            "type": "float",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_usMP5":
+        {
+            "type": "unsigned short",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_usMP52":
+        {
+            "type": "unsigned short",
+            "windows": 198,
+            "linux": 214
+        }
+    }
+}

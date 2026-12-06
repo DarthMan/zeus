@@ -1,0 +1,65 @@
+{
+    "skilldata_t":
+    [
+        {
+            "name": "iSkillLevel",
+            "type": "int"
+        },
+        {
+            "name": "plrDmg9MM",
+            "type": "float"
+        },
+        {
+            "name": "plrDmg357",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgMP5",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgM203Grenade",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgBuckshot",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrossbowClient",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgRPG",
+            "type": "float"
+        },
+        {
+            "name": "monDmg9MM",
+            "type": "float"
+        },
+        {
+            "name": "monDmgMP5",
+            "type": "float"
+        },
+        {
+            "name": "monDmg12MM",
+            "type": "float"
+        },
+        {
+            "name": "suitchargerCapacity",
+            "type": "float"
+        },
+        {
+            "name": "batteryCapacity",
+            "type": "float"
+        },
+        {
+            "name": "healthchargerCapacity",
+            "type": "float"
+        },
+        {
+            "name": "healthkitCapacity",
+            "type": "float"
+        }
+    ]
+}

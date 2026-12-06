@@ -1,0 +1,14 @@
+{
+	"name": "pfnEngineFprintf",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

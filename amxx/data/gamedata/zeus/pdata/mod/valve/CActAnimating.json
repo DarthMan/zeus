@@ -1,0 +1,12 @@
+{
+    "class": "CActAnimating",
+    "offsets":
+    {
+        "m_Activity":
+        {
+            "type": "int",
+            "windows": 112,
+            "linux": 128
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CXenTree",
+    "offsets":
+    {
+        "m_pTrigger":
+        {
+            "type": "CXenTreeTrigger*",
+            "windows": 116,
+            "linux": 132
+        }
+    }
+}

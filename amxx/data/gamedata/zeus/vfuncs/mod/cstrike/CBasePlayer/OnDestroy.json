@@ -1,0 +1,11 @@
+{
+	"name": "OnDestroy",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 32,
+		"linux": 32
+	}
+}

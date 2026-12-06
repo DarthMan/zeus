@@ -1,0 +1,171 @@
+import os
+import sys
+
+# ============================================================================
+# COMPILER DETECTION
+# ============================================================================
+# Zeus is a 32-bit GoldSrc/AMXX module: automatically force x86 MSVC on Windows
+# so running configure.py from Git Bash, PowerShell, or plain CMD works without vcvars32.
+if os.name == 'nt':
+    compiler = builder.DetectCxx(target_arch='x86')
+else:
+    compiler = builder.DetectCxx()
+
+# ----------------------------------------------------------------------------
+# 1. WINDOWS (MSVC)
+# ----------------------------------------------------------------------------
+if compiler.like('msvc'):
+    compiler.cxxflags += ['/MT', '/EHsc', '/W3', '/std:c++20']
+    
+    compiler.defines += [
+        '_WIN32', 
+        '__WIN32__', 
+        'WIN32', 
+        'NDEBUG', 
+        '_WINDOWS', 
+        '_USRDLL',
+        'ZEUS_GENERATED_BUILD',
+        'HAVE_STDINT_H'
+    ]
+    
+    # Link the Windows User32 library for the Clipboard API
+    compiler.linkflags += ['user32.lib']
+
+# ----------------------------------------------------------------------------
+# 2. LINUX (WSL GCC / CLANG)
+# ----------------------------------------------------------------------------
+elif compiler.like('gcc') or compiler.like('clang'):
+    # -m32: Force 32-bit compilation (Required for AMXX)
+    # -fPIC: Position Independent Code (Required for Linux shared objects)
+    # -pthread: Enable threading support required by C++20 and legacy wrappers
+    compiler.cxxflags += ['-m32', '-std=c++20', '-fPIC', '-fno-rtti', '-pthread']
+    
+    # C-specific flags (for lcom.c)
+    compiler.cflags += ['-m32', '-fPIC']
+    
+    compiler.defines += [
+        'LINUX', 
+        'NDEBUG', 
+        'ZEUS_GENERATED_BUILD',
+        'HAVE_STDINT_H'
+    ]
+    
+    # Bundle the C++ standard lib statically AND link the required Linux system libraries
+    compiler.linkflags += [
+        '-m32', 
+        '-shared', 
+        '-static-libgcc', 
+        '-static-libstdc++',
+        '-pthread',  
+        '-lm',       
+        '-ldl'       
+    ]
+
+    # The lcom.c Symbol Wrapping Trick for Legacy GLIBC Compatibility
+    compiler.linkflags += [
+        '-Wl,--wrap=__isoc23_sscanf',
+        '-Wl,--wrap=__isoc23_strtol',
+        '-Wl,--wrap=__isoc99_vsscanf',
+        '-Wl,--wrap=__isoc23_vsscanf',
+        '-Wl,--wrap=stat',
+        '-Wl,--wrap=dlopen',
+        '-Wl,--wrap=dlclose',
+        '-Wl,--wrap=dlsym',
+        '-Wl,--wrap=dladdr',
+        '-Wl,--wrap=__isoc23_strtoull',
+        '-Wl,--wrap=fstat',
+        '-Wl,--wrap=pthread_join',
+        '-Wl,--wrap=pthread_cond_destroy',
+        '-Wl,--wrap=dlerror',
+        '-Wl,--wrap=pthread_mutexattr_destroy',
+        '-Wl,--wrap=pthread_setspecific',
+        '-Wl,--wrap=pthread_cond_signal',
+        '-Wl,--wrap=pthread_cond_timedwait',
+        '-Wl,--wrap=pthread_once',
+        '-Wl,--wrap=pthread_create',
+        '-Wl,--wrap=log',
+        '-Wl,--wrap=pthread_cond_init',
+        '-Wl,--wrap=pthread_mutexattr_init',
+        '-Wl,--wrap=pthread_key_create',
+        '-Wl,--wrap=pthread_key_delete',
+        '-Wl,--wrap=pthread_getspecific',
+        '-Wl,--wrap=pthread_cond_wait',
+        '-Wl,--wrap=pthread_mutexattr_settype',
+        '-Wl,--wrap=fcntl',
+        '-Wl,--wrap=pthread_cond_broadcast',
+        '-Wl,--wrap=pthread_mutex_trylock',
+        '-Wl,--wrap=pow',
+        '-Wl,--wrap=lstat64',
+        '-Wl,--wrap=fstat64',
+        '-Wl,--wrap=clock_gettime',
+        '-Wl,--wrap=lstat'
+    ]
+
+# ============================================================================
+# ENVIRONMENT VARIABLE EXTRACTION
+# ============================================================================
+path_hlsdk = os.environ.get('HLSDK')
+if not path_hlsdk:
+    sys.exit("ERROR: Missing 'HLSDK' Environment Variable.")
+
+path_metamod = os.environ.get('METAMOD')
+if not path_metamod:
+    sys.exit("ERROR: Missing 'METAMOD' Environment Variable.")
+
+path_amxx = os.environ.get('AMXX')
+if not path_amxx:
+    sys.exit("ERROR: Missing 'AMXX' Environment Variable.")
+
+# ============================================================================
+# INCLUDE DIRECTORIES 
+# ============================================================================
+compiler.includes += [
+    # Dynamic, cross-platform root pathing (before external SDKs so bundled resdk/amxxsdk take precedence)
+    builder.sourcePath,
+    os.path.join(builder.sourcePath, 'utils'),
+    os.path.join(builder.sourcePath, 'utils', 'asm'),
+    os.path.join(builder.sourcePath, 'resdk'),
+    os.path.join(builder.sourcePath, 'amxxsdk'),
+
+    path_amxx,
+    os.path.join(path_amxx, 'public'),
+    os.path.join(path_metamod, 'metamod'),
+    os.path.join(path_hlsdk, 'common'),
+    os.path.join(path_hlsdk, 'engine'),
+    os.path.join(path_hlsdk, 'dlls'),
+    os.path.join(path_hlsdk, 'pm_shared'),
+    os.path.join(path_hlsdk, 'public'),
+]
+
+# ============================================================================
+# SOURCE FILES 
+# ============================================================================
+# Dynamically append _i386 for Linux builds to satisfy AMXX/Metamod requirements
+if compiler.like('gcc') or compiler.like('clang'):
+    zeus_module = compiler.Library('zeus_amxx_i386')
+else:
+    zeus_module = compiler.Library('zeus_amxx')
+
+zeus_module.sources += [
+    'zeus.cpp', 
+    'lcom.c',             
+    'utils/ZeusEnvironment.cpp',
+    'utils/ZeusFunctionManager.cpp',
+    'utils/ZeusJit.cpp',
+	'utils/ZeusJson.cpp',
+    'utils/ZeusLogger.cpp',
+    'utils/ZeusNatives.cpp',
+    'utils/ZeusPatcher.cpp',
+    'utils/ZeusPath.cpp',
+    'utils/ZeusPrivateData.cpp',
+    'utils/ZeusStructManager.cpp',
+	'utils/ZeusTraceManager.cpp',
+	'utils/ZeusTraceHull.cpp',
+    'utils/ZeusTypeParser.cpp',
+    'utils/ZeusUtils.cpp',
+    'utils/ZeusVectorHandler.cpp',
+    'amxxsdk/amxxmodule.cpp',
+    'utils/asm/asm.cpp'
+]
+
+builder.Add(zeus_module)

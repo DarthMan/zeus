@@ -1,0 +1,19 @@
+{
+	"name": "pfnTraceTexture",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}

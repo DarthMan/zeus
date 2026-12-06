@@ -1,0 +1,18 @@
+{
+    "class": "CMapInfo",
+    "offsets":
+    {
+        "m_iBuyingStatus":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flBombRadius":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

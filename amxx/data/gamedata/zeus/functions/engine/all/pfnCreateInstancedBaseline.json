@@ -1,0 +1,14 @@
+{
+	"name": "pfnCreateInstancedBaseline",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "entity_state_t*"
+		}
+	]
+}

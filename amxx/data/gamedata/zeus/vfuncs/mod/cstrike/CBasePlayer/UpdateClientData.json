@@ -1,0 +1,11 @@
+{
+	"name": "UpdateClientData",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 82,
+		"linux": 82
+	}
+}

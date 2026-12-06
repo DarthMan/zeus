@@ -1,0 +1,11 @@
+{
+	"name": "ResetMaxSpeed",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 69,
+		"linux": 69
+	}
+}

@@ -1,0 +1,22 @@
+{
+    "mstudioevent_t":
+    [
+        {
+            "name": "frame",
+            "type": "int"
+        },
+        {
+            "name": "event",
+            "type": "int"
+        },
+        {
+            "name": "type",
+            "type": "int"
+        },
+        {
+            "name": "options",
+            "type": "char",
+            "array_size": 64
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "class": "CGauss",
+    "offsets":
+    {
+        "m_iBalls":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_iGlow":
+        {
+            "type": "int",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_iBeam":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_iSoundState":
+        {
+            "type": "int",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_fPrimaryFire":
+        {
+            "type": "BOOL",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_usGaussFire":
+        {
+            "type": "unsigned short",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_usGaussSpin":
+        {
+            "type": "unsigned short",
+            "windows": 210,
+            "linux": 226
+        }
+    }
+}

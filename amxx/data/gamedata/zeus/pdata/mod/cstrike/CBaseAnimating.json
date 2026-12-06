@@ -1,0 +1,36 @@
+{
+    "class": "CBaseAnimating",
+    "offsets":
+    {
+        "m_flFrameRate":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_flGroundSpeed":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_flLastEventCheck":
+        {
+            "type": "float",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_fSequenceFinished":
+        {
+            "type": "BOOL",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_fSequenceLoops":
+        {
+            "type": "BOOL",
+            "windows": 160,
+            "linux": 176
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "class": "CScientist",
+    "offsets":
+    {
+        "m_painTime":
+        {
+            "type": "float",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_healTime":
+        {
+            "type": "float",
+            "windows": 780,
+            "linux": 800
+        },
+        "m_fearTime":
+        {
+            "type": "float",
+            "windows": 784,
+            "linux": 804
+        }
+    }
+}

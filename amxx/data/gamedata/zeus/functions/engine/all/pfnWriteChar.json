@@ -1,0 +1,11 @@
+{
+	"name": "pfnWriteChar",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

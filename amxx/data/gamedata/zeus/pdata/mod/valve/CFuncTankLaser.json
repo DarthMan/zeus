@@ -1,0 +1,18 @@
+{
+    "class": "CFuncTankLaser",
+    "offsets":
+    {
+        "m_pLaser":
+        {
+            "type": "CLaser*",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_laserTime":
+        {
+            "type": "float",
+            "windows": 216,
+            "linux": 232
+        }
+    }
+}

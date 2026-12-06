@@ -1,0 +1,30 @@
+{
+    "class": "CGib",
+    "offsets":
+    {
+        "m_bloodColor":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_cBloodDecals":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_material":
+        {
+            "type": "int",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_lifeTime":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        }
+    }
+}

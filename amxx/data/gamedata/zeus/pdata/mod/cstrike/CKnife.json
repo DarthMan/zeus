@@ -1,0 +1,18 @@
+{
+    "class": "CKnife",
+    "offsets":
+    {
+        "m_trHit":
+        {
+            "type": "TraceResult",
+            "windows": 320,
+            "linux": 336
+        },
+        "m_usKnife":
+        {
+            "type": "unsigned short",
+            "windows": 376,
+            "linux": 392
+        }
+    }
+}

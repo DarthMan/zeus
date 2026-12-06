@@ -1,0 +1,17 @@
+{
+	"name": "VecItemRespawnSpot",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "Vector",
+	"arguments":
+	[
+		{
+			"type": "CItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 41,
+		"linux": 42
+	}
+}

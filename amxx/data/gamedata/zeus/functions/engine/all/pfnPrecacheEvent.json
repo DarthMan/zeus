@@ -1,0 +1,14 @@
+{
+	"name": "pfnPrecacheEvent",
+	"library": "engine",
+	"return_type": "unsigned short",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

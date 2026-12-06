@@ -1,0 +1,11 @@
+{
+	"name": "CheckWinConditions",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 66,
+		"linux": 67
+	}
+}

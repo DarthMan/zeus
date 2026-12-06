@@ -1,0 +1,14 @@
+{
+	"name": "pfnDeltaUnsetFieldByIndex",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

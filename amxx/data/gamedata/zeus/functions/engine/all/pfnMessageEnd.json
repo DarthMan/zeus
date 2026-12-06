@@ -1,0 +1,5 @@
+{
+	"name": "pfnMessageEnd",
+	"library": "engine",
+	"return_type": "void"
+}

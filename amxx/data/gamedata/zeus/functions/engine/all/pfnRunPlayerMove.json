@@ -1,0 +1,33 @@
+{
+	"name": "pfnRunPlayerMove",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "unsigned short"
+		},
+		{
+			"type": "byte"
+		},
+		{
+			"type": "byte"
+		}
+	]
+}

@@ -1,0 +1,93 @@
+{
+    "weapon_data_t":
+    [
+        {
+            "name": "m_iId",
+            "type": "int"
+        },
+        {
+            "name": "m_iClip",
+            "type": "int"
+        },
+        {
+            "name": "m_flNextPrimaryAttack",
+            "type": "float"
+        },
+        {
+            "name": "m_flNextSecondaryAttack",
+            "type": "float"
+        },
+        {
+            "name": "m_flTimeWeaponIdle",
+            "type": "float"
+        },
+        {
+            "name": "m_fInReload",
+            "type": "int"
+        },
+        {
+            "name": "m_fInSpecialReload",
+            "type": "int"
+        },
+        {
+            "name": "m_flNextReload",
+            "type": "float"
+        },
+        {
+            "name": "m_flPumpTime",
+            "type": "float"
+        },
+        {
+            "name": "m_fReloadTime",
+            "type": "float"
+        },
+        {
+            "name": "m_fAimedDamage",
+            "type": "float"
+        },
+        {
+            "name": "m_fNextAimBonus",
+            "type": "float"
+        },
+        {
+            "name": "m_fInZoom",
+            "type": "int"
+        },
+        {
+            "name": "m_iWeaponState",
+            "type": "int"
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        }
+    ]
+}

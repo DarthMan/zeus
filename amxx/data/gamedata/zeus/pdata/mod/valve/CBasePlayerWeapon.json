@@ -1,0 +1,102 @@
+{
+    "class": "CBasePlayerWeapon",
+    "offsets":
+    {
+        "m_iPlayEmptySound":
+        {
+            "type": "int",
+            "windows": 124,
+            "linux": 140
+        },
+        "m_fFireOnEmpty":
+        {
+            "type": "int",
+            "windows": 128,
+            "linux": 144
+        },
+        "m_flPumpTime":
+        {
+            "type": "float",
+            "windows": 132,
+            "linux": 148
+        },
+        "m_fInSpecialReload":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flNextPrimaryAttack":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_flNextSecondaryAttack":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_flTimeWeaponIdle":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_iPrimaryAmmoType":
+        {
+            "type": "int",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_iSecondaryAmmoType":
+        {
+            "type": "int",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_iClip":
+        {
+            "type": "int",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_iClientClip":
+        {
+            "type": "int",
+            "windows": 164,
+            "linux": 180
+        },
+        "m_iClientWeaponState":
+        {
+            "type": "int",
+            "windows": 168,
+            "linux": 184
+        },
+        "m_fInReload":
+        {
+            "type": "int",
+            "windows": 172,
+            "linux": 188
+        },
+        "m_iDefaultAmmo":
+        {
+            "type": "int",
+            "windows": 176,
+            "linux": 192
+        },
+        "m_flPrevPrimaryAttack":
+        {
+            "type": "float",
+            "windows": 180,
+            "linux": 196
+        },
+        "m_flLastFireTime":
+        {
+            "type": "float",
+            "windows": 184,
+            "linux": 200
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+	"name": "pfnCvar_RegisterVariable",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "cvar_t*"
+		}
+	]
+}

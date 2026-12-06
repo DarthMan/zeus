@@ -1,0 +1,65 @@
+{
+    "msurface_t":
+    [
+        {
+            "name": "visframe",
+            "type": "int"
+        },
+        {
+            "name": "dlightframe",
+            "type": "int"
+        },
+        {
+            "name": "dlightbits",
+            "type": "int"
+        },
+        {
+            "name": "plane",
+            "type": "mplane_t*"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "firstedge",
+            "type": "int"
+        },
+        {
+            "name": "numedges",
+            "type": "int"
+        },
+        {
+            "name": "cachespots",
+            "type": "int",
+            "array_size": 4
+        },
+        {
+            "name": "texturemins",
+            "type": "short",
+            "array_size": 2
+        },
+        {
+            "name": "extents",
+            "type": "short",
+            "array_size": 2
+        },
+        {
+            "name": "texinfo",
+            "type": "void*"
+        },
+        {
+            "name": "styles",
+            "type": "byte",
+            "array_size": 4
+        },
+        {
+            "name": "samples",
+            "type": "color24*"
+        },
+        {
+            "name": "pdecals",
+            "type": "decal_t*"
+        }
+    ]
+}

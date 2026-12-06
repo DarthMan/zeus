@@ -1,0 +1,45 @@
+{
+    "TraceResult":
+    [
+        {
+            "name": "fAllSolid",
+            "type": "int"
+        },
+        {
+            "name": "fStartSolid",
+            "type": "int"
+        },
+        {
+            "name": "fInOpen",
+            "type": "int"
+        },
+        {
+            "name": "fInWater",
+            "type": "int"
+        },
+        {
+            "name": "flFraction",
+            "type": "float"
+        },
+        {
+            "name": "vecEndPos",
+            "type": "Vector"
+        },
+        {
+            "name": "flPlaneDist",
+            "type": "float"
+        },
+        {
+            "name": "vecPlaneNormal",
+            "type": "Vector"
+        },
+        {
+            "name": "pHit",
+            "type": "edict_t*"
+        },
+        {
+            "name": "iHitgroup",
+            "type": "int"
+        }
+    ]
+}

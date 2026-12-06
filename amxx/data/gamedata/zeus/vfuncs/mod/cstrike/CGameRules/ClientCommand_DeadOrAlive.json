@@ -1,0 +1,20 @@
+{
+	"name": "ClientCommand_DeadOrAlive",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "const char*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 25,
+		"linux": 26
+	}
+}

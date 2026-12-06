@@ -1,0 +1,110 @@
+{
+    "movevars_s":
+    [
+        {
+            "name": "gravity",
+            "type": "float"
+        },
+        {
+            "name": "stopspeed",
+            "type": "float"
+        },
+        {
+            "name": "maxspeed",
+            "type": "float"
+        },
+        {
+            "name": "spectatormaxspeed",
+            "type": "float"
+        },
+        {
+            "name": "accelerate",
+            "type": "float"
+        },
+        {
+            "name": "airaccelerate",
+            "type": "float"
+        },
+        {
+            "name": "wateraccelerate",
+            "type": "float"
+        },
+        {
+            "name": "friction",
+            "type": "float"
+        },
+        {
+            "name": "edgefriction",
+            "type": "float"
+        },
+        {
+            "name": "waterfriction",
+            "type": "float"
+        },
+        {
+            "name": "entgravity",
+            "type": "float"
+        },
+        {
+            "name": "bounce",
+            "type": "float"
+        },
+        {
+            "name": "stepsize",
+            "type": "float"
+        },
+        {
+            "name": "maxvelocity",
+            "type": "float"
+        },
+        {
+            "name": "zmax",
+            "type": "float"
+        },
+        {
+            "name": "waveHeight",
+            "type": "float"
+        },
+        {
+            "name": "footsteps",
+            "type": "qboolean"
+        },
+        {
+            "name": "skyName",
+            "type": "char",
+            "array_size": 32
+        },
+        {
+            "name": "rollangle",
+            "type": "float"
+        },
+        {
+            "name": "rollspeed",
+            "type": "float"
+        },
+        {
+            "name": "skycolor_r",
+            "type": "float"
+        },
+        {
+            "name": "skycolor_g",
+            "type": "float"
+        },
+        {
+            "name": "skycolor_b",
+            "type": "float"
+        },
+        {
+            "name": "skyvec_x",
+            "type": "float"
+        },
+        {
+            "name": "skyvec_y",
+            "type": "float"
+        },
+        {
+            "name": "skyvec_z",
+            "type": "float"
+        }
+    ]
+}

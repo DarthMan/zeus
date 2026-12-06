@@ -1,0 +1,11 @@
+{
+	"name": "IsTeamplay",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 9,
+		"linux": 10
+	}
+}

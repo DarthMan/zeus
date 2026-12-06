@@ -1,0 +1,11 @@
+{
+	"name": "pfnSzFromIndex",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

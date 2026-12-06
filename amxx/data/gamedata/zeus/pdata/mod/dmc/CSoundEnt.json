@@ -1,0 +1,37 @@
+{
+    "class": "CSoundEnt",
+    "offsets":
+    {
+        "m_iFreeSound":
+        {
+            "type": "int",
+            "windows": 48,
+            "linux": 64
+        },
+        "m_iActiveSound":
+        {
+            "type": "int",
+            "windows": 52,
+            "linux": 68
+        },
+        "m_cLastActiveSounds":
+        {
+            "type": "int",
+            "windows": 56,
+            "linux": 72
+        },
+        "m_fShowReport":
+        {
+            "type": "int",
+            "windows": 60,
+            "linux": 76
+        },
+        "m_SoundPool":
+        {
+            "type": "CSound",
+            "array_size": 64,
+            "windows": 64,
+            "linux": 80
+        }
+    }
+}

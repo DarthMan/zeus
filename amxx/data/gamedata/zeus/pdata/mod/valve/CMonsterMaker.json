@@ -1,0 +1,48 @@
+{
+    "class": "CMonsterMaker",
+    "offsets":
+    {
+        "m_iszMonsterClassname":
+        {
+            "type": "string_t",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_cNumMonsters":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_cLiveChildren":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_iMaxLiveChildren":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_flGround":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_fActive":
+        {
+            "type": "BOOL",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_fFadeChildren":
+        {
+            "type": "BOOL",
+            "windows": 688,
+            "linux": 708
+        }
+    }
+}

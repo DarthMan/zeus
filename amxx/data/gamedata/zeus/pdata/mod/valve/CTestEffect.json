@@ -1,0 +1,38 @@
+{
+    "class": "CTestEffect",
+    "offsets":
+    {
+        "m_iLoop":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_iBeam":
+        {
+            "type": "int",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "array_size": 24,
+            "windows": 100,
+            "linux": 116
+        },
+        "m_flBeamTime":
+        {
+            "type": "float",
+            "array_size": 24,
+            "windows": 196,
+            "linux": 212
+        },
+        "m_flStartTime":
+        {
+            "type": "float",
+            "windows": 292,
+            "linux": 308
+        }
+    }
+}

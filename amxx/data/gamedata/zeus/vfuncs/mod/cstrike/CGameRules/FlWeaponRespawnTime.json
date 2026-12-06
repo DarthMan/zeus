@@ -1,0 +1,17 @@
+{
+	"name": "FlWeaponRespawnTime",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 34,
+		"linux": 35
+	}
+}

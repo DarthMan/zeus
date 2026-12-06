@@ -1,0 +1,17 @@
+{
+	"name": "BarnacleVictimBitten",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "entvars_t*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 111,
+		"linux": 111
+	}
+}

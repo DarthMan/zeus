@@ -1,0 +1,23 @@
+{
+    "globalentity_t":
+    [
+        {
+            "name": "name",
+            "type": "char",
+            "array_size": 64
+        },
+        {
+            "name": "levelName",
+            "type": "char",
+            "array_size": 32
+        },
+        {
+            "name": "state",
+            "type": "int"
+        },
+        {
+            "name": "pNext",
+            "type": "globalentity_t*"
+        }
+    ]
+}

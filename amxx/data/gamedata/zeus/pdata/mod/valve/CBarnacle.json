@@ -1,0 +1,42 @@
+{
+    "class": "CBarnacle",
+    "offsets":
+    {
+        "m_flAltitude":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flKillVictimTime":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_cGibs":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_fTongueExtended":
+        {
+            "type": "BOOL",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_fLiftingPrey":
+        {
+            "type": "BOOL",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_flTongueAdj":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        }
+    }
+}

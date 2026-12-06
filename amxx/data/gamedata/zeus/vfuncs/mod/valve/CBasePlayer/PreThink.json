@@ -1,0 +1,11 @@
+{
+	"name": "PreThink",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 129,
+		"linux": 129
+	}
+}

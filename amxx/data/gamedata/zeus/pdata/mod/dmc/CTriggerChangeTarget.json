@@ -1,0 +1,12 @@
+{
+    "class": "CTriggerChangeTarget",
+    "offsets":
+    {
+        "m_iszNewTarget":
+        {
+            "type": "string_t",
+            "windows": 56,
+            "linux": 72
+        }
+    }
+}

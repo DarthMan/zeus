@@ -1,0 +1,11 @@
+{
+	"name": "pfnRemoveEntity",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

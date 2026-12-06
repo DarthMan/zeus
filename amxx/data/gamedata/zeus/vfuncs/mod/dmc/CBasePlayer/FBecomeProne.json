@@ -1,0 +1,11 @@
+{
+	"name": "FBecomeProne",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 49,
+		"linux": 49
+	}
+}

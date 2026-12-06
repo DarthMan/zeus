@@ -1,0 +1,17 @@
+{
+	"name": "VecAmmoRespawnSpot",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "Vector",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerAmmo*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 44,
+		"linux": 44
+	}
+}

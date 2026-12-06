@@ -1,0 +1,18 @@
+{
+    "class": "CGlow",
+    "offsets":
+    {
+        "m_lastTime":
+        {
+            "type": "float",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_maxFrame":
+        {
+            "type": "float",
+            "windows": 88,
+            "linux": 104
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+	"name": "GetTeamIndex",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 53,
+		"linux": 54
+	}
+}

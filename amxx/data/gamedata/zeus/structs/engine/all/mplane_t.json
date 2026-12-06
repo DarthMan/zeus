@@ -1,0 +1,26 @@
+{
+    "mplane_t":
+    [
+        {
+            "name": "normal",
+            "type": "Vector"
+        },
+        {
+            "name": "dist",
+            "type": "float"
+        },
+        {
+            "name": "type",
+            "type": "byte"
+        },
+        {
+            "name": "signbits",
+            "type": "byte"
+        },
+        {
+            "name": "pad",
+            "type": "byte",
+            "array_size": 2
+        }
+    ]
+}

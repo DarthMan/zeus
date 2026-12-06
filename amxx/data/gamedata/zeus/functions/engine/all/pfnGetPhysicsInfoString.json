@@ -1,0 +1,11 @@
+{
+	"name": "pfnGetPhysicsInfoString",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

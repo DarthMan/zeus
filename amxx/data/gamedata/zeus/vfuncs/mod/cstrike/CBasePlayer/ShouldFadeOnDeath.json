@@ -1,0 +1,11 @@
+{
+	"name": "ShouldFadeOnDeath",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 66,
+		"linux": 66
+	}
+}

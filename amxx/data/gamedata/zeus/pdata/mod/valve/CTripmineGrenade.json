@@ -1,0 +1,60 @@
+{
+    "class": "CTripmineGrenade",
+    "offsets":
+    {
+        "m_flPowerUp":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_vecDir":
+        {
+            "type": "Vector",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_vecEnd":
+        {
+            "type": "Vector",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_flBeamLength":
+        {
+            "type": "float",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_hOwner":
+        {
+            "type": "ehandle",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_posOwner":
+        {
+            "type": "Vector",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_angleOwner":
+        {
+            "type": "Vector",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_pRealOwner":
+        {
+            "type": "edict_t*",
+            "windows": 736,
+            "linux": 756
+        }
+    }
+}

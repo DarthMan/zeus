@@ -1,0 +1,11 @@
+{
+	"name": "pfnWriteEntity",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CAirtank",
+    "offsets":
+    {
+        "m_state":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        }
+    }
+}

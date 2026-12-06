@@ -1,0 +1,12 @@
+{
+    "class": "CGrenade",
+    "offsets":
+    {
+        "m_fRegisteredSound":
+        {
+            "type": "int",
+            "windows": 628,
+            "linux": 648
+        }
+    }
+}

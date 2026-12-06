@@ -1,0 +1,23 @@
+{
+    "LEVELLIST":
+    [
+        {
+            "name": "mapName",
+            "type": "char",
+            "array_size": 32
+        },
+        {
+            "name": "landmarkName",
+            "type": "char",
+            "array_size": 32
+        },
+        {
+            "name": "pentLandmark",
+            "type": "edict_t*"
+        },
+        {
+            "name": "vecLandmarkOrigin",
+            "type": "Vector"
+        }
+    ]
+}

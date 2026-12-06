@@ -1,0 +1,12 @@
+{
+    "class": "CDeadHEV",
+    "offsets":
+    {
+        "m_iPose":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

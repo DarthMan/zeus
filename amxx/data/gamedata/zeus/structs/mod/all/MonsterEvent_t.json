@@ -1,0 +1,13 @@
+{
+    "MonsterEvent_t":
+    [
+        {
+            "name": "event",
+            "type": "int"
+        },
+        {
+            "name": "options",
+            "type": "char*"
+        }
+    ]
+}

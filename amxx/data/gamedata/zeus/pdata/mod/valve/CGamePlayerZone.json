@@ -1,0 +1,30 @@
+{
+    "class": "CGamePlayerZone",
+    "offsets":
+    {
+        "m_iszInTarget":
+        {
+            "type": "string_t",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_iszOutTarget":
+        {
+            "type": "string_t",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_iszInCount":
+        {
+            "type": "string_t",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_iszOutCount":
+        {
+            "type": "string_t",
+            "windows": 100,
+            "linux": 116
+        }
+    }
+}

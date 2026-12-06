@@ -1,0 +1,12 @@
+{
+    "class": "CXenPLight",
+    "offsets":
+    {
+        "m_pGlow":
+        {
+            "type": "CSprite*",
+            "windows": 116,
+            "linux": 132
+        }
+    }
+}

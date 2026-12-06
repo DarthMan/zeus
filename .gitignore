@@ -1,0 +1,34 @@
+# Build directories (AMBuild)
+/build/
+/build_linux/
+
+# Visual Studio & C++ build outputs
+/.vs/
+/Release/
+/Retail/
+/Debug/
+/zeus_amxx/
+/x64/
+/Win32/
+*.user
+*.suo
+*.obj
+*.o
+*.d
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.idb
+*.tlog
+*.lastbuildstate
+*.log
+
+# Generated during configure.py
+/utils/Zeus_Version_Auto.h
+/utils/ZEUS_version_auto.h
+
+# Keep AMXX runtime files, scripts, and gamedata tracked
+!amxx/
+!amxx/**
+

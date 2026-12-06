@@ -1,0 +1,12 @@
+{
+    "class": "CCycler",
+    "offsets":
+    {
+        "m_animate":
+        {
+            "type": "int",
+            "windows": 384,
+            "linux": 404
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "HidingSpot":
+    [
+        {
+            "name": "m_pos",
+            "type": "Vector"
+        },
+        {
+            "name": "m_id",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_marker",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_flags",
+            "type": "byte"
+        }
+    ]
+}

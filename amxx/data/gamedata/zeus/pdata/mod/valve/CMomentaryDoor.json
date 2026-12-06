@@ -1,0 +1,12 @@
+{
+    "class": "CMomentaryDoor",
+    "offsets":
+    {
+        "m_bMoveSnd":
+        {
+            "type": "byte",
+            "windows": 240,
+            "linux": 260
+        }
+    }
+}

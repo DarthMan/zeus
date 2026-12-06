@@ -1,0 +1,11 @@
+{
+	"name": "pfnCVarGetPointer",
+	"library": "engine",
+	"return_type": "cvar_t*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

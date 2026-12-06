@@ -1,0 +1,11 @@
+{
+	"name": "Illumination",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"indexes":
+	{
+		"windows": 54,
+		"linux": 54
+	}
+}

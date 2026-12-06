@@ -1,0 +1,14 @@
+{
+	"name": "pfnLightStyle",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

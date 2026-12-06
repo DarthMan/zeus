@@ -1,0 +1,29 @@
+{
+	"name": "pfnEmitSound",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

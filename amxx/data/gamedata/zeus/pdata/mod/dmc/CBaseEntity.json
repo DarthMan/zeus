@@ -1,0 +1,60 @@
+{
+    "class": "CBaseEntity",
+    "offsets":
+    {
+        "pev":
+        {
+            "type": "entvars_t*",
+            "windows": 4,
+            "linux": 4
+        },
+        "m_pGoalEnt":
+        {
+            "type": "CBaseEntity*",
+            "windows": 8,
+            "linux": 8
+        },
+        "m_pLink":
+        {
+            "type": "CBaseEntity*",
+            "windows": 12,
+            "linux": 12
+        },
+        "m_pfnThink":
+        {
+            "type": "void*",
+            "windows": 16,
+            "linux": 16
+        },
+        "m_pfnTouch":
+        {
+            "type": "void*",
+            "windows": 20,
+            "linux": 24
+        },
+        "m_pfnUse":
+        {
+            "type": "void*",
+            "windows": 24,
+            "linux": 32
+        },
+        "m_pfnBlocked":
+        {
+            "type": "void*",
+            "windows": 28,
+            "linux": 40
+        },
+        "m_bAxHitMe":
+        {
+            "type": "BOOL",
+            "windows": 32,
+            "linux": 48
+        },
+        "m_vecTeleAngles":
+        {
+            "type": "Vector",
+            "windows": 36,
+            "linux": 52
+        }
+    }
+}

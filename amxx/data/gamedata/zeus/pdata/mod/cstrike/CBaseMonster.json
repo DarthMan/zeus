@@ -1,0 +1,103 @@
+{
+    "class": "CBaseMonster",
+    "offsets":
+    {
+        "m_Activity":
+        {
+            "type": "int",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_IdealActivity":
+        {
+            "type": "int",
+            "windows": 296,
+            "linux": 316
+        },
+        "m_LastHitGroup":
+        {
+            "type": "int",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_bitsDamageType":
+        {
+            "type": "int",
+            "windows": 304,
+            "linux": 324
+        },
+        "m_rgbTimeBasedDamage":
+        {
+            "type": "byte",
+            "array_size": 8,
+            "windows": 308,
+            "linux": 328
+        },
+        "m_MonsterState":
+        {
+            "type": "int",
+            "windows": 316,
+            "linux": 336
+        },
+        "m_IdealMonsterState":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 340
+        },
+        "m_afConditions":
+        {
+            "type": "int",
+            "windows": 324,
+            "linux": 344
+        },
+        "m_afMemory":
+        {
+            "type": "int",
+            "windows": 328,
+            "linux": 348
+        },
+        "m_flNextAttack":
+        {
+            "type": "float",
+            "windows": 332,
+            "linux": 352
+        },
+        "m_hEnemy":
+        {
+            "type": "ehandle",
+            "windows": 336,
+            "linux": 356
+        },
+        "m_hTargetEnt":
+        {
+            "type": "ehandle",
+            "windows": 344,
+            "linux": 364
+        },
+        "m_flFieldOfView":
+        {
+            "type": "float",
+            "windows": 352,
+            "linux": 372
+        },
+        "m_bloodColor":
+        {
+            "type": "int",
+            "windows": 356,
+            "linux": 376
+        },
+        "m_HackedGunPos":
+        {
+            "type": "Vector",
+            "windows": 360,
+            "linux": 380
+        },
+        "m_vecEnemyLKP":
+        {
+            "type": "Vector",
+            "windows": 372,
+            "linux": 392
+        }
+    }
+}

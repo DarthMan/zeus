@@ -1,0 +1,54 @@
+{
+    "class": "CBaseDoor",
+    "offsets":
+    {
+        "m_bHealthValue":
+        {
+            "type": "byte",
+            "windows": 240,
+            "linux": 260
+        },
+        "m_bMoveSnd":
+        {
+            "type": "byte",
+            "windows": 241,
+            "linux": 261
+        },
+        "m_bStopSnd":
+        {
+            "type": "byte",
+            "windows": 242,
+            "linux": 262
+        },
+        "m_ls":
+        {
+            "type": "locksound_t",
+            "windows": 244,
+            "linux": 264
+        },
+        "m_bLockedSound":
+        {
+            "type": "byte",
+            "windows": 280,
+            "linux": 300
+        },
+        "m_bLockedSentence":
+        {
+            "type": "byte",
+            "windows": 281,
+            "linux": 301
+        },
+        "m_bUnlockedSound":
+        {
+            "type": "byte",
+            "windows": 282,
+            "linux": 302
+        },
+        "m_bUnlockedSentence":
+        {
+            "type": "byte",
+            "windows": 283,
+            "linux": 303
+        }
+    }
+}

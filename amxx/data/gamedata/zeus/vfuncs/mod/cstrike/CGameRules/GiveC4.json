@@ -1,0 +1,11 @@
+{
+	"name": "GiveC4",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 68,
+		"linux": 69
+	}
+}

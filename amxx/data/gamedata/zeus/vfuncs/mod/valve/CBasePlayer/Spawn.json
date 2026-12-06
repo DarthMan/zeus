@@ -1,0 +1,11 @@
+{
+	"name": "Spawn",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 0,
+		"linux": 0
+	}
+}

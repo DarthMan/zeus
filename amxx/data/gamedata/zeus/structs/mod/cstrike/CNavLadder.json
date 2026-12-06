@@ -1,0 +1,53 @@
+{
+    "CNavLadder":
+    [
+        {
+            "name": "m_top",
+            "type": "Vector"
+        },
+        {
+            "name": "m_bottom",
+            "type": "Vector"
+        },
+        {
+            "name": "m_length",
+            "type": "float"
+        },
+        {
+            "name": "m_dir",
+            "type": "int"
+        },
+        {
+            "name": "m_dirVector",
+            "type": "Vector2D"
+        },
+        {
+            "name": "m_entity",
+            "type": "CBaseEntity*"
+        },
+        {
+            "name": "m_topForwardArea",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_topLeftArea",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_topRightArea",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_topBehindArea",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_bottomArea",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_isDangling",
+            "type": "bool"
+        }
+    ]
+}

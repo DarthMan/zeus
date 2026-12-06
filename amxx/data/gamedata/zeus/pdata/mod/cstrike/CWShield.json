@@ -1,0 +1,18 @@
+{
+    "class": "CWShield",
+    "offsets":
+    {
+        "m_hEntToIgnoreTouchesFrom":
+        {
+            "type": "ehandle",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flTimeToIgnoreTouches":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        }
+    }
+}

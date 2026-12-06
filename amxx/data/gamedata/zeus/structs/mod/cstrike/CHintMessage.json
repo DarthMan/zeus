@@ -1,0 +1,21 @@
+{
+    "CHintMessage":
+    [
+        {
+            "name": "m_hintString",
+            "type": "const char*"
+        },
+        {
+            "name": "m_isHint",
+            "type": "bool"
+        },
+        {
+            "name": "m_args",
+            "type": "CUtlVector"
+        },
+        {
+            "name": "m_duration",
+            "type": "float"
+        }
+    ]
+}

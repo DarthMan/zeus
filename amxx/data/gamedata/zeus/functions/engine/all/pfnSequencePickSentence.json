@@ -1,0 +1,17 @@
+{
+	"name": "pfnSequencePickSentence",
+	"library": "engine",
+	"return_type": "void*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int*"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "VecWeaponRespawnSpot",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "Vector",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 36,
+		"linux": 37
+	}
+}

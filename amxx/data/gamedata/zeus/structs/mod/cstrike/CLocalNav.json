@@ -1,0 +1,33 @@
+{
+    "CLocalNav":
+    [
+        {
+            "name": "vtable",
+            "type": "void*"
+        },
+        {
+            "name": "m_pOwner",
+            "type": "CHostage*"
+        },
+        {
+            "name": "m_pTargetEnt",
+            "type": "edict_t*"
+        },
+        {
+            "name": "m_fTargetEntHit",
+            "type": "BOOL"
+        },
+        {
+            "name": "m_nodeArr",
+            "type": "localnode_t*"
+        },
+        {
+            "name": "m_nindexAvailableNode",
+            "type": "int"
+        },
+        {
+            "name": "m_vecStartingLoc",
+            "type": "Vector"
+        }
+    ]
+}

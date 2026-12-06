@@ -1,0 +1,11 @@
+{
+	"name": "GetGunPosition",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "Vector",
+	"indexes":
+	{
+		"windows": 119,
+		"linux": 119
+	}
+}

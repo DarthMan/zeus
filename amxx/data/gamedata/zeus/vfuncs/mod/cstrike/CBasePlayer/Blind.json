@@ -1,0 +1,26 @@
+{
+	"name": "Blind",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 86,
+		"linux": 86
+	}
+}

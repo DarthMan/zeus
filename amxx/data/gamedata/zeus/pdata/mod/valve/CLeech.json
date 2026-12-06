@@ -1,0 +1,78 @@
+{
+    "class": "CLeech",
+    "offsets":
+    {
+        "m_flTurning":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_fPathBlocked":
+        {
+            "type": "BOOL",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_flAccelerate":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_obstacle":
+        {
+            "type": "float",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_top":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_bottom":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_height":
+        {
+            "type": "float",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_waterTime":
+        {
+            "type": "float",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_sideTime":
+        {
+            "type": "float",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_zTime":
+        {
+            "type": "float",
+            "windows": 700,
+            "linux": 720
+        },
+        "m_stateTime":
+        {
+            "type": "float",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_attackSoundTime":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        }
+    }
+}

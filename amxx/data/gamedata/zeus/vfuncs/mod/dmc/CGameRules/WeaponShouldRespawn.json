@@ -1,0 +1,17 @@
+{
+	"name": "WeaponShouldRespawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 31,
+		"linux": 31
+	}
+}

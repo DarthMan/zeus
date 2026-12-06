@@ -1,0 +1,17 @@
+{
+	"name": "pfnCompareFileTime",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "char*"
+		},
+		{
+			"type": "char*"
+		},
+		{
+			"type": "int*"
+		}
+	]
+}

@@ -1,0 +1,120 @@
+{
+    "class": "CBaseToggle",
+    "offsets":
+    {
+        "m_toggle_state":
+        {
+            "type": "int",
+            "windows": 112,
+            "linux": 128
+        },
+        "m_flActivateFinished":
+        {
+            "type": "float",
+            "windows": 116,
+            "linux": 132
+        },
+        "m_flMoveDistance":
+        {
+            "type": "float",
+            "windows": 120,
+            "linux": 136
+        },
+        "m_flWait":
+        {
+            "type": "float",
+            "windows": 124,
+            "linux": 140
+        },
+        "m_flLip":
+        {
+            "type": "float",
+            "windows": 128,
+            "linux": 144
+        },
+        "m_flTWidth":
+        {
+            "type": "float",
+            "windows": 132,
+            "linux": 148
+        },
+        "m_flTLength":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_vecPosition1":
+        {
+            "type": "Vector",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_vecPosition2":
+        {
+            "type": "Vector",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_vecAngle1":
+        {
+            "type": "Vector",
+            "windows": 164,
+            "linux": 180
+        },
+        "m_vecAngle2":
+        {
+            "type": "Vector",
+            "windows": 176,
+            "linux": 192
+        },
+        "m_cTriggersLeft":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_flHeight":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_hActivator":
+        {
+            "type": "ehandle",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_pfnCallWhenMoveDone":
+        {
+            "type": "void*",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_vecFinalDest":
+        {
+            "type": "Vector",
+            "windows": 208,
+            "linux": 228
+        },
+        "m_vecFinalAngle":
+        {
+            "type": "Vector",
+            "windows": 220,
+            "linux": 240
+        },
+        "m_bitsDamageInflict":
+        {
+            "type": "int",
+            "windows": 232,
+            "linux": 252
+        },
+        "m_sMaster":
+        {
+            "type": "string_t",
+            "windows": 236,
+            "linux": 256
+        }
+    }
+}

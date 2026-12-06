@@ -1,0 +1,38 @@
+{
+    "class": "CMultiManager",
+    "offsets":
+    {
+        "m_cTargets":
+        {
+            "type": "int",
+            "windows": 204,
+            "linux": 224
+        },
+        "m_index":
+        {
+            "type": "int",
+            "windows": 208,
+            "linux": 228
+        },
+        "m_startTime":
+        {
+            "type": "float",
+            "windows": 212,
+            "linux": 232
+        },
+        "m_iTargetName":
+        {
+            "type": "int",
+            "array_size": 16,
+            "windows": 216,
+            "linux": 236
+        },
+        "m_flTargetDelay":
+        {
+            "type": "float",
+            "array_size": 16,
+            "windows": 280,
+            "linux": 300
+        }
+    }
+}

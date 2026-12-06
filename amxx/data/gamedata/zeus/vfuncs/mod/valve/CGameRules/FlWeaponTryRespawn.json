@@ -1,0 +1,17 @@
+{
+	"name": "FlWeaponTryRespawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 33,
+		"linux": 33
+	}
+}

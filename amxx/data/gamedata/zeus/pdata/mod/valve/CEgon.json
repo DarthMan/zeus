@@ -1,0 +1,66 @@
+{
+    "class": "CEgon",
+    "offsets":
+    {
+        "m_flAmmoUseTime":
+        {
+            "type": "float",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_pNoise":
+        {
+            "type": "CBeam*",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_pSprite":
+        {
+            "type": "CSprite*",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_usEgonStop":
+        {
+            "type": "unsigned short",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_shootTime":
+        {
+            "type": "float",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_fireMode":
+        {
+            "type": "int",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_shakeTime":
+        {
+            "type": "float",
+            "windows": 216,
+            "linux": 232
+        },
+        "m_deployed":
+        {
+            "type": "BOOL",
+            "windows": 220,
+            "linux": 236
+        },
+        "m_usEgonFire":
+        {
+            "type": "unsigned short",
+            "windows": 224,
+            "linux": 240
+        }
+    }
+}

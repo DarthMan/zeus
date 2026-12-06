@@ -1,0 +1,11 @@
+{
+	"name": "BarnacleVictimReleased",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 114,
+		"linux": 114
+	}
+}

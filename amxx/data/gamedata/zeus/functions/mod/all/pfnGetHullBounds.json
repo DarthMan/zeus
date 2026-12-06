@@ -1,0 +1,17 @@
+{
+	"name": "pfnGetHullBounds",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type" : "Vector*"
+		},
+		{
+			"type" : "Vector*"
+		}
+	]
+}

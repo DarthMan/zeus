@@ -1,0 +1,21 @@
+{
+    "ActiveGrenade":
+    [
+        {
+            "name": "m_id",
+            "type": "int"
+        },
+        {
+            "name": "m_entity",
+            "type": "CGrenade*"
+        },
+        {
+            "name": "m_detonationPosition",
+            "type": "Vector"
+        },
+        {
+            "name": "m_dieTimestamp",
+            "type": "float"
+        }
+    ]
+}

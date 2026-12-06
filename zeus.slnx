@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="Retail" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="zeus.vcxproj" Id="6e7cf3e8-f656-4a8f-ab24-d97bf8338167">
+    <BuildType Solution="Release|x64" Project="Retail" />
+  </Project>
+</Solution>

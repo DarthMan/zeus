@@ -1,0 +1,11 @@
+{
+	"name": "PostThink",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 128,
+		"linux": 128
+	}
+}

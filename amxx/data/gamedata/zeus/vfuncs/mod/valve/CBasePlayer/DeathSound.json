@@ -1,0 +1,11 @@
+{
+	"name": "DeathSound",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 122,
+		"linux": 122
+	}
+}

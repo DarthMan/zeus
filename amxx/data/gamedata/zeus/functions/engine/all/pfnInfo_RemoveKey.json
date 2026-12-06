@@ -1,0 +1,14 @@
+{
+	"name": "pfnInfo_RemoveKey",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "DeadPlayerAmmo",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 48,
+		"linux": 48
+	}
+}

@@ -1,0 +1,36 @@
+{
+    "class": "CFuncRotating",
+    "offsets":
+    {
+        "m_flFanFriction":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flAttenuation":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_flVolume":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_pitch":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 152,
+            "linux": 168
+        }
+    }
+}

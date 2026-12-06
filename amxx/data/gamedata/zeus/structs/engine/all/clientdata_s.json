@@ -1,0 +1,166 @@
+{
+    "clientdata_s":
+    [
+        {
+            "name": "origin",
+            "type": "Vector"
+        },
+        {
+            "name": "velocity",
+            "type": "Vector"
+        },
+        {
+            "name": "viewmodel",
+            "type": "int"
+        },
+        {
+            "name": "punchangle",
+            "type": "Vector"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "waterlevel",
+            "type": "int"
+        },
+        {
+            "name": "watertype",
+            "type": "int"
+        },
+        {
+            "name": "view_ofs",
+            "type": "Vector"
+        },
+        {
+            "name": "health",
+            "type": "float"
+        },
+        {
+            "name": "bInDuck",
+            "type": "int"
+        },
+        {
+            "name": "weapons",
+            "type": "int"
+        },
+        {
+            "name": "flTimeStepSound",
+            "type": "int"
+        },
+        {
+            "name": "flDuckTime",
+            "type": "int"
+        },
+        {
+            "name": "flSwimTime",
+            "type": "int"
+        },
+        {
+            "name": "waterjumptime",
+            "type": "int"
+        },
+        {
+            "name": "maxspeed",
+            "type": "float"
+        },
+        {
+            "name": "fov",
+            "type": "float"
+        },
+        {
+            "name": "weaponanim",
+            "type": "int"
+        },
+        {
+            "name": "m_iId",
+            "type": "int"
+        },
+        {
+            "name": "ammo_shells",
+            "type": "int"
+        },
+        {
+            "name": "ammo_nails",
+            "type": "int"
+        },
+        {
+            "name": "ammo_cells",
+            "type": "int"
+        },
+        {
+            "name": "ammo_rockets",
+            "type": "int"
+        },
+        {
+            "name": "m_flNextAttack",
+            "type": "float"
+        },
+        {
+            "name": "tfstate",
+            "type": "int"
+        },
+        {
+            "name": "pushmsec",
+            "type": "int"
+        },
+        {
+            "name": "deadflag",
+            "type": "int"
+        },
+        {
+            "name": "physinfo",
+            "type": "char",
+            "array_size": 256
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        },
+        {
+            "name": "vuser1",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser2",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser3",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser4",
+            "type": "Vector"
+        }
+    ]
+}

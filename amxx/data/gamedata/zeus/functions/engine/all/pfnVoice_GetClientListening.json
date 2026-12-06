@@ -1,0 +1,14 @@
+{
+	"name": "pfnVoice_GetClientListening",
+	"library": "engine",
+	"return_type": "qboolean",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

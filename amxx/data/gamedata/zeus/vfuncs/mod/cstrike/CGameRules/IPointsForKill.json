@@ -1,0 +1,20 @@
+{
+	"name": "IPointsForKill",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 28,
+		"linux": 29
+	}
+}

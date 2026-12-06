@@ -1,0 +1,36 @@
+{
+    "class": "CBarney",
+    "offsets":
+    {
+        "m_fGunDrawn":
+        {
+            "type": "BOOL",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_painTime":
+        {
+            "type": "float",
+            "windows": 780,
+            "linux": 800
+        },
+        "m_checkAttackTime":
+        {
+            "type": "float",
+            "windows": 784,
+            "linux": 804
+        },
+        "m_lastAttackCheck":
+        {
+            "type": "BOOL",
+            "windows": 788,
+            "linux": 808
+        },
+        "m_flPlayerDamage":
+        {
+            "type": "float",
+            "windows": 792,
+            "linux": 812
+        }
+    }
+}

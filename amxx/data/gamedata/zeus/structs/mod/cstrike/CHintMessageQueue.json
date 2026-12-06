@@ -1,0 +1,13 @@
+{
+    "CHintMessageQueue":
+    [
+        {
+            "name": "m_tmMessageEnd",
+            "type": "float"
+        },
+        {
+            "name": "m_messages",
+            "type": "CUtlVector"
+        }
+    ]
+}

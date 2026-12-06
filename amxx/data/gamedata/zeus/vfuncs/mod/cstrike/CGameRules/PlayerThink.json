@@ -1,0 +1,17 @@
+{
+	"name": "PlayerThink",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 20,
+		"linux": 21
+	}
+}

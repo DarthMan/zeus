@@ -1,0 +1,21 @@
+{
+    "alight_s":
+    [
+        {
+            "name": "ambientlight",
+            "type": "int"
+        },
+        {
+            "name": "shadelight",
+            "type": "int"
+        },
+        {
+            "name": "color",
+            "type": "Vector"
+        },
+        {
+            "name": "plightvec",
+            "type": "void*"
+        }
+    ]
+}

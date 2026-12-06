@@ -1,0 +1,30 @@
+{
+    "class": "CBubbling",
+    "offsets":
+    {
+        "m_density":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_frequency":
+        {
+            "type": "int",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_bubbleModel":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_state":
+        {
+            "type": "int",
+            "windows": 96,
+            "linux": 112
+        }
+    }
+}

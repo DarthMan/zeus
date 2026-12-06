@@ -1,0 +1,60 @@
+{
+    "class": "CFuncTrackChange",
+    "offsets":
+    {
+        "m_trackTop":
+        {
+            "type": "CBaseEntity*",
+            "windows": 236,
+            "linux": 256
+        },
+        "m_trackBottom":
+        {
+            "type": "CBaseEntity*",
+            "windows": 240,
+            "linux": 260
+        },
+        "m_train":
+        {
+            "type": "CBaseEntity*",
+            "windows": 244,
+            "linux": 264
+        },
+        "m_trackTopName":
+        {
+            "type": "int",
+            "windows": 248,
+            "linux": 268
+        },
+        "m_trackBottomName":
+        {
+            "type": "int",
+            "windows": 252,
+            "linux": 272
+        },
+        "m_trainName":
+        {
+            "type": "int",
+            "windows": 256,
+            "linux": 276
+        },
+        "m_code":
+        {
+            "type": "int",
+            "windows": 260,
+            "linux": 280
+        },
+        "m_targetState":
+        {
+            "type": "int",
+            "windows": 264,
+            "linux": 284
+        },
+        "m_use":
+        {
+            "type": "int",
+            "windows": 268,
+            "linux": 288
+        }
+    }
+}

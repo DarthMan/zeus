@@ -1,0 +1,11 @@
+{
+	"name": "IsThereABomber",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 78,
+		"linux": 79
+	}
+}

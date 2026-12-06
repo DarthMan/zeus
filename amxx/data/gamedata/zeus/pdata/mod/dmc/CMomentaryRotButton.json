@@ -1,0 +1,42 @@
+{
+    "class": "CMomentaryRotButton",
+    "offsets":
+    {
+        "m_lastUsed":
+        {
+            "type": "int",
+            "windows": 204,
+            "linux": 224
+        },
+        "m_direction":
+        {
+            "type": "int",
+            "windows": 208,
+            "linux": 228
+        },
+        "m_returnSpeed":
+        {
+            "type": "float",
+            "windows": 212,
+            "linux": 232
+        },
+        "m_start":
+        {
+            "type": "Vector",
+            "windows": 216,
+            "linux": 236
+        },
+        "m_end":
+        {
+            "type": "Vector",
+            "windows": 228,
+            "linux": 248
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 240,
+            "linux": 260
+        }
+    }
+}

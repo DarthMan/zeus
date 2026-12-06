@@ -1,0 +1,171 @@
+{
+    "class": "COsprey",
+    "offsets":
+    {
+        "m_pGoalEnt":
+        {
+            "type": "CBaseEntity*",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_vel1":
+        {
+            "type": "Vector",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_vel2":
+        {
+            "type": "Vector",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_pos1":
+        {
+            "type": "Vector",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_pos2":
+        {
+            "type": "Vector",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_ang1":
+        {
+            "type": "Vector",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_ang2":
+        {
+            "type": "Vector",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_startTime":
+        {
+            "type": "float",
+            "windows": 740,
+            "linux": 760
+        },
+        "m_dTime":
+        {
+            "type": "float",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_velocity":
+        {
+            "type": "Vector",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_flIdealtilt":
+        {
+            "type": "float",
+            "windows": 760,
+            "linux": 780
+        },
+        "m_flRotortilt":
+        {
+            "type": "float",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_flRightHealth":
+        {
+            "type": "float",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_flLeftHealth":
+        {
+            "type": "float",
+            "windows": 772,
+            "linux": 792
+        },
+        "m_iUnits":
+        {
+            "type": "int",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_hGrunt":
+        {
+            "type": "ehandle",
+            "array_size": 24,
+            "windows": 780,
+            "linux": 800
+        },
+        "m_vecOrigin":
+        {
+            "type": "Vector",
+            "array_size": 24,
+            "windows": 972,
+            "linux": 992
+        },
+        "m_hRepel":
+        {
+            "type": "ehandle",
+            "array_size": 4,
+            "windows": 1260,
+            "linux": 1280
+        },
+        "m_iSoundState":
+        {
+            "type": "int",
+            "windows": 1292,
+            "linux": 1312
+        },
+        "m_iSpriteTexture":
+        {
+            "type": "int",
+            "windows": 1296,
+            "linux": 1316
+        },
+        "m_iPitch":
+        {
+            "type": "int",
+            "windows": 1300,
+            "linux": 1320
+        },
+        "m_iExplode":
+        {
+            "type": "int",
+            "windows": 1304,
+            "linux": 1324
+        },
+        "m_iTailGibs":
+        {
+            "type": "int",
+            "windows": 1308,
+            "linux": 1328
+        },
+        "m_iBodyGibs":
+        {
+            "type": "int",
+            "windows": 1312,
+            "linux": 1332
+        },
+        "m_iEngineGibs":
+        {
+            "type": "int",
+            "windows": 1316,
+            "linux": 1336
+        },
+        "m_iDoLeftSmokePuff":
+        {
+            "type": "int",
+            "windows": 1320,
+            "linux": 1340
+        },
+        "m_iDoRightSmokePuff":
+        {
+            "type": "int",
+            "windows": 1324,
+            "linux": 1344
+        }
+    }
+}

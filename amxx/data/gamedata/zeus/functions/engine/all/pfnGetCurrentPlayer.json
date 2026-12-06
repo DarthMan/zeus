@@ -1,0 +1,5 @@
+{
+	"name": "pfnGetCurrentPlayer",
+	"library": "engine",
+	"return_type": "int"
+}

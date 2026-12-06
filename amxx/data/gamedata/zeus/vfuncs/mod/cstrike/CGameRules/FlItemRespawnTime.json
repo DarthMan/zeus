@@ -1,0 +1,17 @@
+{
+	"name": "FlItemRespawnTime",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "CItem*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 40,
+		"linux": 41
+	}
+}

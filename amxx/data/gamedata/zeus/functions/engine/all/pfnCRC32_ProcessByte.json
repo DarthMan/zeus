@@ -1,0 +1,14 @@
+{
+	"name": "pfnCRC32_ProcessByte",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "unsigned int*"
+		},
+		{
+			"type": "byte"
+		}
+	]
+}

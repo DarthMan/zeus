@@ -1,0 +1,11 @@
+{
+	"name": "StopSneaking",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 31,
+		"linux": 31
+	}
+}

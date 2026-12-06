@@ -1,0 +1,357 @@
+{
+    "skilldata_t":
+    [
+        {
+            "name": "iSkillLevel",
+            "type": "int"
+        },
+        {
+            "name": "agruntHealth",
+            "type": "float"
+        },
+        {
+            "name": "agruntDmgPunch",
+            "type": "float"
+        },
+        {
+            "name": "apacheHealth",
+            "type": "float"
+        },
+        {
+            "name": "barneyHealth",
+            "type": "float"
+        },
+        {
+            "name": "bigmommaHealthFactor",
+            "type": "float"
+        },
+        {
+            "name": "bigmommaDmgSlash",
+            "type": "float"
+        },
+        {
+            "name": "bigmommaDmgBlast",
+            "type": "float"
+        },
+        {
+            "name": "bigmommaRadiusBlast",
+            "type": "float"
+        },
+        {
+            "name": "bullsquidHealth",
+            "type": "float"
+        },
+        {
+            "name": "bullsquidDmgBite",
+            "type": "float"
+        },
+        {
+            "name": "bullsquidDmgWhip",
+            "type": "float"
+        },
+        {
+            "name": "bullsquidDmgSpit",
+            "type": "float"
+        },
+        {
+            "name": "gargantuaHealth",
+            "type": "float"
+        },
+        {
+            "name": "gargantuaDmgSlash",
+            "type": "float"
+        },
+        {
+            "name": "gargantuaDmgFire",
+            "type": "float"
+        },
+        {
+            "name": "gargantuaDmgStomp",
+            "type": "float"
+        },
+        {
+            "name": "hassassinHealth",
+            "type": "float"
+        },
+        {
+            "name": "headcrabHealth",
+            "type": "float"
+        },
+        {
+            "name": "headcrabDmgBite",
+            "type": "float"
+        },
+        {
+            "name": "hgruntHealth",
+            "type": "float"
+        },
+        {
+            "name": "hgruntDmgKick",
+            "type": "float"
+        },
+        {
+            "name": "hgruntShotgunPellets",
+            "type": "float"
+        },
+        {
+            "name": "hgruntGrenadeSpeed",
+            "type": "float"
+        },
+        {
+            "name": "houndeyeHealth",
+            "type": "float"
+        },
+        {
+            "name": "houndeyeDmgBlast",
+            "type": "float"
+        },
+        {
+            "name": "slaveHealth",
+            "type": "float"
+        },
+        {
+            "name": "slaveDmgClaw",
+            "type": "float"
+        },
+        {
+            "name": "slaveDmgClawrake",
+            "type": "float"
+        },
+        {
+            "name": "slaveDmgZap",
+            "type": "float"
+        },
+        {
+            "name": "ichthyosaurHealth",
+            "type": "float"
+        },
+        {
+            "name": "ichthyosaurDmgShake",
+            "type": "float"
+        },
+        {
+            "name": "leechHealth",
+            "type": "float"
+        },
+        {
+            "name": "leechDmgBite",
+            "type": "float"
+        },
+        {
+            "name": "controllerHealth",
+            "type": "float"
+        },
+        {
+            "name": "controllerDmgZap",
+            "type": "float"
+        },
+        {
+            "name": "controllerSpeedBall",
+            "type": "float"
+        },
+        {
+            "name": "controllerDmgBall",
+            "type": "float"
+        },
+        {
+            "name": "nihilanthHealth",
+            "type": "float"
+        },
+        {
+            "name": "nihilanthZap",
+            "type": "float"
+        },
+        {
+            "name": "scientistHealth",
+            "type": "float"
+        },
+        {
+            "name": "snarkHealth",
+            "type": "float"
+        },
+        {
+            "name": "snarkDmgBite",
+            "type": "float"
+        },
+        {
+            "name": "snarkDmgPop",
+            "type": "float"
+        },
+        {
+            "name": "zombieHealth",
+            "type": "float"
+        },
+        {
+            "name": "zombieDmgOneSlash",
+            "type": "float"
+        },
+        {
+            "name": "zombieDmgBothSlash",
+            "type": "float"
+        },
+        {
+            "name": "turretHealth",
+            "type": "float"
+        },
+        {
+            "name": "miniturretHealth",
+            "type": "float"
+        },
+        {
+            "name": "sentryHealth",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrowbar",
+            "type": "float"
+        },
+        {
+            "name": "plrDmg9MM",
+            "type": "float"
+        },
+        {
+            "name": "plrDmg357",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgMP5",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgM203Grenade",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgBuckshot",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrossbowClient",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrossbowMonster",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgRPG",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgGauss",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgEgonNarrow",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgEgonWide",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgHornet",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgHandGrenade",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgSatchel",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgTripmine",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgGaussSecondary",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrossbowScope",
+            "type": "float"
+        },
+        {
+            "name": "plrDmgCrossbowNoScope",
+            "type": "float"
+        },
+        {
+            "name": "monDmg9MM",
+            "type": "float"
+        },
+        {
+            "name": "monDmgMP5",
+            "type": "float"
+        },
+        {
+            "name": "monDmg12MM",
+            "type": "float"
+        },
+        {
+            "name": "monDmgHornet",
+            "type": "float"
+        },
+        {
+            "name": "suitchargerCapacity",
+            "type": "float"
+        },
+        {
+            "name": "batteryCapacity",
+            "type": "float"
+        },
+        {
+            "name": "healthchargerCapacity",
+            "type": "float"
+        },
+        {
+            "name": "healthkitCapacity",
+            "type": "float"
+        },
+        {
+            "name": "scientistHeal",
+            "type": "float"
+        },
+        {
+            "name": "monHead",
+            "type": "float"
+        },
+        {
+            "name": "monChest",
+            "type": "float"
+        },
+        {
+            "name": "monStomach",
+            "type": "float"
+        },
+        {
+            "name": "monLeg",
+            "type": "float"
+        },
+        {
+            "name": "monArm",
+            "type": "float"
+        },
+        {
+            "name": "plrHead",
+            "type": "float"
+        },
+        {
+            "name": "plrChest",
+            "type": "float"
+        },
+        {
+            "name": "plrStomach",
+            "type": "float"
+        },
+        {
+            "name": "plrLeg",
+            "type": "float"
+        },
+        {
+            "name": "plrArm",
+            "type": "float"
+        }
+    ]
+}

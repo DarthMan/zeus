@@ -1,0 +1,17 @@
+{
+	"name": "OnTouchingWeapon",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CWeaponBox*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 87,
+		"linux": 87
+	}
+}

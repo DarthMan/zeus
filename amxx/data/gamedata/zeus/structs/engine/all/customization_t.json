@@ -1,0 +1,37 @@
+{
+    "customization_t":
+    [
+        {
+            "name": "bInUse",
+            "type": "qboolean"
+        },
+        {
+            "name": "resource",
+            "type": "resource_t"
+        },
+        {
+            "name": "bTranslated",
+            "type": "qboolean"
+        },
+        {
+            "name": "nUserData1",
+            "type": "int"
+        },
+        {
+            "name": "nUserData2",
+            "type": "int"
+        },
+        {
+            "name": "pInfo",
+            "type": "void*"
+        },
+        {
+            "name": "pBuffer",
+            "type": "void*"
+        },
+        {
+            "name": "pNext",
+            "type": "customization_t*"
+        }
+    ]
+}

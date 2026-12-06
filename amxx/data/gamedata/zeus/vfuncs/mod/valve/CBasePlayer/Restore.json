@@ -1,0 +1,17 @@
+{
+	"name": "Restore",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 4,
+		"linux": 4
+	}
+}

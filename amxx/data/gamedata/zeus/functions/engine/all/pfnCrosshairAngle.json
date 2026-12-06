@@ -1,0 +1,17 @@
+{
+	"name": "pfnCrosshairAngle",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		}
+	]
+}

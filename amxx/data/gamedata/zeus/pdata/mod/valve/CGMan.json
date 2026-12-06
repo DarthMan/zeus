@@ -1,0 +1,24 @@
+{
+    "class": "CGMan",
+    "offsets":
+    {
+        "m_hPlayer":
+        {
+            "type": "ehandle",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_hTalkTarget":
+        {
+            "type": "ehandle",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_flTalkTime":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        }
+    }
+}

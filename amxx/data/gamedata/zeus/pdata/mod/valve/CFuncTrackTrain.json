@@ -1,0 +1,90 @@
+{
+    "class": "CFuncTrackTrain",
+    "offsets":
+    {
+        "m_ppath":
+        {
+            "type": "CPathTrack*",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_length":
+        {
+            "type": "float",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_height":
+        {
+            "type": "float",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_speed":
+        {
+            "type": "float",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_dir":
+        {
+            "type": "float",
+            "windows": 100,
+            "linux": 116
+        },
+        "m_startSpeed":
+        {
+            "type": "float",
+            "windows": 104,
+            "linux": 120
+        },
+        "m_controlMins":
+        {
+            "type": "Vector",
+            "windows": 108,
+            "linux": 124
+        },
+        "m_controlMaxs":
+        {
+            "type": "Vector",
+            "windows": 120,
+            "linux": 136
+        },
+        "m_soundPlaying":
+        {
+            "type": "int",
+            "windows": 132,
+            "linux": 148
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flVolume":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_flBank":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_oldSpeed":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_usAdjustPitch":
+        {
+            "type": "unsigned short",
+            "windows": 152,
+            "linux": 168
+        }
+    }
+}

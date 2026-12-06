@@ -1,0 +1,24 @@
+{
+    "class": "CRpgRocket",
+    "offsets":
+    {
+        "m_iTrail":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_flIgniteTime":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_pLauncher":
+        {
+            "type": "CRpg*",
+            "windows": 676,
+            "linux": 696
+        }
+    }
+}

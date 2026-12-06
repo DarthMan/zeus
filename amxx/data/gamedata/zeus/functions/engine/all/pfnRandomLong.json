@@ -1,0 +1,14 @@
+{
+	"name": "pfnRandomLong",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}

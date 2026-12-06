@@ -1,0 +1,96 @@
+{
+    "class": "CBaseDoor",
+    "offsets":
+    {
+        "m_bHealthValue":
+        {
+            "type": "byte",
+            "windows": 204,
+            "linux": 224
+        },
+        "m_bMoveSnd":
+        {
+            "type": "byte",
+            "windows": 205,
+            "linux": 225
+        },
+        "m_bStopSnd":
+        {
+            "type": "byte",
+            "windows": 206,
+            "linux": 226
+        },
+        "m_ls":
+        {
+            "type": "locksound_t",
+            "windows": 208,
+            "linux": 228
+        },
+        "m_bLockedSound":
+        {
+            "type": "byte",
+            "windows": 244,
+            "linux": 264
+        },
+        "m_bLockedSentence":
+        {
+            "type": "byte",
+            "windows": 245,
+            "linux": 265
+        },
+        "m_bUnlockedSound":
+        {
+            "type": "byte",
+            "windows": 246,
+            "linux": 266
+        },
+        "m_bUnlockedSentence":
+        {
+            "type": "byte",
+            "windows": 247,
+            "linux": 267
+        },
+        "m_fNextSoundPlay":
+        {
+            "type": "float",
+            "windows": 248,
+            "linux": 268
+        },
+        "m_bIsReopening":
+        {
+            "type": "bool",
+            "windows": 252,
+            "linux": 272
+        },
+        "m_bStoppedOpenSound":
+        {
+            "type": "bool",
+            "windows": 253,
+            "linux": 273
+        },
+        "m_usDoorGoUp":
+        {
+            "type": "unsigned short",
+            "windows": 254,
+            "linux": 274
+        },
+        "m_usDoorGoDown":
+        {
+            "type": "unsigned short",
+            "windows": 256,
+            "linux": 276
+        },
+        "m_usDoorHitTop":
+        {
+            "type": "unsigned short",
+            "windows": 258,
+            "linux": 278
+        },
+        "m_usDoorHitBottom":
+        {
+            "type": "unsigned short",
+            "windows": 260,
+            "linux": 280
+        }
+    }
+}

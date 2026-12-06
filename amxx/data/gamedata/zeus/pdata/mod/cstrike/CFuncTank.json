@@ -1,0 +1,162 @@
+{
+    "class": "CFuncTank",
+    "offsets":
+    {
+        "m_pController":
+        {
+            "type": "CBasePlayer*",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_flNextAttack":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_vecControllerUsePos":
+        {
+            "type": "Vector",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_yawCenter":
+        {
+            "type": "float",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_yawRate":
+        {
+            "type": "float",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_yawRange":
+        {
+            "type": "float",
+            "windows": 164,
+            "linux": 180
+        },
+        "m_yawTolerance":
+        {
+            "type": "float",
+            "windows": 168,
+            "linux": 184
+        },
+        "m_pitchCenter":
+        {
+            "type": "float",
+            "windows": 172,
+            "linux": 188
+        },
+        "m_pitchRate":
+        {
+            "type": "float",
+            "windows": 176,
+            "linux": 192
+        },
+        "m_pitchRange":
+        {
+            "type": "float",
+            "windows": 180,
+            "linux": 196
+        },
+        "m_pitchTolerance":
+        {
+            "type": "float",
+            "windows": 184,
+            "linux": 200
+        },
+        "m_fireLast":
+        {
+            "type": "float",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_fireRate":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_lastSightTime":
+        {
+            "type": "float",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_persist":
+        {
+            "type": "float",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_minRange":
+        {
+            "type": "float",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_maxRange":
+        {
+            "type": "float",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_barrelPos":
+        {
+            "type": "Vector",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_spriteScale":
+        {
+            "type": "float",
+            "windows": 224,
+            "linux": 240
+        },
+        "m_iszSpriteSmoke":
+        {
+            "type": "int",
+            "windows": 228,
+            "linux": 244
+        },
+        "m_iszSpriteFlash":
+        {
+            "type": "int",
+            "windows": 232,
+            "linux": 248
+        },
+        "m_bulletType":
+        {
+            "type": "int",
+            "windows": 236,
+            "linux": 252
+        },
+        "m_iBulletDamage":
+        {
+            "type": "int",
+            "windows": 240,
+            "linux": 256
+        },
+        "m_sightOrigin":
+        {
+            "type": "Vector",
+            "windows": 244,
+            "linux": 260
+        },
+        "m_spread":
+        {
+            "type": "int",
+            "windows": 256,
+            "linux": 272
+        },
+        "m_iszMaster":
+        {
+            "type": "int",
+            "windows": 260,
+            "linux": 276
+        }
+    }
+}

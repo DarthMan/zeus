@@ -1,0 +1,20 @@
+{
+	"name": "FPlayerCanTakeDamage",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBaseEntity*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 16,
+		"linux": 16
+	}
+}

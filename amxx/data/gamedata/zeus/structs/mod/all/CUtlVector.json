@@ -1,0 +1,25 @@
+{
+    "CUtlVector":
+    [
+        {
+            "name": "m_pMemory",
+            "type": "void*"
+        },
+        {
+            "name": "m_nAllocationCount",
+            "type": "int"
+        },
+        {
+            "name": "m_nGrowSize",
+            "type": "int"
+        },
+        {
+            "name": "m_Size",
+            "type": "int"
+        },
+        {
+            "name": "m_pElements",
+            "type": "void*"
+        }
+    ]
+}

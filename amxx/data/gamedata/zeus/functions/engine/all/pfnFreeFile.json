@@ -1,0 +1,11 @@
+{
+	"name": "pfnFreeFile",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		}
+	]
+}

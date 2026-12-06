@@ -1,0 +1,23 @@
+{
+	"name": "DeathNotice",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "entvars_t*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 28,
+		"linux": 28
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"name": "IsAllowedToSpawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBaseEntity*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 2,
+		"linux": 2
+	}
+}

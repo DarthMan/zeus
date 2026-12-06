@@ -1,0 +1,12 @@
+{
+    "class": "CItemWeapon",
+    "offsets":
+    {
+        "m_iWeapon":
+        {
+            "type": "int",
+            "windows": 52,
+            "linux": 68
+        }
+    }
+}

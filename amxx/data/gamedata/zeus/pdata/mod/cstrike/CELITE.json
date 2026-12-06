@@ -1,0 +1,24 @@
+{
+    "class": "CELITE",
+    "offsets":
+    {
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 336
+        },
+        "m_usFireELITE_LEFT":
+        {
+            "type": "unsigned short",
+            "windows": 324,
+            "linux": 340
+        },
+        "m_usFireELITE_RIGHT":
+        {
+            "type": "unsigned short",
+            "windows": 326,
+            "linux": 342
+        }
+    }
+}

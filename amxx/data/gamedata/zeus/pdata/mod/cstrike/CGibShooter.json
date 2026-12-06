@@ -1,0 +1,48 @@
+{
+    "class": "CGibShooter",
+    "offsets":
+    {
+        "m_iGibs":
+        {
+            "type": "int",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_iGibCapacity":
+        {
+            "type": "int",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_iGibMaterial":
+        {
+            "type": "int",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_iGibModelIndex":
+        {
+            "type": "int",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_flGibVelocity":
+        {
+            "type": "float",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_flVariance":
+        {
+            "type": "float",
+            "windows": 164,
+            "linux": 180
+        },
+        "m_flGibLife":
+        {
+            "type": "float",
+            "windows": 168,
+            "linux": 184
+        }
+    }
+}

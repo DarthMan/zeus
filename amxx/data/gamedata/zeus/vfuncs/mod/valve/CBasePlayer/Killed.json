@@ -1,0 +1,20 @@
+{
+	"name": "Killed",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 13,
+		"linux": 13
+	}
+}

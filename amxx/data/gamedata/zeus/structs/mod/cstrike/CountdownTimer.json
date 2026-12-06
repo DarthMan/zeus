@@ -1,0 +1,13 @@
+{
+    "CountdownTimer":
+    [
+        {
+            "name": "m_duration",
+            "type": "float"
+        },
+        {
+            "name": "m_timestamp",
+            "type": "float"
+        }
+    ]
+}

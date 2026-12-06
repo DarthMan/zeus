@@ -1,0 +1,47 @@
+{
+    "texture_t":
+    [
+        {
+            "name": "name",
+            "type": "char",
+            "array_size": 16
+        },
+        {
+            "name": "width",
+            "type": "unsigned int"
+        },
+        {
+            "name": "height",
+            "type": "unsigned int"
+        },
+        {
+            "name": "anim_total",
+            "type": "int"
+        },
+        {
+            "name": "anim_min",
+            "type": "int"
+        },
+        {
+            "name": "anim_max",
+            "type": "int"
+        },
+        {
+            "name": "anim_next",
+            "type": "texture_t*"
+        },
+        {
+            "name": "alternate_anims",
+            "type": "texture_t*"
+        },
+        {
+            "name": "offsets",
+            "type": "unsigned int",
+            "array_size": 4
+        },
+        {
+            "name": "paloffset",
+            "type": "unsigned int"
+        }
+    ]
+}

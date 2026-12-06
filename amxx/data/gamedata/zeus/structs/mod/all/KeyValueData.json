@@ -1,0 +1,21 @@
+{
+    "KeyValueData":
+    [
+        {
+            "name": "szClassName",
+            "type": "char*"
+        },
+        {
+            "name": "szKeyName",
+            "type": "char*"
+        },
+        {
+            "name": "szValue",
+            "type": "char*"
+        },
+        {
+            "name": "fHandled",
+            "type": "int"
+        }
+    ]
+}

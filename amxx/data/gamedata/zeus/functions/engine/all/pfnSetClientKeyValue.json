@@ -1,0 +1,20 @@
+{
+	"name": "pfnSetClientKeyValue",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "char*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

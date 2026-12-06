@@ -1,0 +1,140 @@
+{
+    "physent_t":
+    [
+        {
+            "name": "name",
+            "type": "char",
+            "array_size": 32
+        },
+        {
+            "name": "player",
+            "type": "int"
+        },
+        {
+            "name": "origin",
+            "type": "Vector"
+        },
+        {
+            "name": "model",
+            "type": "model_t*"
+        },
+        {
+            "name": "studiomodel",
+            "type": "model_t*"
+        },
+        {
+            "name": "mins",
+            "type": "Vector"
+        },
+        {
+            "name": "maxs",
+            "type": "Vector"
+        },
+        {
+            "name": "info",
+            "type": "int"
+        },
+        {
+            "name": "angles",
+            "type": "Vector"
+        },
+        {
+            "name": "solid",
+            "type": "int"
+        },
+        {
+            "name": "skin",
+            "type": "int"
+        },
+        {
+            "name": "rendermode",
+            "type": "int"
+        },
+        {
+            "name": "frame",
+            "type": "float"
+        },
+        {
+            "name": "sequence",
+            "type": "int"
+        },
+        {
+            "name": "controller",
+            "type": "byte",
+            "array_size": 4
+        },
+        {
+            "name": "blending",
+            "type": "byte",
+            "array_size": 2
+        },
+        {
+            "name": "movetype",
+            "type": "int"
+        },
+        {
+            "name": "takedamage",
+            "type": "int"
+        },
+        {
+            "name": "blooddecal",
+            "type": "int"
+        },
+        {
+            "name": "team",
+            "type": "int"
+        },
+        {
+            "name": "classnumber",
+            "type": "int"
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        },
+        {
+            "name": "vuser1",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser2",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser3",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser4",
+            "type": "Vector"
+        }
+    ]
+}

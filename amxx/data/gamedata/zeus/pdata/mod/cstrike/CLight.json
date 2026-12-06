@@ -1,0 +1,24 @@
+{
+    "class": "CLight",
+    "offsets":
+    {
+        "m_iStyle":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_iszPattern":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_iStartedOff":
+        {
+            "type": "int",
+            "windows": 144,
+            "linux": 160
+        }
+    }
+}

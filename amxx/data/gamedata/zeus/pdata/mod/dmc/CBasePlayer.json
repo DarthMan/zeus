@@ -1,0 +1,758 @@
+{
+    "class": "CBasePlayer",
+    "offsets":
+    {
+        "random_seed":
+        {
+            "type": "int",
+            "windows": 628,
+            "linux": 648
+        },
+        "m_iPlayerSound":
+        {
+            "type": "int",
+            "windows": 632,
+            "linux": 652
+        },
+        "m_iTargetVolume":
+        {
+            "type": "int",
+            "windows": 636,
+            "linux": 656
+        },
+        "m_iWeaponVolume":
+        {
+            "type": "int",
+            "windows": 640,
+            "linux": 660
+        },
+        "m_iExtraSoundTypes":
+        {
+            "type": "int",
+            "windows": 644,
+            "linux": 664
+        },
+        "m_iWeaponFlash":
+        {
+            "type": "int",
+            "windows": 648,
+            "linux": 668
+        },
+        "m_flStopExtraSoundTime":
+        {
+            "type": "float",
+            "windows": 652,
+            "linux": 672
+        },
+        "m_flFlashLightTime":
+        {
+            "type": "float",
+            "windows": 656,
+            "linux": 676
+        },
+        "m_iFlashBattery":
+        {
+            "type": "int",
+            "windows": 660,
+            "linux": 680
+        },
+        "m_afButtonLast":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_afButtonPressed":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_afButtonReleased":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_pentSndLast":
+        {
+            "type": "edict_t*",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_flSndRoomtype":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_flSndRange":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_flFallVelocity":
+        {
+            "type": "float",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_rgItems":
+        {
+            "type": "int",
+            "array_size": 5,
+            "windows": 692,
+            "linux": 712
+        },
+        "m_fKnownItem":
+        {
+            "type": "int",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_fNewAmmo":
+        {
+            "type": "int",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_afPhysicsFlags":
+        {
+            "type": "unsigned int",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_fNextSuicideTime":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flTimeStepSound":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_flTimeWeaponIdle":
+        {
+            "type": "float",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_flSwimTime":
+        {
+            "type": "float",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_flDuckTime":
+        {
+            "type": "float",
+            "windows": 740,
+            "linux": 760
+        },
+        "m_flWallJumpTime":
+        {
+            "type": "float",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_flSuitUpdate":
+        {
+            "type": "float",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_rgSuitPlayList":
+        {
+            "type": "int",
+            "array_size": 4,
+            "windows": 752,
+            "linux": 772
+        },
+        "m_iSuitPlayNext":
+        {
+            "type": "int",
+            "windows": 768,
+            "linux": 788
+        },
+        "m_rgiSuitNoRepeat":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 772,
+            "linux": 792
+        },
+        "m_rgflSuitNoRepeatTime":
+        {
+            "type": "float",
+            "array_size": 32,
+            "windows": 900,
+            "linux": 920
+        },
+        "m_lastDamageAmount":
+        {
+            "type": "int",
+            "windows": 1028,
+            "linux": 1048
+        },
+        "m_tbdPrev":
+        {
+            "type": "float",
+            "windows": 1032,
+            "linux": 1052
+        },
+        "m_flgeigerRange":
+        {
+            "type": "float",
+            "windows": 1036,
+            "linux": 1056
+        },
+        "m_flgeigerDelay":
+        {
+            "type": "float",
+            "windows": 1040,
+            "linux": 1060
+        },
+        "m_igeigerRangePrev":
+        {
+            "type": "int",
+            "windows": 1044,
+            "linux": 1064
+        },
+        "m_iStepLeft":
+        {
+            "type": "int",
+            "windows": 1048,
+            "linux": 1068
+        },
+        "m_szTextureName":
+        {
+            "type": "char",
+            "array_size": 13,
+            "windows": 1052,
+            "linux": 1072
+        },
+        "m_chTextureType":
+        {
+            "type": "byte",
+            "windows": 1065,
+            "linux": 1085
+        },
+        "m_idrowndmg":
+        {
+            "type": "int",
+            "windows": 1068,
+            "linux": 1088
+        },
+        "m_idrownrestored":
+        {
+            "type": "int",
+            "windows": 1072,
+            "linux": 1092
+        },
+        "m_bitsHUDDamage":
+        {
+            "type": "int",
+            "windows": 1076,
+            "linux": 1096
+        },
+        "m_fInitHUD":
+        {
+            "type": "BOOL",
+            "windows": 1080,
+            "linux": 1100
+        },
+        "m_fGameHUDInitialized":
+        {
+            "type": "BOOL",
+            "windows": 1084,
+            "linux": 1104
+        },
+        "m_iTrain":
+        {
+            "type": "int",
+            "windows": 1088,
+            "linux": 1108
+        },
+        "m_fWeapon":
+        {
+            "type": "BOOL",
+            "windows": 1092,
+            "linux": 1112
+        },
+        "m_pTank":
+        {
+            "type": "ehandle",
+            "windows": 1096,
+            "linux": 1116
+        },
+        "m_fDeadTime":
+        {
+            "type": "float",
+            "windows": 1104,
+            "linux": 1124
+        },
+        "m_fNoPlayerSound":
+        {
+            "type": "BOOL",
+            "windows": 1108,
+            "linux": 1128
+        },
+        "m_fLongJump":
+        {
+            "type": "BOOL",
+            "windows": 1112,
+            "linux": 1132
+        },
+        "m_tSneaking":
+        {
+            "type": "float",
+            "windows": 1116,
+            "linux": 1136
+        },
+        "m_iUpdateTime":
+        {
+            "type": "int",
+            "windows": 1120,
+            "linux": 1140
+        },
+        "m_iClientHealth":
+        {
+            "type": "int",
+            "windows": 1124,
+            "linux": 1144
+        },
+        "m_iClientBattery":
+        {
+            "type": "int",
+            "windows": 1128,
+            "linux": 1148
+        },
+        "m_iHideHUD":
+        {
+            "type": "int",
+            "windows": 1132,
+            "linux": 1152
+        },
+        "m_iClientHideHUD":
+        {
+            "type": "int",
+            "windows": 1136,
+            "linux": 1156
+        },
+        "m_iFOV":
+        {
+            "type": "int",
+            "windows": 1140,
+            "linux": 1160
+        },
+        "m_iClientFOV":
+        {
+            "type": "int",
+            "windows": 1144,
+            "linux": 1164
+        },
+        "m_rgpPlayerItems":
+        {
+            "type": "CBasePlayerItem*",
+            "array_size": 6,
+            "windows": 1148,
+            "linux": 1168
+        },
+        "m_pActiveItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1172,
+            "linux": 1192
+        },
+        "m_pClientActiveItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1176,
+            "linux": 1196
+        },
+        "m_pLastItem":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 1180,
+            "linux": 1200
+        },
+        "m_rgAmmo":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 1184,
+            "linux": 1204
+        },
+        "m_rgAmmoLast":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 1312,
+            "linux": 1332
+        },
+        "m_vecAutoAim":
+        {
+            "type": "Vector",
+            "windows": 1440,
+            "linux": 1460
+        },
+        "m_fOnTarget":
+        {
+            "type": "BOOL",
+            "windows": 1452,
+            "linux": 1472
+        },
+        "m_iDeaths":
+        {
+            "type": "int",
+            "windows": 1456,
+            "linux": 1476
+        },
+        "m_iRespawnFrames":
+        {
+            "type": "float",
+            "windows": 1460,
+            "linux": 1480
+        },
+        "m_lastx":
+        {
+            "type": "int",
+            "windows": 1464,
+            "linux": 1484
+        },
+        "m_lasty":
+        {
+            "type": "int",
+            "windows": 1468,
+            "linux": 1488
+        },
+        "m_nCustomSprayFrames":
+        {
+            "type": "int",
+            "windows": 1472,
+            "linux": 1492
+        },
+        "m_flNextDecalTime":
+        {
+            "type": "float",
+            "windows": 1476,
+            "linux": 1496
+        },
+        "m_szTeamName":
+        {
+            "type": "char",
+            "array_size": 16,
+            "windows": 1480,
+            "linux": 1500
+        },
+        "m_szAnimExtention":
+        {
+            "type": "char",
+            "array_size": 32,
+            "windows": 1496,
+            "linux": 1516
+        },
+        "m_hObserverTarget":
+        {
+            "type": "ehandle",
+            "windows": 1528,
+            "linux": 1548
+        },
+        "m_flNextObserverInput":
+        {
+            "type": "float",
+            "windows": 1536,
+            "linux": 1556
+        },
+        "m_flPainSoundFinished":
+        {
+            "type": "float",
+            "windows": 1540,
+            "linux": 1560
+        },
+        "m_bHadFirstSpawn":
+        {
+            "type": "BOOL",
+            "windows": 1544,
+            "linux": 1564
+        },
+        "m_pCurrentAmmo":
+        {
+            "type": "int*",
+            "windows": 1548,
+            "linux": 1568
+        },
+        "m_iAmmoRockets":
+        {
+            "type": "int",
+            "windows": 1552,
+            "linux": 1572
+        },
+        "m_iAmmoCells":
+        {
+            "type": "int",
+            "windows": 1556,
+            "linux": 1576
+        },
+        "m_iAmmoShells":
+        {
+            "type": "int",
+            "windows": 1560,
+            "linux": 1580
+        },
+        "m_iAmmoNails":
+        {
+            "type": "int",
+            "windows": 1564,
+            "linux": 1584
+        },
+        "m_iQuakeWeapon":
+        {
+            "type": "int",
+            "windows": 1568,
+            "linux": 1588
+        },
+        "m_iClientQuakeWeapon":
+        {
+            "type": "int",
+            "windows": 1572,
+            "linux": 1592
+        },
+        "m_iQuakeItems":
+        {
+            "type": "int",
+            "windows": 1576,
+            "linux": 1596
+        },
+        "m_iClientQuakeItems":
+        {
+            "type": "int",
+            "windows": 1580,
+            "linux": 1600
+        },
+        "m_iWeaponSwitch":
+        {
+            "type": "int",
+            "windows": 1584,
+            "linux": 1604
+        },
+        "m_iBackpackSwitch":
+        {
+            "type": "int",
+            "windows": 1588,
+            "linux": 1608
+        },
+        "m_iAutoWepSwitch":
+        {
+            "type": "int",
+            "windows": 1592,
+            "linux": 1612
+        },
+        "m_flAxeFire":
+        {
+            "type": "float",
+            "windows": 1596,
+            "linux": 1616
+        },
+        "m_flLightningTime":
+        {
+            "type": "float",
+            "windows": 1600,
+            "linux": 1620
+        },
+        "m_iNailOffset":
+        {
+            "type": "int",
+            "windows": 1604,
+            "linux": 1624
+        },
+        "m_flNextQuadSound":
+        {
+            "type": "float",
+            "windows": 1608,
+            "linux": 1628
+        },
+        "m_flSuperDamageFinished":
+        {
+            "type": "float",
+            "windows": 1612,
+            "linux": 1632
+        },
+        "m_flInvincibleFinished":
+        {
+            "type": "float",
+            "windows": 1616,
+            "linux": 1636
+        },
+        "m_flInvisibleFinished":
+        {
+            "type": "float",
+            "windows": 1620,
+            "linux": 1640
+        },
+        "m_flRadsuitFinished":
+        {
+            "type": "float",
+            "windows": 1624,
+            "linux": 1644
+        },
+        "m_chOldModel":
+        {
+            "type": "char",
+            "array_size": 64,
+            "windows": 1628,
+            "linux": 1648
+        },
+        "m_bPlayedQuadSound":
+        {
+            "type": "bool",
+            "windows": 1692,
+            "linux": 1712
+        },
+        "m_bPlayedEnvSound":
+        {
+            "type": "bool",
+            "windows": 1693,
+            "linux": 1713
+        },
+        "m_bPlayedInvSound":
+        {
+            "type": "bool",
+            "windows": 1694,
+            "linux": 1714
+        },
+        "m_bPlayedProtectSound":
+        {
+            "type": "bool",
+            "windows": 1695,
+            "linux": 1715
+        },
+        "m_bLostInvincSound":
+        {
+            "type": "int",
+            "windows": 1696,
+            "linux": 1716
+        },
+        "m_bLostInvisSound":
+        {
+            "type": "int",
+            "windows": 1704,
+            "linux": 1724
+        },
+        "m_bLostSuperSound":
+        {
+            "type": "int",
+            "windows": 1708,
+            "linux": 1728
+        },
+        "m_bLostRadSound":
+        {
+            "type": "int",
+            "windows": 1712,
+            "linux": 1732
+        },
+        "m_fInvincSound":
+        {
+            "type": "float",
+            "windows": 1716,
+            "linux": 1736
+        },
+        "m_fSuperSound":
+        {
+            "type": "float",
+            "windows": 1720,
+            "linux": 1740
+        },
+        "m_izSBarState":
+        {
+            "type": "int",
+            "array_size": 5,
+            "windows": 1724,
+            "linux": 1744
+        },
+        "m_flNextSBarUpdateTime":
+        {
+            "type": "float",
+            "windows": 1744,
+            "linux": 1764
+        },
+        "m_flStatusBarDisappearDelay":
+        {
+            "type": "float",
+            "windows": 1748,
+            "linux": 1768
+        },
+        "m_SbarString0":
+        {
+            "type": "char",
+            "array_size": 128,
+            "windows": 1752,
+            "linux": 1772
+        },
+        "m_SbarString1":
+        {
+            "type": "char",
+            "array_size": 128,
+            "windows": 1880,
+            "linux": 1900
+        },
+        "m_usShotgunSingle":
+        {
+            "type": "unsigned short",
+            "windows": 2008,
+            "linux": 2028
+        },
+        "m_usShotgunDouble":
+        {
+            "type": "unsigned short",
+            "windows": 2010,
+            "linux": 2030
+        },
+        "m_usAxe":
+        {
+            "type": "unsigned short",
+            "windows": 2012,
+            "linux": 2032
+        },
+        "m_usAxeSwing":
+        {
+            "type": "unsigned short",
+            "windows": 2014,
+            "linux": 2034
+        },
+        "m_usRocket":
+        {
+            "type": "unsigned short",
+            "windows": 2016,
+            "linux": 2036
+        },
+        "m_usGrenade":
+        {
+            "type": "unsigned short",
+            "windows": 2018,
+            "linux": 2038
+        },
+        "m_usLightning":
+        {
+            "type": "unsigned short",
+            "windows": 2020,
+            "linux": 2040
+        },
+        "m_usSpike":
+        {
+            "type": "unsigned short",
+            "windows": 2022,
+            "linux": 2042
+        },
+        "m_usSuperSpike":
+        {
+            "type": "unsigned short",
+            "windows": 2024,
+            "linux": 2044
+        }
+    }
+}

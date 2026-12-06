@@ -1,0 +1,76 @@
+{
+    "SAVERESTOREDATA":
+    [
+        {
+            "name": "pBaseData",
+            "type": "char*"
+        },
+        {
+            "name": "pCurrentData",
+            "type": "char*"
+        },
+        {
+            "name": "size",
+            "type": "int"
+        },
+        {
+            "name": "bufferSize",
+            "type": "int"
+        },
+        {
+            "name": "tokenSize",
+            "type": "int"
+        },
+        {
+            "name": "tokenCount",
+            "type": "int"
+        },
+        {
+            "name": "pTokens",
+            "type": "void*"
+        },
+        {
+            "name": "currentIndex",
+            "type": "int"
+        },
+        {
+            "name": "tableCount",
+            "type": "int"
+        },
+        {
+            "name": "connectionCount",
+            "type": "int"
+        },
+        {
+            "name": "pTable",
+            "type": "ENTITYTABLE*"
+        },
+        {
+            "name": "levelList",
+            "type": "LEVELLIST",
+            "array_size": 16
+        },
+        {
+            "name": "fUseLandmark",
+            "type": "int"
+        },
+        {
+            "name": "szLandmarkName",
+            "type": "char",
+            "array_size": 20
+        },
+        {
+            "name": "vecLandmarkOffset",
+            "type": "Vector"
+        },
+        {
+            "name": "time",
+            "type": "float"
+        },
+        {
+            "name": "szCurrentMapName",
+            "type": "char",
+            "array_size": 32
+        }
+    ]
+}

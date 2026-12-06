@@ -1,0 +1,24 @@
+{
+    "class": "CClientFog",
+    "offsets":
+    {
+        "m_iStartDist":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_iEndDist":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_fDensity":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+	"name": "EndRoundMessage",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 75,
+		"linux": 76
+	}
+}

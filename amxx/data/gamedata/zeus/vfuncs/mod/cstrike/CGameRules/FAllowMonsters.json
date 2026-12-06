@@ -1,0 +1,11 @@
+{
+	"name": "FAllowMonsters",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 59,
+		"linux": 60
+	}
+}

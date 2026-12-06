@@ -1,0 +1,13 @@
+{
+    "Ray":
+    [
+        {
+            "name": "from",
+            "type": "Vector"
+        },
+        {
+            "name": "to",
+            "type": "Vector"
+        }
+    ]
+}

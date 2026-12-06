@@ -1,0 +1,60 @@
+{
+    "class": "CFuncTrackChange",
+    "offsets":
+    {
+        "m_trackTop":
+        {
+            "type": "CPathTrack*",
+            "windows": 272,
+            "linux": 292
+        },
+        "m_trackBottom":
+        {
+            "type": "CPathTrack*",
+            "windows": 276,
+            "linux": 296
+        },
+        "m_train":
+        {
+            "type": "CFuncTrackTrain*",
+            "windows": 280,
+            "linux": 300
+        },
+        "m_trackTopName":
+        {
+            "type": "int",
+            "windows": 284,
+            "linux": 304
+        },
+        "m_trackBottomName":
+        {
+            "type": "int",
+            "windows": 288,
+            "linux": 308
+        },
+        "m_trainName":
+        {
+            "type": "int",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_code":
+        {
+            "type": "TRAIN_CODE",
+            "windows": 296,
+            "linux": 316
+        },
+        "m_targetState":
+        {
+            "type": "int",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_use":
+        {
+            "type": "int",
+            "windows": 304,
+            "linux": 324
+        }
+    }
+}

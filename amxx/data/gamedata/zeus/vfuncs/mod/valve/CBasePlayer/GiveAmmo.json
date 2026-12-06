@@ -1,0 +1,23 @@
+{
+	"name": "GiveAmmo",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "char*"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 25,
+		"linux": 25
+	}
+}

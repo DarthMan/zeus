@@ -1,0 +1,18 @@
+{
+    "class": "CGameTeamMaster",
+    "offsets":
+    {
+        "m_teamIndex":
+        {
+            "type": "int",
+            "windows": 140,
+            "linux": 156
+        },
+        "triggerType":
+        {
+            "type": "USE_TYPE",
+            "windows": 144,
+            "linux": 160
+        }
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "class": "CBreakable",
+    "offsets":
+    {
+        "m_Material":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_Explosion":
+        {
+            "type": "int",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_idShard":
+        {
+            "type": "int",
+            "windows": 100,
+            "linux": 116
+        },
+        "m_angle":
+        {
+            "type": "float",
+            "windows": 104,
+            "linux": 120
+        },
+        "m_iszGibModel":
+        {
+            "type": "int",
+            "windows": 108,
+            "linux": 124
+        },
+        "m_iszSpawnObject":
+        {
+            "type": "int",
+            "windows": 112,
+            "linux": 128
+        }
+    }
+}

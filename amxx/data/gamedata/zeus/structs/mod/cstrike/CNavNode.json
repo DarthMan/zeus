@@ -1,0 +1,46 @@
+{
+    "CNavNode":
+    [
+        {
+            "name": "m_pos",
+            "type": "Vector"
+        },
+        {
+            "name": "m_normal",
+            "type": "Vector"
+        },
+        {
+            "name": "m_to",
+            "type": "int",
+            "array_size": 4
+        },
+        {
+            "name": "m_id",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_attributeFlags",
+            "type": "byte"
+        },
+        {
+            "name": "m_next",
+            "type": "CNavNode*"
+        },
+        {
+            "name": "m_visited",
+            "type": "byte"
+        },
+        {
+            "name": "m_parent",
+            "type": "CNavNode*"
+        },
+        {
+            "name": "m_isCovered",
+            "type": "BOOL"
+        },
+        {
+            "name": "m_area",
+            "type": "CNavArea*"
+        }
+    ]
+}

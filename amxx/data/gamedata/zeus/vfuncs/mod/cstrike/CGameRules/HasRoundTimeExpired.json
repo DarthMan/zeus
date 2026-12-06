@@ -1,0 +1,11 @@
+{
+	"name": "HasRoundTimeExpired",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "bool",
+	"indexes":
+	{
+		"windows": 81,
+		"linux": 82
+	}
+}

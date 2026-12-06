@@ -1,0 +1,17 @@
+{
+	"name": "FlAmmoRespawnTime",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerAmmo*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 43,
+		"linux": 43
+	}
+}

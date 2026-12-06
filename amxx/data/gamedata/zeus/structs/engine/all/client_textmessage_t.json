@@ -1,0 +1,73 @@
+{
+    "client_textmessage_t":
+    [
+        {
+            "name": "effect",
+            "type": "int"
+        },
+        {
+            "name": "r1",
+            "type": "byte"
+        },
+        {
+            "name": "g1",
+            "type": "byte"
+        },
+        {
+            "name": "b1",
+            "type": "byte"
+        },
+        {
+            "name": "a1",
+            "type": "byte"
+        },
+        {
+            "name": "r2",
+            "type": "byte"
+        },
+        {
+            "name": "g2",
+            "type": "byte"
+        },
+        {
+            "name": "b2",
+            "type": "byte"
+        },
+        {
+            "name": "a2",
+            "type": "byte"
+        },
+        {
+            "name": "x",
+            "type": "float"
+        },
+        {
+            "name": "y",
+            "type": "float"
+        },
+        {
+            "name": "fadein",
+            "type": "float"
+        },
+        {
+            "name": "fadeout",
+            "type": "float"
+        },
+        {
+            "name": "holdtime",
+            "type": "float"
+        },
+        {
+            "name": "fxtime",
+            "type": "float"
+        },
+        {
+            "name": "pName",
+            "type": "const char*"
+        },
+        {
+            "name": "pMessage",
+            "type": "const char*"
+        }
+    ]
+}

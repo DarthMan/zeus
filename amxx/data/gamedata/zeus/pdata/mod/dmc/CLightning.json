@@ -1,0 +1,84 @@
+{
+    "class": "CLightning",
+    "offsets":
+    {
+        "m_active":
+        {
+            "type": "int",
+            "windows": 48,
+            "linux": 64
+        },
+        "m_iszStartEntity":
+        {
+            "type": "string_t",
+            "windows": 52,
+            "linux": 68
+        },
+        "m_iszEndEntity":
+        {
+            "type": "string_t",
+            "windows": 56,
+            "linux": 72
+        },
+        "m_life":
+        {
+            "type": "float",
+            "windows": 60,
+            "linux": 76
+        },
+        "m_boltWidth":
+        {
+            "type": "int",
+            "windows": 64,
+            "linux": 80
+        },
+        "m_noiseAmplitude":
+        {
+            "type": "int",
+            "windows": 68,
+            "linux": 84
+        },
+        "m_brightness":
+        {
+            "type": "int",
+            "windows": 72,
+            "linux": 88
+        },
+        "m_speed":
+        {
+            "type": "int",
+            "windows": 76,
+            "linux": 92
+        },
+        "m_restrike":
+        {
+            "type": "float",
+            "windows": 80,
+            "linux": 96
+        },
+        "m_spriteTexture":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        },
+        "m_iszSpriteName":
+        {
+            "type": "string_t",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_frameStart":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_radius":
+        {
+            "type": "float",
+            "windows": 96,
+            "linux": 112
+        }
+    }
+}

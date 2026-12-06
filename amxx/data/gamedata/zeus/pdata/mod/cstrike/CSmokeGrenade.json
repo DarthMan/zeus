@@ -1,0 +1,12 @@
+{
+    "class": "CSmokeGrenade",
+    "offsets":
+    {
+        "m_usCreateSmoke":
+        {
+            "type": "unsigned short",
+            "windows": 320,
+            "linux": 336
+        }
+    }
+}

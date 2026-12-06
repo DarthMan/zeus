@@ -1,0 +1,11 @@
+{
+	"name": "pfnEntitiesInPVS",
+	"library": "engine",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

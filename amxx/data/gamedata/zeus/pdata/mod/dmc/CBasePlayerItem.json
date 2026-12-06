@@ -1,0 +1,24 @@
+{
+    "class": "CBasePlayerItem",
+    "offsets":
+    {
+        "m_pPlayer":
+        {
+            "type": "CBasePlayer*",
+            "windows": 76,
+            "linux": 92
+        },
+        "m_pNext":
+        {
+            "type": "CBasePlayerItem*",
+            "windows": 80,
+            "linux": 96
+        },
+        "m_iId":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        }
+    }
+}

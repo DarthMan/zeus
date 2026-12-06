@@ -1,0 +1,11 @@
+{
+	"name": "pfnServerCommand",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "class": "CQuakeItem",
+    "offsets":
+    {
+        "m_flRespawnTime":
+        {
+            "type": "float",
+            "windows": 48,
+            "linux": 64
+        }
+    }
+}

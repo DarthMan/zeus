@@ -1,0 +1,18 @@
+{
+    "class": "CEnvSound",
+    "offsets":
+    {
+        "m_flRadius":
+        {
+            "type": "float",
+            "windows": 48,
+            "linux": 64
+        },
+        "m_flRoomtype":
+        {
+            "type": "float",
+            "windows": 52,
+            "linux": 68
+        }
+    }
+}

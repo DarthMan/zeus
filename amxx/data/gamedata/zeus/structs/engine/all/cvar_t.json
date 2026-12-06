@@ -1,0 +1,25 @@
+{
+    "cvar_t":
+    [
+        {
+            "name": "name",
+            "type": "const char*"
+        },
+        {
+            "name": "string",
+            "type": "const char*"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "value",
+            "type": "float"
+        },
+        {
+            "name": "next",
+            "type": "cvar_t*"
+        }
+    ]
+}

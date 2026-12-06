@@ -1,0 +1,12 @@
+{
+    "class": "CGunTarget",
+    "offsets":
+    {
+        "m_on":
+        {
+            "type": "BOOL",
+            "windows": 384,
+            "linux": 404
+        }
+    }
+}

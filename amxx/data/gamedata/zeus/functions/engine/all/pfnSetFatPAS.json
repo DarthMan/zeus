@@ -1,0 +1,12 @@
+{
+	"name": "pfnSetFatPAS",
+	"library": "engine",
+	"return_type": "void*",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}

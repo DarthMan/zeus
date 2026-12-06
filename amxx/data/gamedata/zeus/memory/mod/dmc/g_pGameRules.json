@@ -1,0 +1,13 @@
+{
+	"name": "g_pGameRules",
+	"library": "mod",
+	"return_type": "void*",
+	"sigil":
+	{
+		"windows": "v:85.1k5).=q5).d96).#06).24I@.u485.2:2"
+	},
+	"identifiers":
+	{
+		"linux": "@g_pGameRules"
+	}
+}

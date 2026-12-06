@@ -1,0 +1,48 @@
+{
+    "class": "CSqueakGrenade",
+    "offsets":
+    {
+        "m_flDie":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_vecTarget":
+        {
+            "type": "Vector",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_flNextHunt":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_flNextHit":
+        {
+            "type": "float",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_posPrev":
+        {
+            "type": "Vector",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_hOwner":
+        {
+            "type": "ehandle",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_iMyClass":
+        {
+            "type": "int",
+            "windows": 712,
+            "linux": 732
+        }
+    }
+}

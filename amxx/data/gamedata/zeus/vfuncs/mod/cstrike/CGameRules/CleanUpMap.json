@@ -1,0 +1,11 @@
+{
+	"name": "CleanUpMap",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 64,
+		"linux": 65
+	}
+}

@@ -1,0 +1,401 @@
+{
+    "playermove_t":
+    [
+        {
+            "name": "player_index",
+            "type": "int"
+        },
+        {
+            "name": "server",
+            "type": "qboolean"
+        },
+        {
+            "name": "multiplayer",
+            "type": "qboolean"
+        },
+        {
+            "name": "time",
+            "type": "float"
+        },
+        {
+            "name": "frametime",
+            "type": "float"
+        },
+        {
+            "name": "forward",
+            "type": "Vector"
+        },
+        {
+            "name": "right",
+            "type": "Vector"
+        },
+        {
+            "name": "up",
+            "type": "Vector"
+        },
+        {
+            "name": "origin",
+            "type": "Vector"
+        },
+        {
+            "name": "angles",
+            "type": "Vector"
+        },
+        {
+            "name": "oldangles",
+            "type": "Vector"
+        },
+        {
+            "name": "velocity",
+            "type": "Vector"
+        },
+        {
+            "name": "movedir",
+            "type": "Vector"
+        },
+        {
+            "name": "basevelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "view_ofs",
+            "type": "Vector"
+        },
+        {
+            "name": "flDuckTime",
+            "type": "float"
+        },
+        {
+            "name": "bInDuck",
+            "type": "qboolean"
+        },
+        {
+            "name": "flTimeStepSound",
+            "type": "int"
+        },
+        {
+            "name": "iStepLeft",
+            "type": "int"
+        },
+        {
+            "name": "flFallVelocity",
+            "type": "float"
+        },
+        {
+            "name": "punchangle",
+            "type": "Vector"
+        },
+        {
+            "name": "flSwimTime",
+            "type": "float"
+        },
+        {
+            "name": "flNextPrimaryAttack",
+            "type": "float"
+        },
+        {
+            "name": "effects",
+            "type": "int"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "usehull",
+            "type": "int"
+        },
+        {
+            "name": "gravity",
+            "type": "float"
+        },
+        {
+            "name": "friction",
+            "type": "float"
+        },
+        {
+            "name": "oldbuttons",
+            "type": "int"
+        },
+        {
+            "name": "waterjumptime",
+            "type": "float"
+        },
+        {
+            "name": "dead",
+            "type": "qboolean"
+        },
+        {
+            "name": "deadflag",
+            "type": "int"
+        },
+        {
+            "name": "spectator",
+            "type": "int"
+        },
+        {
+            "name": "movetype",
+            "type": "int"
+        },
+        {
+            "name": "onground",
+            "type": "int"
+        },
+        {
+            "name": "waterlevel",
+            "type": "int"
+        },
+        {
+            "name": "watertype",
+            "type": "int"
+        },
+        {
+            "name": "oldwaterlevel",
+            "type": "int"
+        },
+        {
+            "name": "sztexturename",
+            "type": "char",
+            "array_size": 256
+        },
+        {
+            "name": "chtexturetype",
+            "type": "char"
+        },
+        {
+            "name": "maxspeed",
+            "type": "float"
+        },
+        {
+            "name": "clientmaxspeed",
+            "type": "float"
+        },
+        {
+            "name": "iuser1",
+            "type": "int"
+        },
+        {
+            "name": "iuser2",
+            "type": "int"
+        },
+        {
+            "name": "iuser3",
+            "type": "int"
+        },
+        {
+            "name": "iuser4",
+            "type": "int"
+        },
+        {
+            "name": "fuser1",
+            "type": "float"
+        },
+        {
+            "name": "fuser2",
+            "type": "float"
+        },
+        {
+            "name": "fuser3",
+            "type": "float"
+        },
+        {
+            "name": "fuser4",
+            "type": "float"
+        },
+        {
+            "name": "vuser1",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser2",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser3",
+            "type": "Vector"
+        },
+        {
+            "name": "vuser4",
+            "type": "Vector"
+        },
+        {
+            "name": "numphysent",
+            "type": "int"
+        },
+        {
+            "name": "physents",
+            "type": "physent_t",
+            "array_size": 600
+        },
+        {
+            "name": "nummoveent",
+            "type": "int"
+        },
+        {
+            "name": "moveents",
+            "type": "physent_t",
+            "array_size": 64
+        },
+        {
+            "name": "numvisent",
+            "type": "int"
+        },
+        {
+            "name": "visents",
+            "type": "physent_t",
+            "array_size": 600
+        },
+        {
+            "name": "cmd",
+            "type": "usercmd_t"
+        },
+        {
+            "name": "numtouch",
+            "type": "int"
+        },
+        {
+            "name": "touchindex",
+            "type": "pmtrace_t",
+            "array_size": 600
+        },
+        {
+            "name": "physinfo",
+            "type": "char",
+            "array_size": 256
+        },
+        {
+            "name": "movevars",
+            "type": "movevars_s*"
+        },
+        {
+            "name": "player_mins",
+            "type": "Vector",
+            "array_size": 4
+        },
+        {
+            "name": "player_maxs",
+            "type": "Vector",
+            "array_size": 4
+        },
+        {
+            "name": "PM_Info_ValueForKey",
+            "type": "void*"
+        },
+        {
+            "name": "PM_Particle",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TestPlayerPosition",
+            "type": "void*"
+        },
+        {
+            "name": "Con_NPrintf",
+            "type": "void*"
+        },
+        {
+            "name": "Con_DPrintf",
+            "type": "void*"
+        },
+        {
+            "name": "Con_Printf",
+            "type": "void*"
+        },
+        {
+            "name": "Sys_FloatTime",
+            "type": "void*"
+        },
+        {
+            "name": "PM_StuckTouch",
+            "type": "void*"
+        },
+        {
+            "name": "PM_PointContents",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TruePointContents",
+            "type": "void*"
+        },
+        {
+            "name": "PM_HullPointContents",
+            "type": "void*"
+        },
+        {
+            "name": "PM_PlayerTrace",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TraceLine",
+            "type": "void*"
+        },
+        {
+            "name": "RandomLong",
+            "type": "void*"
+        },
+        {
+            "name": "RandomFloat",
+            "type": "void*"
+        },
+        {
+            "name": "PM_GetModelType",
+            "type": "void*"
+        },
+        {
+            "name": "PM_GetModelBounds",
+            "type": "void*"
+        },
+        {
+            "name": "PM_HullForBsp",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TraceModel",
+            "type": "void*"
+        },
+        {
+            "name": "COM_FileSize",
+            "type": "void*"
+        },
+        {
+            "name": "COM_LoadFile",
+            "type": "void*"
+        },
+        {
+            "name": "COM_FreeFile",
+            "type": "void*"
+        },
+        {
+            "name": "memfgets",
+            "type": "void*"
+        },
+        {
+            "name": "runfuncs",
+            "type": "qboolean"
+        },
+        {
+            "name": "PM_PlaySound",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TraceTexture",
+            "type": "void*"
+        },
+        {
+            "name": "PM_PlaybackEventFull",
+            "type": "void*"
+        },
+        {
+            "name": "PM_PlayerTraceEx",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TestPlayerPositionEx",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TraceLineEx",
+            "type": "void*"
+        }
+    ]
+}

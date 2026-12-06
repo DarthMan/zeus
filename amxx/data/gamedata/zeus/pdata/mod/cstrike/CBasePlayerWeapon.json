@@ -1,0 +1,216 @@
+{
+    "class": "CBasePlayerWeapon",
+    "offsets":
+    {
+        "m_iPlayEmptySound":
+        {
+            "type": "int",
+            "windows": 176,
+            "linux": 192
+        },
+        "m_fFireOnEmpty":
+        {
+            "type": "int",
+            "windows": 180,
+            "linux": 196
+        },
+        "m_flNextPrimaryAttack":
+        {
+            "type": "float",
+            "windows": 184,
+            "linux": 200
+        },
+        "m_flNextSecondaryAttack":
+        {
+            "type": "float",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_flTimeWeaponIdle":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_iPrimaryAmmoType":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_iSecondaryAmmoType":
+        {
+            "type": "int",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_iClip":
+        {
+            "type": "int",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_iClientClip":
+        {
+            "type": "int",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_iClientWeaponState":
+        {
+            "type": "int",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_fInReload":
+        {
+            "type": "int",
+            "windows": 216,
+            "linux": 232
+        },
+        "m_fInSpecialReload":
+        {
+            "type": "int",
+            "windows": 220,
+            "linux": 236
+        },
+        "m_iDefaultAmmo":
+        {
+            "type": "int",
+            "windows": 224,
+            "linux": 240
+        },
+        "m_iShellId":
+        {
+            "type": "int",
+            "windows": 228,
+            "linux": 244
+        },
+        "m_fMaxSpeed":
+        {
+            "type": "float",
+            "windows": 232,
+            "linux": 248
+        },
+        "m_bDelayFire":
+        {
+            "type": "bool",
+            "windows": 236,
+            "linux": 252
+        },
+        "m_iDirection":
+        {
+            "type": "int",
+            "windows": 240,
+            "linux": 256
+        },
+        "m_bSecondarySilencerOn":
+        {
+            "type": "bool",
+            "windows": 244,
+            "linux": 260
+        },
+        "m_flAccuracy":
+        {
+            "type": "float",
+            "windows": 248,
+            "linux": 264
+        },
+        "m_flLastFire":
+        {
+            "type": "float",
+            "windows": 252,
+            "linux": 268
+        },
+        "m_iShotsFired":
+        {
+            "type": "int",
+            "windows": 256,
+            "linux": 272
+        },
+        "m_vVecAiming":
+        {
+            "type": "Vector",
+            "windows": 260,
+            "linux": 276
+        },
+        "model_name":
+        {
+            "type": "string_t",
+            "windows": 272,
+            "linux": 288
+        },
+        "m_flGlock18Shoot":
+        {
+            "type": "float",
+            "windows": 276,
+            "linux": 292
+        },
+        "m_iGlock18ShotsFired":
+        {
+            "type": "int",
+            "windows": 280,
+            "linux": 296
+        },
+        "m_flFamasShoot":
+        {
+            "type": "float",
+            "windows": 284,
+            "linux": 300
+        },
+        "m_iFamasShotsFired":
+        {
+            "type": "int",
+            "windows": 288,
+            "linux": 304
+        },
+        "m_fBurstSpread":
+        {
+            "type": "float",
+            "windows": 292,
+            "linux": 308
+        },
+        "m_iWeaponState":
+        {
+            "type": "int",
+            "windows": 296,
+            "linux": 312
+        },
+        "m_flNextReload":
+        {
+            "type": "float",
+            "windows": 300,
+            "linux": 316
+        },
+        "m_flDecreaseShotsFired":
+        {
+            "type": "float",
+            "windows": 304,
+            "linux": 320
+        },
+        "m_usFireGlock18":
+        {
+            "type": "unsigned short",
+            "windows": 308,
+            "linux": 324
+        },
+        "m_usFireFamas":
+        {
+            "type": "unsigned short",
+            "windows": 310,
+            "linux": 326
+        },
+        "m_flPrevPrimaryAttack":
+        {
+            "type": "float",
+            "windows": 312,
+            "linux": 328
+        },
+        "m_flLastFireTime":
+        {
+            "type": "float",
+            "windows": 316,
+            "linux": 332
+        }
+    }
+}

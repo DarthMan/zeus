@@ -1,0 +1,66 @@
+{
+    "class": "CHAssassin",
+    "offsets":
+    {
+        "m_flLastShot":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flDiviation":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_flNextJump":
+        {
+            "type": "float",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_vecJumpVelocity":
+        {
+            "type": "Vector",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_flNextGrenadeCheck":
+        {
+            "type": "float",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_vecTossVelocity":
+        {
+            "type": "Vector",
+            "windows": 692,
+            "linux": 712
+        },
+        "m_fThrowGrenade":
+        {
+            "type": "BOOL",
+            "windows": 704,
+            "linux": 724
+        },
+        "m_iTargetRanderamt":
+        {
+            "type": "int",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_iFrustration":
+        {
+            "type": "int",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 716,
+            "linux": 736
+        }
+    }
+}

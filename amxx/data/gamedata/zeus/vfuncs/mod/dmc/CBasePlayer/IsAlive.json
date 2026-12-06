@@ -1,0 +1,11 @@
+{
+	"name": "IsAlive",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "BOOL",
+	"indexes":
+	{
+		"windows": 34,
+		"linux": 34
+	}
+}

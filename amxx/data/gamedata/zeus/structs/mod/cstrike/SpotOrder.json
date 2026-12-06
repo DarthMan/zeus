@@ -1,0 +1,13 @@
+{
+    "SpotOrder":
+    [
+        {
+            "name": "t",
+            "type": "float"
+        },
+        {
+            "name": "spot",
+            "type": "HidingSpot*"
+        }
+    ]
+}

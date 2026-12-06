@@ -1,0 +1,20 @@
+{
+	"name": "PlayerRelationship",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBaseEntity*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 52,
+		"linux": 53
+	}
+}

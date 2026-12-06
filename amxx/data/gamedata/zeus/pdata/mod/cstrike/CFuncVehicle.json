@@ -1,0 +1,204 @@
+{
+    "class": "CFuncVehicle",
+    "offsets":
+    {
+        "m_ppath":
+        {
+            "type": "CPathTrack*",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_length":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        },
+        "m_width":
+        {
+            "type": "float",
+            "windows": 144,
+            "linux": 160
+        },
+        "m_height":
+        {
+            "type": "float",
+            "windows": 148,
+            "linux": 164
+        },
+        "m_speed":
+        {
+            "type": "float",
+            "windows": 152,
+            "linux": 168
+        },
+        "m_dir":
+        {
+            "type": "float",
+            "windows": 156,
+            "linux": 172
+        },
+        "m_startSpeed":
+        {
+            "type": "float",
+            "windows": 160,
+            "linux": 176
+        },
+        "m_controlMins":
+        {
+            "type": "Vector",
+            "windows": 164,
+            "linux": 180
+        },
+        "m_controlMaxs":
+        {
+            "type": "Vector",
+            "windows": 176,
+            "linux": 192
+        },
+        "m_soundPlaying":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_acceleration":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_flVolume":
+        {
+            "type": "float",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_flBank":
+        {
+            "type": "float",
+            "windows": 204,
+            "linux": 220
+        },
+        "m_oldSpeed":
+        {
+            "type": "float",
+            "windows": 208,
+            "linux": 224
+        },
+        "m_iTurnAngle":
+        {
+            "type": "int",
+            "windows": 212,
+            "linux": 228
+        },
+        "m_flSteeringWheelDecay":
+        {
+            "type": "float",
+            "windows": 216,
+            "linux": 232
+        },
+        "m_flAcceleratorDecay":
+        {
+            "type": "float",
+            "windows": 220,
+            "linux": 236
+        },
+        "m_flTurnStartTime":
+        {
+            "type": "float",
+            "windows": 224,
+            "linux": 240
+        },
+        "m_flLaunchTime":
+        {
+            "type": "float",
+            "windows": 228,
+            "linux": 244
+        },
+        "m_flLastNormalZ":
+        {
+            "type": "float",
+            "windows": 232,
+            "linux": 248
+        },
+        "m_flCanTurnNow":
+        {
+            "type": "float",
+            "windows": 236,
+            "linux": 252
+        },
+        "m_flUpdateSound":
+        {
+            "type": "float",
+            "windows": 240,
+            "linux": 256
+        },
+        "m_vFrontLeft":
+        {
+            "type": "Vector",
+            "windows": 244,
+            "linux": 260
+        },
+        "m_vFront":
+        {
+            "type": "Vector",
+            "windows": 256,
+            "linux": 272
+        },
+        "m_vFrontRight":
+        {
+            "type": "Vector",
+            "windows": 268,
+            "linux": 284
+        },
+        "m_vBackLeft":
+        {
+            "type": "Vector",
+            "windows": 280,
+            "linux": 296
+        },
+        "m_vBack":
+        {
+            "type": "Vector",
+            "windows": 292,
+            "linux": 308
+        },
+        "m_vBackRight":
+        {
+            "type": "Vector",
+            "windows": 304,
+            "linux": 320
+        },
+        "m_vSurfaceNormal":
+        {
+            "type": "Vector",
+            "windows": 316,
+            "linux": 332
+        },
+        "m_vVehicleDirection":
+        {
+            "type": "Vector",
+            "windows": 328,
+            "linux": 344
+        },
+        "m_pDriver":
+        {
+            "type": "CBasePlayer*",
+            "windows": 340,
+            "linux": 356
+        },
+        "m_usAdjustPitch":
+        {
+            "type": "unsigned short",
+            "windows": 344,
+            "linux": 360
+        }
+    }
+}

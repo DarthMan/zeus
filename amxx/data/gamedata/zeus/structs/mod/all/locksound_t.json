@@ -1,0 +1,45 @@
+{
+    "locksound_t":
+    [
+        {
+            "name": "sLockedSound",
+            "type": "string_t"
+        },
+        {
+            "name": "sLockedSentence",
+            "type": "string_t"
+        },
+        {
+            "name": "sUnlockedSound",
+            "type": "string_t"
+        },
+        {
+            "name": "sUnlockedSentence",
+            "type": "string_t"
+        },
+        {
+            "name": "iLockedSentence",
+            "type": "int"
+        },
+        {
+            "name": "iUnlockedSentence",
+            "type": "int"
+        },
+        {
+            "name": "flwaitSound",
+            "type": "float"
+        },
+        {
+            "name": "flwaitSentence",
+            "type": "float"
+        },
+        {
+            "name": "bEOFLocked",
+            "type": "byte"
+        },
+        {
+            "name": "bEOFUnlocked",
+            "type": "byte"
+        }
+    ]
+}

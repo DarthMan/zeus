@@ -1,0 +1,28 @@
+{
+	"name": "pfnTraceHull",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "TraceResult*"
+		}
+	]
+}

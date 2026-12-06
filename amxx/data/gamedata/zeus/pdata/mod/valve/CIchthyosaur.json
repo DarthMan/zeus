@@ -1,0 +1,78 @@
+{
+    "class": "CIchthyosaur",
+    "offsets":
+    {
+        "m_SaveVelocity":
+        {
+            "type": "Vector",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_idealDist":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_flBlink":
+        {
+            "type": "float",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_flEnemyTouched":
+        {
+            "type": "float",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_bOnAttack":
+        {
+            "type": "BOOL",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_flMaxSpeed":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flMinSpeed":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_flMaxDist":
+        {
+            "type": "float",
+            "windows": 732,
+            "linux": 752
+        },
+        "m_pBeam":
+        {
+            "type": "CBeam*",
+            "windows": 736,
+            "linux": 756
+        },
+        "m_flNextAlert":
+        {
+            "type": "float",
+            "windows": 740,
+            "linux": 760
+        },
+        "m_flLastPitchTime":
+        {
+            "type": "float",
+            "windows": 744,
+            "linux": 764
+        },
+        "m_flLastZYawTime":
+        {
+            "type": "float",
+            "windows": 748,
+            "linux": 768
+        }
+    }
+}

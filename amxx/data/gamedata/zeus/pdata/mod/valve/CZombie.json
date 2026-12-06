@@ -1,0 +1,12 @@
+{
+    "class": "CZombie",
+    "offsets":
+    {
+        "m_flNextFlinch":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        }
+    }
+}

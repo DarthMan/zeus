@@ -1,0 +1,13 @@
+{
+    "Extent":
+    [
+        {
+            "name": "lo",
+            "type": "Vector"
+        },
+        {
+            "name": "hi",
+            "type": "Vector"
+        }
+    ]
+}

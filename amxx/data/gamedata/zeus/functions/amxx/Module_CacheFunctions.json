@@ -1,0 +1,13 @@
+{
+	"name": "Module_CacheFunctions",
+	"library": "amxx",
+	"return_type": "void",
+	"sigil":
+	{
+		"windows": "N,l#.xHn#.VLp#.~<q#.0]g.h=]-.*6"
+	},
+	"identifiers":
+	{
+		"linux": "@_Z21Module_CacheFunctionsv"
+	}
+}

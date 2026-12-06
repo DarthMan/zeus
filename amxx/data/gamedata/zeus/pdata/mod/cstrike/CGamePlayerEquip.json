@@ -1,0 +1,20 @@
+{
+    "class": "CGamePlayerEquip",
+    "offsets":
+    {
+        "m_weaponNames":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 140,
+            "linux": 156
+        },
+        "m_weaponCount":
+        {
+            "type": "int",
+            "array_size": 32,
+            "windows": 268,
+            "linux": 284
+        }
+    }
+}

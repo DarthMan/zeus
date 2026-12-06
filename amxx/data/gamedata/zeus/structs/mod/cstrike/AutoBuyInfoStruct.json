@@ -1,0 +1,17 @@
+{
+    "AutoBuyInfoStruct":
+    [
+        {
+            "name": "m_class",
+            "type": "int"
+        },
+        {
+            "name": "m_command",
+            "type": "char*"
+        },
+        {
+            "name": "m_classname",
+            "type": "char*"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+	"name": "pfnCreateFakeClient",
+	"library": "engine",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}

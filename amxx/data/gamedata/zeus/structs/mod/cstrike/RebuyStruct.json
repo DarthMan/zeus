@@ -1,0 +1,45 @@
+{
+    "RebuyStruct":
+    [
+        {
+            "name": "m_primaryWeapon",
+            "type": "int"
+        },
+        {
+            "name": "m_primaryAmmo",
+            "type": "int"
+        },
+        {
+            "name": "m_secondaryWeapon",
+            "type": "int"
+        },
+        {
+            "name": "m_secondaryAmmo",
+            "type": "int"
+        },
+        {
+            "name": "m_heGrenade",
+            "type": "int"
+        },
+        {
+            "name": "m_flashbang",
+            "type": "int"
+        },
+        {
+            "name": "m_smokeGrenade",
+            "type": "int"
+        },
+        {
+            "name": "m_defuser",
+            "type": "int"
+        },
+        {
+            "name": "m_nightVision",
+            "type": "int"
+        },
+        {
+            "name": "m_armor",
+            "type": "int"
+        }
+    ]
+}

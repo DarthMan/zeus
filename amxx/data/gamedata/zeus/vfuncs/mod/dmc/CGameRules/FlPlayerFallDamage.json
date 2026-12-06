@@ -1,0 +1,17 @@
+{
+	"name": "FlPlayerFallDamage",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 15,
+		"linux": 15
+	}
+}

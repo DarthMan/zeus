@@ -1,0 +1,35 @@
+{
+	"name": "SendDeathMessage",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBaseEntity*"
+		},
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 83,
+		"linux": 84
+	}
+}

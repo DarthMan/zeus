@@ -1,0 +1,11 @@
+{
+	"name": "Classify",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "int",
+	"indexes":
+	{
+		"windows": 8,
+		"linux": 8
+	}
+}

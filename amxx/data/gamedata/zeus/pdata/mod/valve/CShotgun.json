@@ -1,0 +1,36 @@
+{
+    "class": "CShotgun",
+    "offsets":
+    {
+        "m_fInReload":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_flNextReload":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_usDoubleFire":
+        {
+            "type": "unsigned short",
+            "windows": 200,
+            "linux": 216
+        },
+        "m_usSingleFire":
+        {
+            "type": "unsigned short",
+            "windows": 202,
+            "linux": 218
+        }
+    }
+}

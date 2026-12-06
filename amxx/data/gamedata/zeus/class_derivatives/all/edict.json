@@ -1,0 +1,8 @@
+{
+ 	"base_class": "edict",
+ 	"derivatives":
+	[
+ 	 	"edict_s*",
+ 	 	"edict_t*"
+	]
+}

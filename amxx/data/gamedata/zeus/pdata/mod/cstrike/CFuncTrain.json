@@ -1,0 +1,36 @@
+{
+    "class": "CFuncTrain",
+    "offsets":
+    {
+        "m_vStartPosition":
+        {
+            "type": "Vector",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_pevFirstTarget":
+        {
+            "type": "entvars_t*",
+            "windows": 312,
+            "linux": 332
+        },
+        "m_pevCurrentTarget":
+        {
+            "type": "entvars_t*",
+            "windows": 316,
+            "linux": 336
+        },
+        "m_sounds":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 340
+        },
+        "m_activated":
+        {
+            "type": "BOOL",
+            "windows": 324,
+            "linux": 344
+        }
+    }
+}

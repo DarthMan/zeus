@@ -1,0 +1,42 @@
+{
+    "class": "CFuncMortarField",
+    "offsets":
+    {
+        "m_iszXController":
+        {
+            "type": "int",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_iszYController":
+        {
+            "type": "int",
+            "windows": 296,
+            "linux": 316
+        },
+        "m_flSpread":
+        {
+            "type": "float",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_flDelay":
+        {
+            "type": "float",
+            "windows": 304,
+            "linux": 324
+        },
+        "m_iCount":
+        {
+            "type": "int",
+            "windows": 308,
+            "linux": 328
+        },
+        "m_fControl":
+        {
+            "type": "int",
+            "windows": 312,
+            "linux": 332
+        }
+    }
+}

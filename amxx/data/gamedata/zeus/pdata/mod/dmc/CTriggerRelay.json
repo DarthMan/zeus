@@ -1,0 +1,12 @@
+{
+    "class": "CTriggerRelay",
+    "offsets":
+    {
+        "triggerType":
+        {
+            "type": "int",
+            "windows": 56,
+            "linux": 72
+        }
+    }
+}

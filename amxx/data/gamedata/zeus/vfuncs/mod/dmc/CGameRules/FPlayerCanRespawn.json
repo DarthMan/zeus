@@ -1,0 +1,17 @@
+{
+	"name": "FPlayerCanRespawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "BOOL",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 20,
+		"linux": 20
+	}
+}

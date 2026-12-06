@@ -1,0 +1,16 @@
+{
+	"name": "GetEntityInit",
+	"library": "engine",
+	"return_type": "void*",
+	"arguments":
+	[
+		{
+			"type" : "char*"
+		}
+	],
+	"identifiers":
+	{
+		"windows": "\xE8\x2A\x2A\x2A\x2A\x83\xC4\x04\x5E\x85\xC0",
+		"linux": "@GetEntityInit"
+	}
+}

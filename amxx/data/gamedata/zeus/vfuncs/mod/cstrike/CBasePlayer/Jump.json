@@ -1,0 +1,11 @@
+{
+	"name": "Jump",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 76,
+		"linux": 76
+	}
+}

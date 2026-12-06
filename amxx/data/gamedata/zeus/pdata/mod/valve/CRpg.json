@@ -1,0 +1,30 @@
+{
+    "class": "CRpg",
+    "offsets":
+    {
+        "m_pSpot":
+        {
+            "type": "CLaserSpot*",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_fSpotActive":
+        {
+            "type": "int",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_cActiveRockets":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_usRpg":
+        {
+            "type": "unsigned short",
+            "windows": 200,
+            "linux": 216
+        }
+    }
+}

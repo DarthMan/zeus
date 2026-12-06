@@ -1,0 +1,5 @@
+{
+	"name": "pfnCmd_Args",
+	"library": "engine",
+	"return_type": "const char*"
+}

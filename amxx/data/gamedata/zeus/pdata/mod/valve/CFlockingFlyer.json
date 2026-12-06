@@ -1,0 +1,78 @@
+{
+    "class": "CFlockingFlyer",
+    "offsets":
+    {
+        "m_pSquadLeader":
+        {
+            "type": "CFlockingFlyer*",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_pSquadNext":
+        {
+            "type": "CFlockingFlyer*",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_fTurning":
+        {
+            "type": "BOOL",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_fCourseAdjust":
+        {
+            "type": "BOOL",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_fPathBlocked":
+        {
+            "type": "BOOL",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_vecReferencePoint":
+        {
+            "type": "Vector",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_vecAdjustedVelocity":
+        {
+            "type": "Vector",
+            "windows": 696,
+            "linux": 716
+        },
+        "m_flGoalSpeed":
+        {
+            "type": "float",
+            "windows": 708,
+            "linux": 728
+        },
+        "m_flLastBlockedTime":
+        {
+            "type": "float",
+            "windows": 712,
+            "linux": 732
+        },
+        "m_flFakeBlockedTime":
+        {
+            "type": "float",
+            "windows": 716,
+            "linux": 736
+        },
+        "m_flAlertTime":
+        {
+            "type": "float",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_flFlockNextSoundTime":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        }
+    }
+}

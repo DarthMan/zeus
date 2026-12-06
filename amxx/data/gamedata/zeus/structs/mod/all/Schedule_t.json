@@ -1,0 +1,25 @@
+{
+    "Schedule_t":
+    [
+        {
+            "name": "pTasklist",
+            "type": "Task_t*"
+        },
+        {
+            "name": "cTasks",
+            "type": "int"
+        },
+        {
+            "name": "iInterruptMask",
+            "type": "int"
+        },
+        {
+            "name": "iSoundMask",
+            "type": "int"
+        },
+        {
+            "name": "pName",
+            "type": "const char*"
+        }
+    ]
+}

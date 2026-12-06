@@ -1,0 +1,70 @@
+{
+    "class": "CController",
+    "offsets":
+    {
+        "m_flNextFlinch":
+        {
+            "type": "float",
+            "windows": 720,
+            "linux": 740
+        },
+        "m_flShootTime":
+        {
+            "type": "float",
+            "windows": 724,
+            "linux": 744
+        },
+        "m_flShootEnd":
+        {
+            "type": "float",
+            "windows": 728,
+            "linux": 748
+        },
+        "m_pBall":
+        {
+            "type": "CSprite*",
+            "array_size": 2,
+            "windows": 732,
+            "linux": 752
+        },
+        "m_iBall":
+        {
+            "type": "int",
+            "array_size": 2,
+            "windows": 740,
+            "linux": 760
+        },
+        "m_iBallTime":
+        {
+            "type": "float",
+            "array_size": 2,
+            "windows": 748,
+            "linux": 768
+        },
+        "m_iBallCurrent":
+        {
+            "type": "int",
+            "array_size": 2,
+            "windows": 756,
+            "linux": 776
+        },
+        "m_vecEstVelocity":
+        {
+            "type": "Vector",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_velocity":
+        {
+            "type": "Vector",
+            "windows": 776,
+            "linux": 796
+        },
+        "m_fInCombat":
+        {
+            "type": "int",
+            "windows": 788,
+            "linux": 808
+        }
+    }
+}

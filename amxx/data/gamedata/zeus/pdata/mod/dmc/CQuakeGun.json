@@ -1,0 +1,12 @@
+{
+    "class": "CQuakeGun",
+    "offsets":
+    {
+        "m_pBeam":
+        {
+            "type": "CBaseEntity*",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

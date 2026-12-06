@@ -1,0 +1,11 @@
+{
+	"name": "pfnEntOffsetOfPEntity",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

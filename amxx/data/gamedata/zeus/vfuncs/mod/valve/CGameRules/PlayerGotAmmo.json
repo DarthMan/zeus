@@ -1,0 +1,23 @@
+{
+	"name": "PlayerGotAmmo",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "char*"
+		},
+		{
+			"type": "int"
+		}
+	],
+	"indexes":
+	{
+		"windows": 41,
+		"linux": 41
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"name": "BalanceTeams",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 72,
+		"linux": 73
+	}
+}

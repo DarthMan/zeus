@@ -1,0 +1,12 @@
+{
+    "class": "CSpeaker",
+    "offsets":
+    {
+        "m_preset":
+        {
+            "type": "int",
+            "windows": 84,
+            "linux": 100
+        }
+    }
+}

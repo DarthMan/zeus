@@ -1,0 +1,42 @@
+{
+    "class": "CFlyingMonster",
+    "offsets":
+    {
+        "m_vecTravel":
+        {
+            "type": "Vector",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flightSpeed":
+        {
+            "type": "float",
+            "windows": 676,
+            "linux": 696
+        },
+        "m_stopTime":
+        {
+            "type": "float",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_momentum":
+        {
+            "type": "float",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_pFlapSound":
+        {
+            "type": "const char*",
+            "windows": 688,
+            "linux": 708
+        },
+        "m_flLastZYawTime":
+        {
+            "type": "float",
+            "windows": 692,
+            "linux": 712
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "pmtrace_t":
+    [
+        {
+            "name": "allsolid",
+            "type": "qboolean"
+        },
+        {
+            "name": "startsolid",
+            "type": "qboolean"
+        },
+        {
+            "name": "inopen",
+            "type": "qboolean"
+        },
+        {
+            "name": "inwater",
+            "type": "qboolean"
+        },
+        {
+            "name": "fraction",
+            "type": "float"
+        },
+        {
+            "name": "endpos",
+            "type": "Vector"
+        },
+        {
+            "name": "plane",
+            "type": "pmplane_t"
+        },
+        {
+            "name": "ent",
+            "type": "int"
+        },
+        {
+            "name": "deltavelocity",
+            "type": "Vector"
+        },
+        {
+            "name": "hitgroup",
+            "type": "int"
+        }
+    ]
+}

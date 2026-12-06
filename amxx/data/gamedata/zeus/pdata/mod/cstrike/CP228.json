@@ -1,0 +1,18 @@
+{
+    "class": "CP228",
+    "offsets":
+    {
+        "m_iShell":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 336
+        },
+        "m_usFireP228":
+        {
+            "type": "unsigned short",
+            "windows": 324,
+            "linux": 340
+        }
+    }
+}

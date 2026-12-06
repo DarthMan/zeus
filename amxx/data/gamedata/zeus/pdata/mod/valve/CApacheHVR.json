@@ -1,0 +1,18 @@
+{
+    "class": "CApacheHVR",
+    "offsets":
+    {
+        "m_iTrail":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_vecForward":
+        {
+            "type": "Vector",
+            "windows": 672,
+            "linux": 692
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+	"name": "pfnSetModel",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

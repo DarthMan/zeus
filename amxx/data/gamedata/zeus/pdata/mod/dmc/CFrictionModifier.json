@@ -1,0 +1,12 @@
+{
+    "class": "CFrictionModifier",
+    "offsets":
+    {
+        "m_frictionFraction":
+        {
+            "type": "float",
+            "windows": 48,
+            "linux": 64
+        }
+    }
+}

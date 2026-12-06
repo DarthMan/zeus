@@ -1,0 +1,18 @@
+{
+    "class": "CSprite",
+    "offsets":
+    {
+        "m_lastTime":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_maxFrame":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

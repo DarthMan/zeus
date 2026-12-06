@@ -1,0 +1,23 @@
+{
+	"name": "PlayerKilled",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayer*"
+		},
+		{
+			"type": "entvars_t*"
+		},
+		{
+			"type": "entvars_t*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 29,
+		"linux": 30
+	}
+}

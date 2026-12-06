@@ -1,0 +1,11 @@
+{
+	"name": "CheckAmmo",
+	"class": "CBasePlayer",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 103,
+		"linux": 103
+	}
+}

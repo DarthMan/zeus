@@ -1,0 +1,29 @@
+{
+    "SpotEncounter":
+    [
+        {
+            "name": "from",
+            "type": "NavConnect"
+        },
+        {
+            "name": "fromDir",
+            "type": "int"
+        },
+        {
+            "name": "to",
+            "type": "NavConnect"
+        },
+        {
+            "name": "toDir",
+            "type": "int"
+        },
+        {
+            "name": "path",
+            "type": "Ray"
+        },
+        {
+            "name": "spotList",
+            "type": "SpotOrderList"
+        }
+    ]
+}

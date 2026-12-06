@@ -1,0 +1,67 @@
+{
+    "class": "CTalkMonster",
+    "offsets":
+    {
+        "m_bitsSaid":
+        {
+            "type": "int",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_nSpeak":
+        {
+            "type": "int",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_voicePitch":
+        {
+            "type": "int",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_szGrp":
+        {
+            "type": "const char*",
+            "array_size": 18,
+            "windows": 676,
+            "linux": 696
+        },
+        "m_useTime":
+        {
+            "type": "float",
+            "windows": 748,
+            "linux": 768
+        },
+        "m_iszUse":
+        {
+            "type": "int",
+            "windows": 752,
+            "linux": 772
+        },
+        "m_iszUnUse":
+        {
+            "type": "int",
+            "windows": 756,
+            "linux": 776
+        },
+        "m_flLastSaidSmelled":
+        {
+            "type": "float",
+            "windows": 760,
+            "linux": 780
+        },
+        "m_flStopTalkTime":
+        {
+            "type": "float",
+            "windows": 764,
+            "linux": 784
+        },
+        "m_hTalkTarget":
+        {
+            "type": "ehandle",
+            "windows": 768,
+            "linux": 788
+        }
+    }
+}

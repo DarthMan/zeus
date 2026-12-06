@@ -1,0 +1,18 @@
+{
+    "class": "CRevertSaved",
+    "offsets":
+    {
+        "m_messageTime":
+        {
+            "type": "float",
+            "windows": 136,
+            "linux": 152
+        },
+        "m_loadTime":
+        {
+            "type": "float",
+            "windows": 140,
+            "linux": 156
+        }
+    }
+}

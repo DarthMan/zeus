@@ -1,0 +1,24 @@
+{
+    "class": "CItemHealth",
+    "offsets":
+    {
+        "m_hRotTarget":
+        {
+            "type": "ehandle",
+            "windows": 52,
+            "linux": 68
+        },
+        "m_iHealAmount":
+        {
+            "type": "int",
+            "windows": 60,
+            "linux": 76
+        },
+        "m_iHealType":
+        {
+            "type": "int",
+            "windows": 64,
+            "linux": 80
+        }
+    }
+}

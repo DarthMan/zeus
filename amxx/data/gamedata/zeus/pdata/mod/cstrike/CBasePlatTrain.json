@@ -1,0 +1,24 @@
+{
+    "class": "CBasePlatTrain",
+    "offsets":
+    {
+        "m_bMoveSnd":
+        {
+            "type": "byte",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_bStopSnd":
+        {
+            "type": "byte",
+            "windows": 293,
+            "linux": 313
+        },
+        "m_volume":
+        {
+            "type": "float",
+            "windows": 296,
+            "linux": 316
+        }
+    }
+}

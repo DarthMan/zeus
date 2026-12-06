@@ -1,0 +1,17 @@
+{
+	"name": "AmmoShouldRespawn",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "CBasePlayerAmmo*"
+		}
+	],
+	"indexes":
+	{
+		"windows": 44,
+		"linux": 45
+	}
+}

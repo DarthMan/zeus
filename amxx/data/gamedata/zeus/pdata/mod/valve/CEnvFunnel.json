@@ -1,0 +1,12 @@
+{
+    "class": "CEnvFunnel",
+    "offsets":
+    {
+        "m_iSprite":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        }
+    }
+}

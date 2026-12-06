@@ -1,0 +1,18 @@
+{
+    "class": "CAutoTrigger",
+    "offsets":
+    {
+        "m_globalstate":
+        {
+            "type": "int",
+            "windows": 56,
+            "linux": 72
+        },
+        "triggerType":
+        {
+            "type": "USE_TYPE",
+            "windows": 60,
+            "linux": 76
+        }
+    }
+}

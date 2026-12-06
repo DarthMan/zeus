@@ -1,0 +1,12 @@
+{
+    "class": "CGunTarget",
+    "offsets":
+    {
+        "m_on":
+        {
+            "type": "int",
+            "windows": 628,
+            "linux": 648
+        }
+    }
+}

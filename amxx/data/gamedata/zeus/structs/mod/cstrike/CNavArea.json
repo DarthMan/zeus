@@ -1,0 +1,124 @@
+{
+    "CNavArea":
+    [
+        {
+            "name": "m_id",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_extent",
+            "type": "Extent"
+        },
+        {
+            "name": "m_center",
+            "type": "Vector"
+        },
+        {
+            "name": "m_attributeFlags",
+            "type": "byte"
+        },
+        {
+            "name": "m_place",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_neZ",
+            "type": "float"
+        },
+        {
+            "name": "m_swZ",
+            "type": "float"
+        },
+        {
+            "name": "m_clearedTimestamp",
+            "type": "float",
+            "array_size": 2
+        },
+        {
+            "name": "m_danger",
+            "type": "float",
+            "array_size": 2
+        },
+        {
+            "name": "m_dangerTimestamp",
+            "type": "float",
+            "array_size": 2
+        },
+        {
+            "name": "m_hidingSpotList",
+            "type": "HidingSpotList"
+        },
+        {
+            "name": "m_spotEncounterList",
+            "type": "SpotEncounterList"
+        },
+        {
+            "name": "m_approach",
+            "type": "ApproachInfo",
+            "array_size": 16
+        },
+        {
+            "name": "m_approachCount",
+            "type": "byte"
+        },
+        {
+            "name": "m_marker",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_parent",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_parentHow",
+            "type": "int"
+        },
+        {
+            "name": "m_totalCost",
+            "type": "float"
+        },
+        {
+            "name": "m_costSoFar",
+            "type": "float"
+        },
+        {
+            "name": "m_nextOpen",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_prevOpen",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_openMarker",
+            "type": "unsigned int"
+        },
+        {
+            "name": "m_connect",
+            "type": "NavConnectList",
+            "array_size": 4
+        },
+        {
+            "name": "m_ladder",
+            "type": "NavLadderList",
+            "array_size": 2
+        },
+        {
+            "name": "m_node",
+            "type": "unsigned int",
+            "array_size": 4
+        },
+        {
+            "name": "m_overlapList",
+            "type": "NavAreaList"
+        },
+        {
+            "name": "m_prevHash",
+            "type": "CNavArea*"
+        },
+        {
+            "name": "m_nextHash",
+            "type": "CNavArea*"
+        }
+    ]
+}

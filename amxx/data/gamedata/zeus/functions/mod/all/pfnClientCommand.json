@@ -1,0 +1,11 @@
+{
+	"name": "pfnClientCommand",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	]
+}

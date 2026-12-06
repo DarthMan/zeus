@@ -1,0 +1,13 @@
+{
+    "TutorMessageEventParam":
+    [
+        {
+            "name": "m_data",
+            "type": "char*"
+        },
+        {
+            "name": "m_next",
+            "type": "TutorMessageEventParam*"
+        }
+    ]
+}

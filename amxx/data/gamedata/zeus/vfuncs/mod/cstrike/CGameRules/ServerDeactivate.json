@@ -1,0 +1,11 @@
+{
+	"name": "ServerDeactivate",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "void",
+	"indexes":
+	{
+		"windows": 62,
+		"linux": 63
+	}
+}

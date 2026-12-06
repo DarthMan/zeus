@@ -1,0 +1,24 @@
+{
+    "class": "CCrowbar",
+    "offsets":
+    {
+        "m_iSwing":
+        {
+            "type": "int",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_trHit":
+        {
+            "type": "TraceResult",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_usCrowbar":
+        {
+            "type": "unsigned short",
+            "windows": 248,
+            "linux": 264
+        }
+    }
+}

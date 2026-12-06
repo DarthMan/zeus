@@ -1,0 +1,286 @@
+{
+    "class": "CBaseMonster",
+    "offsets":
+    {
+        "m_afConditions":
+        {
+            "type": "int",
+            "windows": 204,
+            "linux": 224
+        },
+        "m_hEnemy":
+        {
+            "type": "ehandle",
+            "windows": 208,
+            "linux": 228
+        },
+        "m_hTargetEnt":
+        {
+            "type": "ehandle",
+            "windows": 216,
+            "linux": 236
+        },
+        "m_hOldEnemy":
+        {
+            "type": "ehandle",
+            "array_size": 4,
+            "windows": 224,
+            "linux": 244
+        },
+        "m_vecOldEnemy":
+        {
+            "type": "Vector",
+            "array_size": 4,
+            "windows": 256,
+            "linux": 276
+        },
+        "m_flFieldOfView":
+        {
+            "type": "float",
+            "windows": 304,
+            "linux": 324
+        },
+        "m_flWaitFinished":
+        {
+            "type": "float",
+            "windows": 308,
+            "linux": 328
+        },
+        "m_flMoveWaitFinished":
+        {
+            "type": "float",
+            "windows": 312,
+            "linux": 332
+        },
+        "m_Activity":
+        {
+            "type": "int",
+            "windows": 316,
+            "linux": 336
+        },
+        "m_IdealActivity":
+        {
+            "type": "int",
+            "windows": 320,
+            "linux": 340
+        },
+        "m_LastHitGroup":
+        {
+            "type": "int",
+            "windows": 324,
+            "linux": 344
+        },
+        "m_MonsterState":
+        {
+            "type": "int",
+            "windows": 328,
+            "linux": 348
+        },
+        "m_IdealMonsterState":
+        {
+            "type": "int",
+            "windows": 332,
+            "linux": 352
+        },
+        "m_iTaskStatus":
+        {
+            "type": "int",
+            "windows": 336,
+            "linux": 356
+        },
+        "m_pSchedule":
+        {
+            "type": "Schedule_t*",
+            "windows": 340,
+            "linux": 360
+        },
+        "m_iScheduleIndex":
+        {
+            "type": "int",
+            "windows": 344,
+            "linux": 364
+        },
+        "m_Route":
+        {
+            "type": "WayPoint_t",
+            "array_size": 8,
+            "windows": 348,
+            "linux": 368
+        },
+        "m_movementGoal":
+        {
+            "type": "int",
+            "windows": 476,
+            "linux": 496
+        },
+        "m_iRouteIndex":
+        {
+            "type": "int",
+            "windows": 480,
+            "linux": 500
+        },
+        "m_moveWaitTime":
+        {
+            "type": "float",
+            "windows": 484,
+            "linux": 504
+        },
+        "m_vecMoveGoal":
+        {
+            "type": "Vector",
+            "windows": 488,
+            "linux": 508
+        },
+        "m_movementActivity":
+        {
+            "type": "int",
+            "windows": 500,
+            "linux": 520
+        },
+        "m_iAudibleList":
+        {
+            "type": "int",
+            "windows": 504,
+            "linux": 524
+        },
+        "m_afSoundTypes":
+        {
+            "type": "int",
+            "windows": 508,
+            "linux": 528
+        },
+        "m_vecLastPosition":
+        {
+            "type": "Vector",
+            "windows": 512,
+            "linux": 532
+        },
+        "m_iHintNode":
+        {
+            "type": "int",
+            "windows": 524,
+            "linux": 544
+        },
+        "m_afMemory":
+        {
+            "type": "int",
+            "windows": 528,
+            "linux": 548
+        },
+        "m_iMaxHealth":
+        {
+            "type": "int",
+            "windows": 532,
+            "linux": 552
+        },
+        "m_vecEnemyLKP":
+        {
+            "type": "Vector",
+            "windows": 536,
+            "linux": 556
+        },
+        "m_cAmmoLoaded":
+        {
+            "type": "int",
+            "windows": 548,
+            "linux": 568
+        },
+        "m_afCapability":
+        {
+            "type": "int",
+            "windows": 552,
+            "linux": 572
+        },
+        "m_flNextAttack":
+        {
+            "type": "float",
+            "windows": 556,
+            "linux": 576
+        },
+        "m_bitsDamageType":
+        {
+            "type": "int",
+            "windows": 560,
+            "linux": 580
+        },
+        "m_rgbTimeBasedDamage":
+        {
+            "type": "byte",
+            "array_size": 8,
+            "windows": 564,
+            "linux": 584
+        },
+        "m_lastDamageAmount":
+        {
+            "type": "int",
+            "windows": 572,
+            "linux": 592
+        },
+        "m_bloodColor":
+        {
+            "type": "int",
+            "windows": 576,
+            "linux": 596
+        },
+        "m_failSchedule":
+        {
+            "type": "int",
+            "windows": 580,
+            "linux": 600
+        },
+        "m_flHungryTime":
+        {
+            "type": "float",
+            "windows": 584,
+            "linux": 604
+        },
+        "m_flDistTooFar":
+        {
+            "type": "float",
+            "windows": 588,
+            "linux": 608
+        },
+        "m_flDistLook":
+        {
+            "type": "float",
+            "windows": 592,
+            "linux": 612
+        },
+        "m_iTriggerCondition":
+        {
+            "type": "int",
+            "windows": 596,
+            "linux": 616
+        },
+        "m_iszTriggerTarget":
+        {
+            "type": "string_t",
+            "windows": 600,
+            "linux": 620
+        },
+        "m_HackedGunPos":
+        {
+            "type": "Vector",
+            "windows": 604,
+            "linux": 624
+        },
+        "m_scriptState":
+        {
+            "type": "int",
+            "windows": 616,
+            "linux": 636
+        },
+        "m_pCine":
+        {
+            "type": "CCineMonster*",
+            "windows": 620,
+            "linux": 640
+        },
+        "m_flLastYawTime":
+        {
+            "type": "float",
+            "windows": 624,
+            "linux": 644
+        }
+    }
+}

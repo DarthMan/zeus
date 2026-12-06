@@ -1,0 +1,30 @@
+{
+    "class": "CRoach",
+    "offsets":
+    {
+        "m_flLastLightLevel":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_flNextSmellTime":
+        {
+            "type": "float",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_fLightHacked":
+        {
+            "type": "BOOL",
+            "windows": 672,
+            "linux": 692
+        },
+        "m_iMode":
+        {
+            "type": "int",
+            "windows": 676,
+            "linux": 696
+        }
+    }
+}

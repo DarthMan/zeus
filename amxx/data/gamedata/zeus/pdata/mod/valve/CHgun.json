@@ -1,0 +1,30 @@
+{
+    "class": "CHgun",
+    "offsets":
+    {
+        "m_flNextAnimTime":
+        {
+            "type": "float",
+            "windows": 188,
+            "linux": 204
+        },
+        "m_flRechargeTime":
+        {
+            "type": "float",
+            "windows": 192,
+            "linux": 208
+        },
+        "m_iFirePhase":
+        {
+            "type": "int",
+            "windows": 196,
+            "linux": 212
+        },
+        "m_usHornetFire":
+        {
+            "type": "unsigned short",
+            "windows": 200,
+            "linux": 216
+        }
+    }
+}

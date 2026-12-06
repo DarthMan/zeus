@@ -1,0 +1,84 @@
+{
+    "class": "CBasePlayerWeapon",
+    "offsets":
+    {
+        "m_iPlayEmptySound":
+        {
+            "type": "int",
+            "windows": 88,
+            "linux": 104
+        },
+        "m_fFireOnEmpty":
+        {
+            "type": "int",
+            "windows": 92,
+            "linux": 108
+        },
+        "m_flNextPrimaryAttack":
+        {
+            "type": "float",
+            "windows": 96,
+            "linux": 112
+        },
+        "m_flNextSecondaryAttack":
+        {
+            "type": "float",
+            "windows": 100,
+            "linux": 116
+        },
+        "m_flTimeWeaponIdle":
+        {
+            "type": "float",
+            "windows": 104,
+            "linux": 120
+        },
+        "m_iPrimaryAmmoType":
+        {
+            "type": "int",
+            "windows": 108,
+            "linux": 124
+        },
+        "m_iSecondaryAmmoType":
+        {
+            "type": "int",
+            "windows": 112,
+            "linux": 128
+        },
+        "m_iClip":
+        {
+            "type": "int",
+            "windows": 116,
+            "linux": 132
+        },
+        "m_iClientClip":
+        {
+            "type": "int",
+            "windows": 120,
+            "linux": 136
+        },
+        "m_iClientWeaponState":
+        {
+            "type": "int",
+            "windows": 124,
+            "linux": 140
+        },
+        "m_fInReload":
+        {
+            "type": "int",
+            "windows": 128,
+            "linux": 144
+        },
+        "m_iDefaultAmmo":
+        {
+            "type": "int",
+            "windows": 132,
+            "linux": 148
+        },
+        "m_bPlayedIdleAnim":
+        {
+            "type": "int",
+            "windows": 136,
+            "linux": 152
+        }
+    }
+}

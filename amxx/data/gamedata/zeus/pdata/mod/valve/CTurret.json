@@ -1,0 +1,12 @@
+{
+    "class": "CTurret",
+    "offsets":
+    {
+        "m_iStartSpin":
+        {
+            "type": "int",
+            "windows": 776,
+            "linux": 796
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+	"name": "SelectDefaultTeam",
+	"class": "CGameRules",
+	"library": "mod",
+	"return_type": "int",
+	"indexes":
+	{
+		"windows": 80,
+		"linux": 81
+	}
+}

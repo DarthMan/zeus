@@ -1,0 +1,14 @@
+{
+	"name": "pfnSequenceGet",
+	"library": "engine",
+	"return_type": "void*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}

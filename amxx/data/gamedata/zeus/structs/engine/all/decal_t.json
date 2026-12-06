@@ -1,0 +1,37 @@
+{
+    "decal_t":
+    [
+        {
+            "name": "pnext",
+            "type": "decal_t*"
+        },
+        {
+            "name": "psurface",
+            "type": "msurface_t*"
+        },
+        {
+            "name": "dx",
+            "type": "short"
+        },
+        {
+            "name": "dy",
+            "type": "short"
+        },
+        {
+            "name": "texture",
+            "type": "short"
+        },
+        {
+            "name": "scale",
+            "type": "byte"
+        },
+        {
+            "name": "flags",
+            "type": "byte"
+        },
+        {
+            "name": "entityIndex",
+            "type": "short"
+        }
+    ]
+}

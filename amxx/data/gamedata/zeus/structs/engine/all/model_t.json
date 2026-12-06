@@ -1,0 +1,167 @@
+{
+    "model_t":
+    [
+        {
+            "name": "name",
+            "type": "char",
+            "array_size": 64
+        },
+        {
+            "name": "needload",
+            "type": "qboolean"
+        },
+        {
+            "name": "type",
+            "type": "int"
+        },
+        {
+            "name": "numframes",
+            "type": "int"
+        },
+        {
+            "name": "synctype",
+            "type": "int"
+        },
+        {
+            "name": "flags",
+            "type": "int"
+        },
+        {
+            "name": "mins",
+            "type": "Vector"
+        },
+        {
+            "name": "maxs",
+            "type": "Vector"
+        },
+        {
+            "name": "radius",
+            "type": "float"
+        },
+        {
+            "name": "firstmodelsurface",
+            "type": "int"
+        },
+        {
+            "name": "nummodelsurfaces",
+            "type": "int"
+        },
+        {
+            "name": "numsubmodels",
+            "type": "int"
+        },
+        {
+            "name": "submodels",
+            "type": "void*"
+        },
+        {
+            "name": "numplanes",
+            "type": "int"
+        },
+        {
+            "name": "planes",
+            "type": "mplane_t*"
+        },
+        {
+            "name": "numleafs",
+            "type": "int"
+        },
+        {
+            "name": "leafs",
+            "type": "mleaf_s*"
+        },
+        {
+            "name": "numvertexes",
+            "type": "int"
+        },
+        {
+            "name": "vertexes",
+            "type": "void*"
+        },
+        {
+            "name": "numedges",
+            "type": "int"
+        },
+        {
+            "name": "edges",
+            "type": "void*"
+        },
+        {
+            "name": "numnodes",
+            "type": "int"
+        },
+        {
+            "name": "nodes",
+            "type": "mnode_t*"
+        },
+        {
+            "name": "numtexinfo",
+            "type": "int"
+        },
+        {
+            "name": "texinfo",
+            "type": "void*"
+        },
+        {
+            "name": "numsurfaces",
+            "type": "int"
+        },
+        {
+            "name": "surfaces",
+            "type": "msurface_t*"
+        },
+        {
+            "name": "numsurfedges",
+            "type": "int"
+        },
+        {
+            "name": "surfedges",
+            "type": "void*"
+        },
+        {
+            "name": "numclipnodes",
+            "type": "int"
+        },
+        {
+            "name": "clipnodes",
+            "type": "dclipnode_t*"
+        },
+        {
+            "name": "nummarksurfaces",
+            "type": "int"
+        },
+        {
+            "name": "marksurfaces",
+            "type": "void*"
+        },
+        {
+            "name": "hulls",
+            "type": "hull_t",
+            "array_size": 4
+        },
+        {
+            "name": "numtextures",
+            "type": "int"
+        },
+        {
+            "name": "textures",
+            "type": "void*"
+        },
+        {
+            "name": "visdata",
+            "type": "void*"
+        },
+        {
+            "name": "lightdata",
+            "type": "color24*"
+        },
+        {
+            "name": "entities",
+            "type": "char*"
+        },
+        {
+            "name": "cache",
+            "type": "cache_user_t"
+        }
+    ]
+}

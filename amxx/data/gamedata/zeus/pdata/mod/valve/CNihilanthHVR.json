@@ -1,0 +1,36 @@
+{
+    "class": "CNihilanthHVR",
+    "offsets":
+    {
+        "m_flIdealVel":
+        {
+            "type": "float",
+            "windows": 664,
+            "linux": 684
+        },
+        "m_vecIdeal":
+        {
+            "type": "Vector",
+            "windows": 668,
+            "linux": 688
+        },
+        "m_pNihilanth":
+        {
+            "type": "CNihilanth*",
+            "windows": 680,
+            "linux": 700
+        },
+        "m_hTouch":
+        {
+            "type": "ehandle",
+            "windows": 684,
+            "linux": 704
+        },
+        "m_nFrames":
+        {
+            "type": "int",
+            "windows": 692,
+            "linux": 712
+        }
+    }
+}

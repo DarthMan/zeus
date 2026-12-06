@@ -1,0 +1,66 @@
+{
+    "BotProfile":
+    [
+        {
+            "name": "m_name",
+            "type": "char*"
+        },
+        {
+            "name": "m_aggression",
+            "type": "float"
+        },
+        {
+            "name": "m_skill",
+            "type": "float"
+        },
+        {
+            "name": "m_teamwork",
+            "type": "float"
+        },
+        {
+            "name": "m_weaponPreference",
+            "type": "int",
+            "array_size": 16
+        },
+        {
+            "name": "m_weaponPreferenceCount",
+            "type": "int"
+        },
+        {
+            "name": "m_cost",
+            "type": "int"
+        },
+        {
+            "name": "m_skin",
+            "type": "int"
+        },
+        {
+            "name": "m_difficultyFlags",
+            "type": "byte"
+        },
+        {
+            "name": "m_voicePitch",
+            "type": "int"
+        },
+        {
+            "name": "m_reactionTime",
+            "type": "float"
+        },
+        {
+            "name": "m_attackDelay",
+            "type": "float"
+        },
+        {
+            "name": "m_teams",
+            "type": "int"
+        },
+        {
+            "name": "m_prefersSilencer",
+            "type": "bool"
+        },
+        {
+            "name": "m_voiceBank",
+            "type": "int"
+        }
+    ]
+}

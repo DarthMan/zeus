@@ -1,0 +1,36 @@
+{
+    "class": "CRecharge",
+    "offsets":
+    {
+        "m_flNextCharge":
+        {
+            "type": "float",
+            "windows": 292,
+            "linux": 312
+        },
+        "m_iReactivate":
+        {
+            "type": "int",
+            "windows": 296,
+            "linux": 316
+        },
+        "m_iJuice":
+        {
+            "type": "int",
+            "windows": 300,
+            "linux": 320
+        },
+        "m_iOn":
+        {
+            "type": "int",
+            "windows": 304,
+            "linux": 324
+        },
+        "m_flSoundTime":
+        {
+            "type": "float",
+            "windows": 308,
+            "linux": 328
+        }
+    }
+}
