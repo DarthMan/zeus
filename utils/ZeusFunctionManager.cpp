@@ -5088,6 +5088,22 @@ bool ZeusFunctionManager::UsesHiddenStructReturn(const ZeusFunction* pFunc, int*
     #endif
 }
 
+bool ZeusFunctionManager::UsesHiddenComplexTypeReturn(const ZeusFunction* pFunc) const
+{
+    if (pFunc == nullptr || pFunc->stReturnArray.IsArray() || this->m_pTypeParser == nullptr)
+    {
+        return false;
+    }
+
+    ZeusTypeConfig* pRetCfg = this->m_pTypeParser->GetType(pFunc->strReturnType);
+    return (pRetCfg != nullptr && pRetCfg->bIsComplexStruct && pRetCfg->iSize > 8);
+}
+
+bool ZeusFunctionManager::HasHiddenReturnPointer(const ZeusFunction* pFunc, int* pOutStructSize) const
+{
+    return (this->UsesHiddenStructReturn(pFunc, pOutStructSize) || this->UsesHiddenComplexTypeReturn(pFunc));
+}
+
 void* ZeusFunctionManager::AllocateTempStructReturnBuffer(size_t uByteSize)
 {
     size_t uAllocBytes = (uByteSize > 0) ? uByteSize : sizeof(uint32_t);
@@ -6532,7 +6548,7 @@ bool ZeusFunctionManager::ReadNativeArrayToCells(
     size_t uTotal = static_cast<size_t>(stArray.iTotalElements);
     vecOutCells.assign(uTotal, 0);
 
-    if (pNativeBase == nullptr)
+    if (pNativeBase == nullptr || reinterpret_cast<uintptr_t>(pNativeBase) < 0x10000u)
     {
         return true;
     }
@@ -7461,10 +7477,16 @@ cell ZeusFunctionManager::ExecuteFunction(ZeusFunction* pFn, void* pTarget, cons
         }
         #endif
     }
-    else if (!pFn->stReturnArray.IsArray() && pRetCfg && pRetCfg->bIsComplexStruct && pRetCfg->iSize > 8)
+    else if (this->UsesHiddenComplexTypeReturn(pFn))
     {
         bUseHiddenPointer = true;
         vecFinalStack.insert(vecFinalStack.begin(), reinterpret_cast<std::uint32_t>(&flReturnBuffer));
+        #ifndef ZEUS_IS_WINDOWS
+        if (pFn->eCallConv == ZeusCall_Cdecl)
+        {
+            uCalleePopBytes = 4;
+        }
+        #endif
     }
 
     // 3. Delegate execution to the JIT bridge
@@ -7800,11 +7822,13 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
 
     int iStructSretSize = 0;
     bool bUsesStructSret = g_pFunctionManager->UsesHiddenStructReturn(pFunc, &iStructSretSize);
+    bool bUsesComplexRet = g_pFunctionManager->UsesHiddenComplexTypeReturn(pFunc);
+    bool bHasHiddenRetPtr = (bUsesStructSret || bUsesComplexRet);
     std::uint32_t uHiddenSretPtr = 0;
 
     #ifndef ZEUS_IS_WINDOWS
     // LINUX System V i386: Hidden sret buffer pointer is always at [ESP+4], even before 'this'
-    if (bUsesStructSret)
+    if (bHasHiddenRetPtr)
     {
         uHiddenSretPtr = pStack[iStackOffset++];
         vecRawEngineStack.push_back(uHiddenSretPtr);
@@ -7829,7 +7853,7 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
 
     #ifdef ZEUS_IS_WINDOWS
     // WINDOWS x86: Hidden sret buffer pointer is at [ESP+4] (after ECX 'this' extraction)
-    if (bUsesStructSret)
+    if (bHasHiddenRetPtr)
     {
         uHiddenSretPtr = pStack[iStackOffset++];
         vecRawEngineStack.push_back(uHiddenSretPtr);
@@ -7981,6 +8005,8 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
     cell cPrevEngineReturn = g_pFunctionManager->m_cActiveEngineReturn;
     void* pPrevHookSretBuf = g_pFunctionManager->m_pActiveHookSretBuffer;
     int iPrevHookSretSize = g_pFunctionManager->m_iActiveHookSretSize;
+    void* pPrevHookComplexRetPtr = g_pFunctionManager->m_pActiveHookComplexRetPtr;
+    bool bPrevHookComplexRetOverridden = g_pFunctionManager->m_bActiveHookComplexRetOverridden;
     std::vector<ZeusHookArraySlot>* pPrevArraySlots = g_pFunctionManager->m_pActiveHookArraySlots;
     std::vector<ZeusHookScalarRefSlot>* pPrevScalarRefSlots = g_pFunctionManager->m_pActiveHookScalarRefSlots;
     std::vector<std::uint32_t>* pPrevHookPawnArgs = g_pFunctionManager->m_pActiveHookPawnArgs;
@@ -7988,9 +8014,11 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
 
     g_pFunctionManager->m_pActiveHookContext = pHook;
     g_pFunctionManager->m_pActiveEngineStack = vecRawEngineStack.data();
-    g_pFunctionManager->m_cActiveEngineReturn = bUsesStructSret ? static_cast<cell>(uHiddenSretPtr) : 0;
+    g_pFunctionManager->m_cActiveEngineReturn = bHasHiddenRetPtr ? static_cast<cell>(uHiddenSretPtr) : 0;
     g_pFunctionManager->m_pActiveHookSretBuffer = bUsesStructSret ? reinterpret_cast<void*>(static_cast<uintptr_t>(uHiddenSretPtr)) : nullptr;
     g_pFunctionManager->m_iActiveHookSretSize = bUsesStructSret ? iStructSretSize : 0;
+    g_pFunctionManager->m_pActiveHookComplexRetPtr = bUsesComplexRet ? reinterpret_cast<void*>(static_cast<uintptr_t>(uHiddenSretPtr)) : nullptr;
+    g_pFunctionManager->m_bActiveHookComplexRetOverridden = false;
     g_pFunctionManager->m_pActiveHookArraySlots = &vecArraySlots;
     g_pFunctionManager->m_pActiveHookScalarRefSlots = &vecScalarRefSlots;
     g_pFunctionManager->m_pActiveHookPawnArgs = &vecPawnArgs;
@@ -8007,6 +8035,8 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
     g_pFunctionManager->m_cActiveEngineReturn = cPrevEngineReturn;
     g_pFunctionManager->m_pActiveHookSretBuffer = pPrevHookSretBuf;
     g_pFunctionManager->m_iActiveHookSretSize = iPrevHookSretSize;
+    g_pFunctionManager->m_pActiveHookComplexRetPtr = pPrevHookComplexRetPtr;
+    g_pFunctionManager->m_bActiveHookComplexRetOverridden = bPrevHookComplexRetOverridden;
     g_pFunctionManager->m_pActiveHookArraySlots = pPrevArraySlots;
     g_pFunctionManager->m_pActiveHookScalarRefSlots = pPrevScalarRefSlots;
     g_pFunctionManager->m_pActiveHookPawnArgs = pPrevHookPawnArgs;
@@ -8193,12 +8223,12 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
     pHook->pfnCxxPostCallback = pfnCxxCallback;
 
     int iRetBytes = 0;
-    bool bUsesStructSret = this->UsesHiddenStructReturn(pFunc, nullptr);
+    bool bHasHiddenRetPtr = this->HasHiddenReturnPointer(pFunc);
 
     #ifdef ZEUS_IS_WINDOWS
     if (pFunc->eCallConv == ZeusCall_Thiscall || pFunc->eCallConv == ZeusCall_Stdcall)
     {
-        if (bUsesStructSret)
+        if (bHasHiddenRetPtr)
         {
             iRetBytes += 4;
         }
@@ -8228,7 +8258,7 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
         }
     }
     #else
-    if (bUsesStructSret && pFunc->eCallConv == ZeusCall_Cdecl)
+    if (bHasHiddenRetPtr && pFunc->eCallConv == ZeusCall_Cdecl)
     {
         iRetBytes += 4;
     }
@@ -8708,7 +8738,8 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
             vecFinalStack.erase(vecFinalStack.begin());
         }
         #else
-        if (this->m_pActiveHookSretBuffer != nullptr && pFunc->eCallConv == ZeusCall_Cdecl)
+        if ((this->m_pActiveHookSretBuffer != nullptr || this->m_pActiveHookComplexRetPtr != nullptr) &&
+            pFunc->eCallConv == ZeusCall_Cdecl)
         {
             uCalleePopBytes = 4;
         }
@@ -8735,6 +8766,28 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
                 }
             }
             this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+        }
+        else if (this->m_pActiveHookComplexRetPtr != nullptr)
+        {
+            float* pRetFloats = reinterpret_cast<float*>(this->m_pActiveHookComplexRetPtr);
+            if (reinterpret_cast<uintptr_t>(pRetFloats) >= 0x10000u)
+            {
+                if (iPluginStatus == Zeus_Override && this->m_bActiveHookComplexRetOverridden)
+                {
+                    for (int i = 0; i < 3; i++)
+                    {
+                        pRetFloats[i] = this->m_vecLastResult[i];
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < 3; i++)
+                    {
+                        this->m_vecLastResult[i] = pRetFloats[i];
+                    }
+                }
+            }
+            this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookComplexRetPtr);
         }
         else if (iPluginStatus == Zeus_Override)
         {
@@ -8780,6 +8833,18 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
                 }
             }
             this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+        }
+        else if (this->m_pActiveHookComplexRetPtr != nullptr)
+        {
+            const float* pRetFloats = reinterpret_cast<const float*>(this->m_pActiveHookComplexRetPtr);
+            if (reinterpret_cast<uintptr_t>(pRetFloats) >= 0x10000u)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    this->m_vecLastResult[i] = pRetFloats[i];
+                }
+            }
+            this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookComplexRetPtr);
         }
         else
         {
@@ -8832,6 +8897,10 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
             }
         }
         this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+    }
+    else if (this->m_pActiveHookComplexRetPtr != nullptr)
+    {
+        this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookComplexRetPtr);
     }
 
     if (pHook->pfnCxxPostCallback != nullptr)

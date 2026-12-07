@@ -693,15 +693,20 @@ inline namespace ZeusNatives
         if (pCfg && pCfg->bIsComplexStruct)
         {
             cell* pPawnArray = MF_GetAmxAddr(hPlugin, cRawPawnVal);
-            float* pEngineBuffer = reinterpret_cast<float*>(g_pFunctionManager->m_cActiveEngineReturn);
+            float* pEngineBuffer = (g_pFunctionManager->m_pActiveHookComplexRetPtr != nullptr)
+                ? reinterpret_cast<float*>(g_pFunctionManager->m_pActiveHookComplexRetPtr)
+                : reinterpret_cast<float*>(g_pFunctionManager->m_cActiveEngineReturn);
 
-            if (pEngineBuffer)
+            for (int i = 0; i < pCfg->iElementCount && i < 3; i++)
             {
-                for (int i = 0; i < pCfg->iElementCount; i++)
+                float flVal = amx_ctof(pPawnArray[i]);
+                g_pFunctionManager->m_vecLastResult[i] = flVal;
+                if (pEngineBuffer && reinterpret_cast<uintptr_t>(pEngineBuffer) >= 0x10000u)
                 {
-                    pEngineBuffer[i] = amx_ctof(pPawnArray[i]);
+                    pEngineBuffer[i] = flVal;
                 }
             }
+            g_pFunctionManager->m_bActiveHookComplexRetOverridden = true;
             return 1;
         }
         else if (pCfg && pCfg->szHandler == "StringTHandler")
@@ -800,7 +805,7 @@ inline namespace ZeusNatives
         cell cRawPawnVal = pParams[2];
         int iPhysicalStackOffset = 0;
 
-        if (g_pFunctionManager->UsesHiddenStructReturn(pFunc, nullptr))
+        if (g_pFunctionManager->HasHiddenReturnPointer(pFunc))
         {
             #ifdef ZEUS_IS_WINDOWS
             if (pFunc->strClassName.empty() || iStackIndex > 0)

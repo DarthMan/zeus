@@ -93,26 +93,30 @@
     {
         "baseType": "float",
         "size": 12,
+        "element_size": 4,
         "elements": 3,
-        "pass": "value",
+        "pass_windows": "value",
+        "pass_linux": "reference",
         "handler": "VectorHandler",
-        "is_complex_struct_windows": true
+        "is_complex_struct": true
     },
     "Vector&":
     {
         "baseType": "float",
         "size": 4,
+        "element_size": 4,
         "elements": 3,
         "pass": "reference",
-        "is_complex_struct_windows": true
+        "is_complex_struct": true
     },
     "Vector*":
     {
         "baseType": "float",
         "size": 4,
+        "element_size": 4,
         "elements": 3,
         "pass": "pointer",
-        "is_complex_struct_windows": true
+        "is_complex_struct": true
     },
     "Vector2D":
     {

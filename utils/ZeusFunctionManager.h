@@ -394,6 +394,8 @@ public:
     bool IsStructPointerType(const std::string& strType, std::string* pOutBaseStruct = nullptr) const;
     bool IsStructValueType(const std::string& strType, int* pOutStructSize = nullptr) const;
     bool UsesHiddenStructReturn(const ZeusFunction* pFunc, int* pOutStructSize = nullptr) const;
+    bool UsesHiddenComplexTypeReturn(const ZeusFunction* pFunc) const;
+    bool HasHiddenReturnPointer(const ZeusFunction* pFunc, int* pOutStructSize = nullptr) const;
     static bool HasInlineArraySyntax(const std::string& strType);
     inline static bool IsCStringType(const ZeusTypeConfig* pCfg) noexcept
     {
@@ -544,6 +546,8 @@ public:
     cell m_cActiveEngineReturn = 0;
     void* m_pActiveHookSretBuffer = nullptr;
     int m_iActiveHookSretSize = 0;
+    void* m_pActiveHookComplexRetPtr = nullptr;
+    bool m_bActiveHookComplexRetOverridden = false;
     std::vector<ZeusHookArraySlot>* m_pActiveHookArraySlots = nullptr;
     std::vector<ZeusHookScalarRefSlot>* m_pActiveHookScalarRefSlots = nullptr;
     std::vector<std::uint32_t>* m_pActiveHookPawnArgs = nullptr;
