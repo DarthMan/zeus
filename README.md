@@ -29,6 +29,7 @@ Repository: https://github.com/DarthMan/zeus
 - [Pawn API Reference](#pawn-api-reference)
   - [Engine & Class Info](#engine--class-info)
   - [Function Lookup & Calling](#function-lookup--calling)
+  - [Struct Function Pointers & `pmove` Support](#struct-function-pointers--pmove-support)
   - [Hooking & Hook Context](#hooking--hook-context)
   - [Entvars, Globals, Memory & Private Data](#entvars-globals-memory--private-data)
   - [Structures (Read, Write, Allocate, Pack)](#structures-read-write-allocate-pack)
@@ -41,7 +42,8 @@ Repository: https://github.com/DarthMan/zeus
 
 ## Features
 
-- **Function calling & trampoline hooking**: Resolve non-virtual, virtual, `g_engfuncs` / `dllapi_table` / `newapi_table`, Metamod plugin, and third-party AMXX module functions; call functions bypassing or triggering hooks, inspect or override return values and pre-hook parameters, and support `cdecl`, `stdcall`, `thiscall`, and `fastcall`.
+- **Function calling & trampoline hooking**: Resolve non-virtual, virtual, `g_engfuncs` / `dllapi_table` / `newapi_table`, Metamod plugin, third-party AMXX module, and live struct function-pointer slots (e.g. `playermove_t::PM_PlaySound`, `enginefuncs_t`, `DLL_FUNCTIONS`); call functions bypassing or triggering hooks, inspect or override return values (including x86 struct-by-value `sret` returns like `pmtrace_t` and 64-bit `double`), inspect or modify pre-hook parameters, and support `cdecl`, `stdcall`, `thiscall`, and `fastcall`.
+- **Full `pmove` (`playermove_t`) support**: Includes gamedata definitions for GameDLL PM exports (`pfnPM_Move`, `pfnPM_Init`, `pfnPM_FindTextureType`), all 29 `playermove_t` callback functions (`PM_PlaySound`, `PM_TraceTexture`, `PM_PlayerTrace`, `PM_TraceLine`, `PM_PlaybackEventFull`, etc.), and nested structs (`playermove_t`, `physent_t`, `usercmd_t`, `pmtrace_t`, `pmplane_t`, `movevars_s`, `trace_t`, `plane_t`, `hull_t`, `model_t`).
 - **Signature, symbol, offset, & Sigil lookup**: Supports `@symbol` exports, byte patterns (`\x55\x8B\xEC` or `55 8B EC ?? ??`), hex/decimal RVAs (auto-rebasing Windows IDA `0x10000000` addresses), vtable indexes, and Base-86 Zeus Sigils (v2/v3 compiler-invariant structural fingerprints) with zero-reboot generation via console or IDA Pro (`sigil.py`).
 - **Typed struct & memory access**: Read and write fields inside `entvars_t`, `globalvars_t`, `pvPrivateData` (`pdata`), global variables (`memory/`), raw pointers, and nested C++ structs/arrays without duplicate pointer JSONs.
 - **Runtime struct allocation & packing**: Zero-allocate single structs or contiguous struct arrays, clone memory structs, pack scattered instances into contiguous arrays (e.g. `Task_t[]` for `Schedule_t::pTasklist`), and intern string pointers in a map-scoped pool cleared automatically on map change.
@@ -442,14 +444,30 @@ Includes: [amxx/scripting/include/zeus.inc](amxx/scripting/include/zeus.inc) and
 - `native ZeusFunction: Zeus_GetFunctionFromClass(const szEntityClass[], const szName[], const szClass[] = "");` — Spawns a temporary entity to resolve a virtual slot.
 - `native ZeusFunction: Zeus_GetFunctionFromEntity(const iEntId, const szName[], const szClass[] = "");`
 - `native ZeusFunction: Zeus_GetFunctionFromObject(const any: pObject, const szName[], const szClass[] = "");` — For non-entity vtable objects such as `CGameRules`.
+- `native ZeusFunction: Zeus_CreateFunctionFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], const szFuncName[] = "");` — Resolves a function-pointer member from a live struct (e.g. `pmove->PM_PlaySound`) into a `ZeusFunction` handle supporting both hooking and calling.
 - `native Zeus_GetFunctionAddress(ZeusFunction: hFunc);`
 - `native any: Zeus_CallFunction(ZeusFunction: iFuncHandle, any: ...);` — Temporarily disarms any active Zeus hook on the target so hooks are not triggered.
 - `native any: Zeus_CallFunctionEx(ZeusFunction: iFuncHandle, any: ...);` — Calls through active Zeus hooks (`super` / normal entry point).
+- `native any: Zeus_CallFunctionFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], any: ...);` — Calls a struct function-pointer slot directly while bypassing active Zeus hooks.
+- `native any: Zeus_CallFunctionExFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], any: ...);` — Calls a struct function-pointer slot and triggers any active Zeus hooks.
 - `native Zeus_GetVectorResult(Float: fVecOutput[3]);`
 - `native Zeus_GetArrayResult(any: arrOutput[]);` — Copies 1D or N-D return arrays when `return_type` uses `array_size`.
 - `native Zeus_GetStringResult(szOutput[], iLen);`
 
 For class methods, the first variadic argument after `iFuncHandle` is always the `this` pointer / entity ID.
+
+### Struct Function Pointers & `pmove` Support
+
+Zeus supports reading, modifying, calling, and hooking `playermove_t` (`pmove`) data and callbacks across HLDS, ReHLDS, Xash3D, and Sven Co-op:
+
+- **Structs (`structs/engine/all/`)**: `playermove_t`, `physent_t`, `usercmd_t`, `pmtrace_t`, `pmplane_t`, `movevars_s`, `hull_t`, `model_t`, `plane_t`, and `trace_t`.
+- **GameDLL PM exports (`functions/mod/all/`)**: `pfnPM_Move`, `pfnPM_Init`, and `pfnPM_FindTextureType` (plus 1-byte `char` return handling).
+- **All 29 `playermove_t` engine callbacks (`functions/engine/all/`)**: `PM_Info_ValueForKey`, `PM_Particle`, `PM_TestPlayerPosition`, `Con_NPrintf`, `Con_DPrintf`, `Con_Printf`, `Sys_FloatTime`, `PM_StuckTouch`, `PM_PointContents`, `PM_TruePointContents`, `PM_HullPointContents`, `PM_PlayerTrace`, `PM_TraceLine`, `RandomLong`, `RandomFloat`, `PM_GetModelType`, `PM_GetModelBounds`, `PM_HullForBsp`, `PM_TraceModel`, `COM_FileSize`, `COM_LoadFile`, `COM_FreeFile`, `memfgets`, `PM_PlaySound`, `PM_TraceTexture`, `PM_PlaybackEventFull`, `PM_PlayerTraceEx`, `PM_TestPlayerPositionEx`, and `PM_TraceLineEx`.
+- **Struct-by-value (`sret`) & `double` ABI support**: Functions returning structs by value (such as `PM_PlayerTrace` and `PM_PlayerTraceEx` returning `pmtrace_t`) yield a `pmtrace_t*` pointer directly readable/writable via `Zeus_GetStructMember`, `Zeus_SetStructMember`, `Zeus_GetHookReturn`, and `Zeus_SetHookReturn`. `double` returns (such as `Sys_FloatTime`) map to Pawn `Float:`.
+- **Callback pointer arguments**: `pfnIgnore` callback arguments in `PM_PlayerTraceEx`, `PM_TestPlayerPositionEx`, and `PM_TraceLineEx` accept `0` or a raw callback pointer (`void*`).
+- **Safe hook unregistration**: `Zeus_RemoveHook` can safely be called from inside an active pre/post hook callback (for example, capturing `g_pMove` in `OnPM_Move_Post` or `OnPM_Init_Post` and unregistering the setup hook immediately).
+
+Example plugin: [amxx/scripting/zeus_pmove_test.sma](amxx/scripting/zeus_pmove_test.sma).
 
 ### Hooking & Hook Context
 
@@ -640,6 +658,58 @@ public TracePlayerAim(const iPlayer)
 }
 ```
 
+### 4. Hooking & Calling `pmove->PM_PlaySound`
+
+```pawn
+#include <amxmodx>
+#include <zeus>
+
+new g_pMove = 0;
+new ZeusHook: g_hHookPM_Move = ZEUS_INVALID_HOOK;
+new ZeusFunction: g_hFuncPM_PlaySound = ZEUS_INVALID_FUNCTION;
+
+public plugin_precache()
+{
+    new ZeusFunction: hFuncPM_Move = Zeus_GetFunction("pfnPM_Move");
+    if (hFuncPM_Move != ZEUS_INVALID_FUNCTION)
+    {
+        g_hHookPM_Move = Zeus_CreateHook(hFuncPM_Move, "OnPM_Move_Post", true);
+    }
+}
+
+public OnPM_Move_Post(const pMove, const iServer)
+{
+    g_pMove = pMove;
+
+    // Safely unregister one-shot setup hook after capturing pMove
+    if (g_hHookPM_Move != ZEUS_INVALID_HOOK)
+    {
+        Zeus_RemoveHook(g_hHookPM_Move);
+        g_hHookPM_Move = ZEUS_INVALID_HOOK;
+    }
+
+    g_hFuncPM_PlaySound = Zeus_CreateFunctionFromStruct(g_pMove, "playermove_t", "PM_PlaySound");
+    if (g_hFuncPM_PlaySound != ZEUS_INVALID_FUNCTION)
+    {
+        Zeus_CreateHook(g_hFuncPM_PlaySound, "OnPM_PlaySound_Pre", false);
+    }
+}
+
+public ZeusHookReturn: OnPM_PlaySound_Pre(const iChannel, const szSample[], const Float: fVolume, const Float: fAttenuation, const iFlags, const iPitch)
+{
+    new iID = g_pMove ? (Zeus_GetStructMember(g_pMove, "playermove_t", "player_index") + 1) : 0;
+    server_print("PM_PlaySound: id=%d sample=%s vol=%.2f", iID, szSample, fVolume);
+
+    // Call without triggering hooks:
+    // Zeus_CallFunctionFromStruct(g_pMove, "playermove_t", "PM_PlaySound", iChannel, szSample, fVolume, fAttenuation, iFlags, iPitch);
+
+    // Call triggering hooks:
+    // Zeus_CallFunctionExFromStruct(g_pMove, "playermove_t", "PM_PlaySound", iChannel, szSample, fVolume, fAttenuation, iFlags, iPitch);
+
+    return Zeus_Ignored;
+}
+```
+
 ---
 
 ## Building from Source
@@ -678,7 +748,7 @@ AMBuild compiles [lcom.c](lcom.c) and wraps GLIBC symbols so the `.so` remains c
 
 ### GitHub Actions CI
 
-Pushes and pull requests to `alpha` or `main` run [.github/workflows/ambuild.yml](.github/workflows/ambuild.yml), which checks out `alliedmodders/hlsdk`, `alliedmodders/metamod-hl1`, and `alliedmodders/amxmodx`, builds both `zeus_amxx.dll` and `zeus_amxx_i386.so` via AMBuild, and packages them together with `amxx/` as workflow artifacts.
+Pushes and pull requests to `alpha` or `main` run [.github/workflows/ambuild.yml](.github/workflows/ambuild.yml), which checks out `alliedmodders/hlsdk`, `alliedmodders/metamod-hl1`, and `alliedmodders/amxmodx`, builds both `zeus_amxx.dll` and `zeus_amxx_i386.so` via AMBuild, packages them together with `amxx/` as workflow artifacts, and automatically publishes pushes on `alpha` to the rolling `alpha-latest` release.
 
 ### Linux CMake (`build.sh`)
 

@@ -393,9 +393,9 @@ cell ZeusPrivateData::Get(AMX* hPlugin, cell* pParams)
             pOffsetData->stArray) ? 1 : 0;
     }
 
-    // Explicitly separate string_t from char pointers and char arrays
+    // Explicitly separate string_t and scalar 1-byte char from C-string pointers
     bool bIsStringT = (pCfg && pCfg->szHandler == "StringTHandler");
-    bool bIsString = (pCfg && pCfg->szBaseType == "string" && !bIsStringT);
+    bool bIsString = ZeusFunctionManager::IsCStringType(pCfg);
     bool bIsStruct = (pCfg && pCfg->bIsComplexStruct);
 
     // --- STRUCTURE CHECK ---
@@ -420,7 +420,7 @@ cell ZeusPrivateData::Get(AMX* hPlugin, cell* pParams)
         }
 
         bIsStringT = (pCfg && pCfg->szHandler == "StringTHandler");
-        bIsString = (pCfg && pCfg->szBaseType == "string" && !bIsStringT);
+        bIsString = ZeusFunctionManager::IsCStringType(pCfg);
         bIsStruct = (pCfg && pCfg->bIsComplexStruct);
     }
     else
@@ -497,7 +497,9 @@ cell ZeusPrivateData::Get(AMX* hPlugin, cell* pParams)
     }
     else if (pCfg && pCfg->szBaseType == "float")
     {
-        float flVal = GetPdata<float>(pPrivateData, iOffset, iElement);
+        float flVal = (pCfg->iSize == 8)
+            ? static_cast<float>(GetPdata<double>(pPrivateData, iOffset, iElement))
+            : GetPdata<float>(pPrivateData, iOffset, iElement);
         return amx_ftoc(flVal);
     }
     else if (pCfg && pCfg->szHandler == "EhandleHandler")
@@ -686,7 +688,7 @@ cell ZeusPrivateData::Set(AMX* hPlugin, cell* pParams)
     }
 
     bool bIsStringT = (pCfg && pCfg->szHandler == "StringTHandler");
-    bool bIsString = (pCfg && pCfg->szBaseType == "string" && !bIsStringT);
+    bool bIsString = ZeusFunctionManager::IsCStringType(pCfg);
     bool bIsStruct = (pCfg && pCfg->bIsComplexStruct);
 
     // --- STRUCTURE CHECK ---
@@ -698,7 +700,7 @@ cell ZeusPrivateData::Set(AMX* hPlugin, cell* pParams)
         }
 
         bIsStringT = (pCfg && pCfg->szHandler == "StringTHandler");
-        bIsString = (pCfg && pCfg->szBaseType == "string" && !bIsStringT);
+        bIsString = ZeusFunctionManager::IsCStringType(pCfg);
         bIsStruct = (pCfg && pCfg->bIsComplexStruct);
     }
     // -------------------------
@@ -744,7 +746,14 @@ cell ZeusPrivateData::Set(AMX* hPlugin, cell* pParams)
     else if (pCfg && pCfg->szBaseType == "float")
     {
         cell cRawVal = this->m_pFuncManager->UnwrapPawnCell(hPlugin, pParams[4]);
-        SetPdata<float>(pPrivateData, iOffset, amx_ctof(cRawVal), iElement);
+        if (pCfg->iSize == 8)
+        {
+            SetPdata<double>(pPrivateData, iOffset, static_cast<double>(amx_ctof(cRawVal)), iElement);
+        }
+        else
+        {
+            SetPdata<float>(pPrivateData, iOffset, amx_ctof(cRawVal), iElement);
+        }
         return 1;
     }
     else if (pCfg && pCfg->szHandler == "EhandleHandler")

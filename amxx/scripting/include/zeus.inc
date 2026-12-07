@@ -125,6 +125,20 @@ native ZeusFunction: Zeus_GetFunctionFromEntity(const iEntId, const szName[], co
 native ZeusFunction: Zeus_GetFunctionFromObject(const any: pObject, const szName[], const szClass[] = "");
 
 /**
+ * Resolves and binds a function handle from a function-pointer member inside a live memory structure
+ * (for example, pmove->PM_PlaySound on playermove_t, or function slots on enginefuncs_t / DLL_FUNCTIONS).
+ * The returned ZeusFunction handle supports both hooking (Zeus_CreateHook) and calling (Zeus_CallFunction / Zeus_CallFunctionEx).
+ *
+ * @param pBaseAddress   The memory pointer to the structure instance (e.g., pmove).
+ * @param szStructName   The name of the structure definition (e.g., "playermove_t").
+ * @param szMemberName   The name of the function-pointer member inside the struct (e.g., "PM_PlaySound").
+ * @param szFuncName     Optional function JSON name if different from szMemberName (defaults to szMemberName).
+ *
+ * @return               A handle to the resolved function, or ZEUS_INVALID_FUNCTION on failure.
+ */
+native ZeusFunction: Zeus_CreateFunctionFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], const szFuncName[] = "");
+
+/**
  * Retrieves the raw physical memory address of a resolved Zeus function.
  * 
  * @param hFunc          The handle to the Zeus function.
@@ -160,6 +174,33 @@ native any: Zeus_CallFunction(ZeusFunction: iFuncHandle, any: ...);
  *                      For Vectors or Strings, use Result retrieval natives immediately after.
  */
 native any: Zeus_CallFunctionEx(ZeusFunction: iFuncHandle, any: ...);
+
+/**
+ * Calls a function-pointer member directly from a structure instance without triggering active Zeus hooks.
+ *
+ * @param pBaseAddress   The memory pointer to the structure instance (e.g., pmove).
+ * @param szStructName   The name of the structure definition (e.g., "playermove_t").
+ * @param szMemberName   The name of the function-pointer member inside the struct (e.g., "PM_PlaySound").
+ * @param ...            The arguments required by the function.
+ *
+ * @return               The result (int, bool, float, struct pointer, or EntID).
+ *                       For Vectors or Strings, use Result retrieval natives immediately after.
+ */
+native any: Zeus_CallFunctionFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], any: ...);
+
+/**
+ * Calls a function-pointer member directly from a structure instance and triggers any active Zeus hooks
+ * (behaving identically to Zeus_CallFunctionEx).
+ *
+ * @param pBaseAddress   The memory pointer to the structure instance (e.g., pmove).
+ * @param szStructName   The name of the structure definition (e.g., "playermove_t").
+ * @param szMemberName   The name of the function-pointer member inside the struct (e.g., "PM_PlaySound").
+ * @param ...            The arguments required by the function.
+ *
+ * @return               The result (int, bool, float, struct pointer, or EntID).
+ *                       For Vectors or Strings, use Result retrieval natives immediately after.
+ */
+native any: Zeus_CallFunctionExFromStruct(const any: pBaseAddress, const szStructName[], const szMemberName[], any: ...);
 
 /**
  * Checks if the last pointer resolved by the manager was null.

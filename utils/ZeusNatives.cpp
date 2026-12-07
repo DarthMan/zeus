@@ -201,7 +201,7 @@ inline namespace ZeusNatives
         {
             for (auto& stPair : g_pFunctionManager->m_mapHooks)
             {
-                if (stPair.second->pFunc == pFunc)
+                if (stPair.second->pFunc == pFunc || stPair.second->pOriginalAddress == pFunc->pOriginalAddress)
                 {
                     pTrueAddress = stPair.second->pOriginalAddress;
                     break;
@@ -218,11 +218,37 @@ inline namespace ZeusNatives
         return reinterpret_cast<cell>(pTrueAddress);
     }
 
-    cell Internal_DispatchCall(AMX* hPlugin, cell* pParams, bool bIsSuper)
+    AMXX_NATIVE(Zeus_CreateFunctionFromStruct)
     {
-        PARAM_MIN_CHECK(pParams, 1);
-        ZeusFunction* pFunc = reinterpret_cast<ZeusFunction*>(pParams[1]);
+        PARAM_MIN_CHECK(pParams, 3);
 
+        void* pStructAddress = reinterpret_cast<void*>(pParams[1]);
+        int iLen = 0;
+        std::string strStructName = MF_GetAmxString(hPlugin, pParams[2], 0, &iLen);
+        std::string strMemberName = MF_GetAmxString(hPlugin, pParams[3], 1, &iLen);
+
+        int iNumArgs = static_cast<int>(pParams[0] / sizeof(cell));
+        std::string strFuncName = (iNumArgs >= 4) ? MF_GetAmxString(hPlugin, pParams[4], 2, &iLen) : "";
+
+        std::string strError;
+        ZeusFunction* pFunc = g_pFunctionManager->ResolveFunctionFromStruct(
+            pStructAddress,
+            strStructName,
+            strMemberName,
+            strFuncName,
+            &strError);
+
+        if (pFunc == nullptr)
+        {
+            MF_LogError(hPlugin, AMX_ERR_NATIVE, "Zeus: %s", strError.c_str());
+            return 0;
+        }
+
+        return reinterpret_cast<cell>(pFunc);
+    }
+
+    cell Internal_DispatchResolvedCall(AMX* hPlugin, ZeusFunction* pFunc, cell* pParams, int iFirstPawnArgIndex, bool bIsSuper)
+    {
         if (pFunc == nullptr || pFunc->pOriginalAddress == nullptr)
         {
             MF_LogError(hPlugin, AMX_ERR_NATIVE, ERR_INVALID_HANDLE);
@@ -231,20 +257,20 @@ inline namespace ZeusNatives
 
         std::vector<std::uint32_t> vecStack;
         std::vector<ZeusCallArrayBinding> vecArrayBindings;
-        if (!g_pFunctionManager->PrepareStack(hPlugin, pFunc, pParams, vecStack, &vecArrayBindings))
+        if (!g_pFunctionManager->PrepareStack(hPlugin, pFunc, pParams, vecStack, &vecArrayBindings, iFirstPawnArgIndex))
         {
             return 0;
         }
 
         ZeusTypeConfig* pCfg = g_pTypeParser->GetType(pFunc->strReturnType);
-        bool bReturnsFloat = (!pFunc->stReturnArray.IsArray() && pCfg != nullptr && pCfg->szBaseType == "float");
+        bool bReturnsFloat = (!pFunc->stReturnArray.IsArray() && ZeusFunctionManager::IsScalarFloatType(pCfg));
 
         cell iReturnValue = 0;
         ZeusHookInfo* pHook = nullptr;
 
         for (auto& stPair : g_pFunctionManager->m_mapHooks)
         {
-            if (stPair.second->pFunc == pFunc)
+            if (stPair.second->pFunc == pFunc || stPair.second->pOriginalAddress == pFunc->pOriginalAddress)
             {
                 pHook = stPair.second;
                 break;
@@ -279,6 +305,39 @@ inline namespace ZeusNatives
         return iReturnValue;
     }
 
+    cell Internal_DispatchCall(AMX* hPlugin, cell* pParams, bool bIsSuper)
+    {
+        PARAM_MIN_CHECK(pParams, 1);
+        ZeusFunction* pFunc = reinterpret_cast<ZeusFunction*>(pParams[1]);
+        return Internal_DispatchResolvedCall(hPlugin, pFunc, pParams, 2, bIsSuper);
+    }
+
+    cell Internal_DispatchStructCall(AMX* hPlugin, cell* pParams, bool bIsSuper)
+    {
+        PARAM_MIN_CHECK(pParams, 3);
+
+        void* pStructAddress = reinterpret_cast<void*>(pParams[1]);
+        int iLen = 0;
+        std::string strStructName = MF_GetAmxString(hPlugin, pParams[2], 0, &iLen);
+        std::string strMemberName = MF_GetAmxString(hPlugin, pParams[3], 1, &iLen);
+
+        std::string strError;
+        ZeusFunction* pFunc = g_pFunctionManager->ResolveFunctionFromStruct(
+            pStructAddress,
+            strStructName,
+            strMemberName,
+            "",
+            &strError);
+
+        if (pFunc == nullptr)
+        {
+            MF_LogError(hPlugin, AMX_ERR_NATIVE, "Zeus: %s", strError.c_str());
+            return 0;
+        }
+
+        return Internal_DispatchResolvedCall(hPlugin, pFunc, pParams, 4, bIsSuper);
+    }
+
     AMXX_NATIVE(Zeus_CallFunction)
     {
         return Internal_DispatchCall(hPlugin, pParams, false);
@@ -287,6 +346,16 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_CallFunctionEx)
     {
         return Internal_DispatchCall(hPlugin, pParams, true);
+    }
+
+    AMXX_NATIVE(Zeus_CallFunctionFromStruct)
+    {
+        return Internal_DispatchStructCall(hPlugin, pParams, false);
+    }
+
+    AMXX_NATIVE(Zeus_CallFunctionExFromStruct)
+    {
+        return Internal_DispatchStructCall(hPlugin, pParams, true);
     }
 
     AMXX_NATIVE(Zeus_GetVectorResult)
@@ -477,6 +546,11 @@ inline namespace ZeusNatives
 
         cell cReturnVal = g_pFunctionManager->m_cActiveEngineReturn;
 
+        if (g_pFunctionManager->m_pActiveHookSretBuffer != nullptr)
+        {
+            return reinterpret_cast<cell>(g_pFunctionManager->m_pActiveHookSretBuffer);
+        }
+
         if (pFunc->stReturnArray.IsArray())
         {
             PARAM_MIN_CHECK(pParams, 1);
@@ -505,7 +579,7 @@ inline namespace ZeusNatives
             MF_SetAmxString(hPlugin, pParams[1], szEngineString, iMaxLen);
             return 1;
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             const char* szEngineString = reinterpret_cast<const char*>(cReturnVal);
 
@@ -572,6 +646,28 @@ inline namespace ZeusNatives
         ZeusTypeConfig* pCfg = g_pTypeParser->GetType(pFunc->strReturnType);
         cell cRawPawnVal = pParams[1];
 
+        if (g_pFunctionManager->m_pActiveHookSretBuffer != nullptr)
+        {
+            cell cSrcVal = g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal);
+            void* pSrcStruct = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(cSrcVal)));
+            int iStructBytes = g_pFunctionManager->m_iActiveHookSretSize;
+
+            if (pSrcStruct == nullptr || iStructBytes <= 0 ||
+                !g_pFunctionManager->IsAddressMapped(pSrcStruct, static_cast<size_t>(iStructBytes)))
+            {
+                MF_LogError(hPlugin, AMX_ERR_NATIVE, "Zeus: Invalid struct pointer passed to Zeus_SetHookReturn for '%s'.", pFunc->strReturnType.c_str());
+                return 0;
+            }
+
+            if (pSrcStruct != g_pFunctionManager->m_pActiveHookSretBuffer)
+            {
+                std::memcpy(g_pFunctionManager->m_pActiveHookSretBuffer, pSrcStruct, static_cast<size_t>(iStructBytes));
+            }
+
+            g_pFunctionManager->m_cActiveEngineReturn = cSrcVal;
+            return 1;
+        }
+
         if (pFunc->stReturnArray.IsArray())
         {
             static std::unordered_map<ZeusFunction*, std::vector<uint8_t>> s_mapHookReturnBuffers;
@@ -608,7 +704,7 @@ inline namespace ZeusNatives
             g_pFunctionManager->m_cActiveEngineReturn = static_cast<cell>(ALLOC_STRING(szNewString));
             return 1;
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             const char* szNewString = MF_GetAmxString(hPlugin, cRawPawnVal, 0, nullptr);
             g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(szNewString);
@@ -713,6 +809,18 @@ inline namespace ZeusNatives
         cell cRawPawnVal = pParams[2];
         int iPhysicalStackOffset = 0;
 
+        if (g_pFunctionManager->UsesHiddenStructReturn(pFunc, nullptr))
+        {
+            #ifdef ZEUS_IS_WINDOWS
+            if (pFunc->strClassName.empty() || iStackIndex > 0)
+            {
+                iPhysicalStackOffset += 1;
+            }
+            #else
+            iPhysicalStackOffset += 1;
+            #endif
+        }
+
         for (int i = 0; i < iStackIndex; i++)
         {
             std::string strIterType = "";
@@ -749,6 +857,10 @@ inline namespace ZeusNatives
                 iPhysicalStackOffset += pIterCfg->iElementCount;
             }
             else if (!stIterArray.IsArray() && pIterCfg && pIterCfg->szHandler == "EhandleHandler")
+            {
+                iPhysicalStackOffset += 2;
+            }
+            else if (!stIterArray.IsArray() && pIterCfg && pIterCfg->szBaseType == "float" && pIterCfg->iSize == 8 && pIterCfg->ePassMechanism == Pass_Value)
             {
                 iPhysicalStackOffset += 2;
             }
@@ -883,7 +995,7 @@ inline namespace ZeusNatives
             const char* szNewString = MF_GetAmxString(hPlugin, cRawPawnVal, 0, nullptr);
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = static_cast<std::uint32_t>(ALLOC_STRING(szNewString));
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             const char* szNewString = MF_GetAmxString(hPlugin, cRawPawnVal, 0, nullptr);
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = reinterpret_cast<std::uint32_t>(szNewString);
@@ -895,6 +1007,15 @@ inline namespace ZeusNatives
 
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = reinterpret_cast<std::uint32_t>(pEdict);
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset + 1] = pEdict ? pEdict->serialnumber : 0;
+        }
+        else if (pCfg && pCfg->szBaseType == "float" && pCfg->iSize == 8 && pCfg->ePassMechanism == Pass_Value)
+        {
+            cell cValue = g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal);
+            double dVal = static_cast<double>(amx_ctof(cValue));
+            std::uint32_t uWords[2] = { 0, 0 };
+            std::memcpy(uWords, &dVal, sizeof(double));
+            g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = uWords[0];
+            g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset + 1] = uWords[1];
         }
         else
         {
@@ -1346,7 +1467,7 @@ inline namespace ZeusNatives
         }
 
         bool bIsStringT = (pCfg != nullptr && pCfg->szHandler == "StringTHandler");
-        bool bIsString = (pCfg != nullptr && pCfg->szBaseType == "string" && !bIsStringT);
+        bool bIsString = ZeusFunctionManager::IsCStringType(pCfg);
         bool bIsStruct = (pCfg != nullptr && pCfg->bIsComplexStruct);
 
         if (bIsStringT || bIsString)
@@ -1398,7 +1519,9 @@ inline namespace ZeusNatives
         else if (pCfg != nullptr && pCfg->szBaseType == "float")
         {
             int iElement = (iNumArgs >= 2) ? static_cast<int>(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[2])) : 0;
-            float flVal = *(reinterpret_cast<const float*>(pVar->pAddress) + iElement);
+            float flVal = (pCfg->iSize == 8)
+                ? static_cast<float>(*(reinterpret_cast<const double*>(pVar->pAddress) + iElement))
+                : *(reinterpret_cast<const float*>(pVar->pAddress) + iElement);
             return amx_ftoc(flVal);
         }
         else if (pCfg != nullptr && pCfg->szHandler == "EhandleHandler")
@@ -1564,7 +1687,7 @@ inline namespace ZeusNatives
         }
 
         bool bIsStringT = (pCfg != nullptr && pCfg->szHandler == "StringTHandler");
-        bool bIsString = (pCfg != nullptr && pCfg->szBaseType == "string" && !bIsStringT);
+        bool bIsString = ZeusFunctionManager::IsCStringType(pCfg);
         bool bIsStruct = (pCfg != nullptr && pCfg->bIsComplexStruct);
 
         if (bIsStringT || bIsString)
@@ -1601,7 +1724,15 @@ inline namespace ZeusNatives
         }
         else if (pCfg != nullptr && pCfg->szBaseType == "float")
         {
-            *(reinterpret_cast<float*>(pVar->pAddress) + iElement) = amx_ctof(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[2]));
+            float flVal = amx_ctof(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[2]));
+            if (pCfg->iSize == 8)
+            {
+                *(reinterpret_cast<double*>(pVar->pAddress) + iElement) = static_cast<double>(flVal);
+            }
+            else
+            {
+                *(reinterpret_cast<float*>(pVar->pAddress) + iElement) = flVal;
+            }
             return 1;
         }
         else if (pCfg != nullptr && pCfg->szHandler == "EhandleHandler")
@@ -1769,10 +1900,12 @@ inline namespace ZeusNatives
         }
         else if (pCfg && pCfg->szBaseType == "float")
         {
-            float flValue = *reinterpret_cast<float*>(pAddress);
+            float flValue = (pCfg->iSize == 8)
+                ? static_cast<float>(*reinterpret_cast<const double*>(pAddress))
+                : *reinterpret_cast<const float*>(pAddress);
             return amx_ftoc(flValue);
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             PARAM_MIN_CHECK(pParams, 4);
             const char* szString = *reinterpret_cast<const char**>(pAddress);
@@ -1876,9 +2009,17 @@ inline namespace ZeusNatives
         }
         else if (pCfg && pCfg->szBaseType == "float")
         {
-            *reinterpret_cast<float*>(pAddress) = amx_ctof(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[3]));
+            float flVal = amx_ctof(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[3]));
+            if (pCfg->iSize == 8)
+            {
+                *reinterpret_cast<double*>(pAddress) = static_cast<double>(flVal);
+            }
+            else
+            {
+                *reinterpret_cast<float*>(pAddress) = flVal;
+            }
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             const char* szNewString = MF_GetAmxString(hPlugin, pParams[3], 1, nullptr);
             *reinterpret_cast<const char**>(pAddress) = szNewString;
@@ -2625,11 +2766,14 @@ ZEUS_NATIVES(g_nZeusFuncNatives[]) =
     { "Zeus_IsNullPointer",           ZeusNatives::Zeus_IsNullPointer         },
     { "Zeus_GetFunction",             ZeusNatives::Zeus_GetFunction           },
     { "Zeus_GetFunctionFromClass",    ZeusNatives::Zeus_GetFunctionFromClass  },
-    { "Zeus_GetFunctionFromEntity",   ZeusNatives::Zeus_GetFunctionFromEntity },
-    { "Zeus_GetFunctionFromObject",   ZeusNatives::Zeus_GetFunctionFromObject },
-    { "Zeus_GetFunctionAddress",      ZeusNatives::Zeus_GetFunctionAddress    },
-    { "Zeus_CallFunction",            ZeusNatives::Zeus_CallFunction          },
-    { "Zeus_CallFunctionEx",          ZeusNatives::Zeus_CallFunctionEx        },
+    { "Zeus_GetFunctionFromEntity",       ZeusNatives::Zeus_GetFunctionFromEntity      },
+    { "Zeus_GetFunctionFromObject",       ZeusNatives::Zeus_GetFunctionFromObject      },
+    { "Zeus_CreateFunctionFromStruct",    ZeusNatives::Zeus_CreateFunctionFromStruct   },
+    { "Zeus_GetFunctionAddress",          ZeusNatives::Zeus_GetFunctionAddress         },
+    { "Zeus_CallFunction",                ZeusNatives::Zeus_CallFunction               },
+    { "Zeus_CallFunctionEx",              ZeusNatives::Zeus_CallFunctionEx             },
+    { "Zeus_CallFunctionFromStruct",      ZeusNatives::Zeus_CallFunctionFromStruct     },
+    { "Zeus_CallFunctionExFromStruct",    ZeusNatives::Zeus_CallFunctionExFromStruct   },
     { "Zeus_GetVectorResult",         ZeusNatives::Zeus_GetVectorResult       },
     { "Zeus_GetArrayResult",          ZeusNatives::Zeus_GetArrayResult        },
     { "Zeus_GetStringResult",         ZeusNatives::Zeus_GetStringResult       },

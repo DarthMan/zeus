@@ -1,0 +1,12 @@
+{
+	"name": "pfnPM_FindTextureType",
+	"library": "mod",
+	"return_type": "char",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		}
+	]
+}
+

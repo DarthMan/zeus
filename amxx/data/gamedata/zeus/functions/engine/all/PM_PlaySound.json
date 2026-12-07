@@ -1,0 +1,27 @@
+{
+	"name": "PM_PlaySound",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}
+

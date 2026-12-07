@@ -1,0 +1,23 @@
+{
+	"name": "PM_PlayerTrace",
+	"library": "engine",
+	"return_type": "pmtrace_t",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}
+

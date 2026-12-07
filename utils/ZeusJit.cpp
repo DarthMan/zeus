@@ -27,7 +27,7 @@ static bool ExecuteJitSafely(void* pExecMem)
 }
 #endif
 
-cell ZeusJit::Execute(void* pTarget, const std::vector<std::uint32_t>& vecStack, ZeusCallConv eConv, bool bReturnsFloat, void* pThisPointer)
+cell ZeusJit::Execute(void* pTarget, const std::vector<std::uint32_t>& vecStack, ZeusCallConv eConv, bool bReturnsFloat, void* pThisPointer, std::uint32_t uCalleePopBytes)
 {
     std::vector<uint8_t> vecCode;
     uint32_t uArgCount = static_cast<uint32_t>(vecStack.size());
@@ -66,12 +66,17 @@ cell ZeusJit::Execute(void* pTarget, const std::vector<std::uint32_t>& vecStack,
 
     // 5. Caller Stack Cleanup (ONLY for Cdecl)
     // stdcall and thiscall clean their own stack on the RET instruction.
+    // On Linux System V i386, struct-by-value callees execute RET 4 to pop the hidden sret pointer.
     if (eConv == ZeusCall_Cdecl && uArgCount > 0)
     {
-        uint32_t uCleanup = uArgCount * 4;
-        vecCode.push_back(0x81); // add esp, imm32
-        vecCode.push_back(0xC4);
-        vecCode.insert(vecCode.end(), (uint8_t*)&uCleanup, (uint8_t*)&uCleanup + 4);
+        uint32_t uTotalStackBytes = uArgCount * 4;
+        if (uTotalStackBytes > uCalleePopBytes)
+        {
+            uint32_t uCleanup = uTotalStackBytes - uCalleePopBytes;
+            vecCode.push_back(0x81); // add esp, imm32
+            vecCode.push_back(0xC4);
+            vecCode.insert(vecCode.end(), (uint8_t*)&uCleanup, (uint8_t*)&uCleanup + 4);
+        }
     }
 
     // 6. Capture Return Value

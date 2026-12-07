@@ -1,0 +1,42 @@
+{
+    "trace_t":
+    [
+        {
+            "name": "allsolid",
+            "type": "qboolean"
+        },
+        {
+            "name": "startsolid",
+            "type": "qboolean"
+        },
+        {
+            "name": "inopen",
+            "type": "qboolean"
+        },
+        {
+            "name": "inwater",
+            "type": "qboolean"
+        },
+        {
+            "name": "fraction",
+            "type": "float"
+        },
+        {
+            "name": "endpos",
+            "type": "Vector"
+        },
+        {
+            "name": "plane",
+            "type": "plane_t"
+        },
+        {
+            "name": "ent",
+            "type": "edict_t*"
+        },
+        {
+            "name": "hitgroup",
+            "type": "int"
+        }
+    ]
+}
+

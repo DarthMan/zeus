@@ -1,0 +1,16 @@
+{
+	"name": "PM_HullForBsp",
+	"library": "engine",
+	"return_type": "void*",
+	"arguments":
+	[
+		{
+			"type": "physent_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}
+

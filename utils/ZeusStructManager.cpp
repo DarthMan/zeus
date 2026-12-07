@@ -352,6 +352,12 @@ bool ZeusStructManager::LoadStructDefinitions(const std::string& strBaseDir)
 					{
 						iAlignment = 2;
 					}
+					#ifdef ZEUS_IS_WINDOWS
+					else if (pCfg->iSize == 8)
+					{
+						iAlignment = 8;
+					}
+					#endif
 				}
 				else if (bIsEntityType)
 				{
@@ -549,7 +555,15 @@ bool ZeusStructManager::ReadMemberFromAddress(void* pBaseAddress, const ZeusStru
 		}
 		case ZeusStructType::TYPE_FLOAT:
 		{
-			outData.cValue = amx_ftoc(*reinterpret_cast<const float*>(pMemoryAddress));
+			if (pMember->m_iByteSize == 8)
+			{
+				float flConv = static_cast<float>(*reinterpret_cast<const double*>(pMemoryAddress));
+				outData.cValue = amx_ftoc(flConv);
+			}
+			else
+			{
+				outData.cValue = amx_ftoc(*reinterpret_cast<const float*>(pMemoryAddress));
+			}
 			break;
 		}
 		case ZeusStructType::TYPE_STRING:
@@ -658,7 +672,14 @@ bool ZeusStructManager::WriteMemberToAddress(void* pBaseAddress, const ZeusStruc
 		}
 		case ZeusStructType::TYPE_FLOAT:
 		{
-			*reinterpret_cast<float*>(pMemoryAddress) = amx_ctof(inData.cValue);
+			if (pMember->m_iByteSize == 8)
+			{
+				*reinterpret_cast<double*>(pMemoryAddress) = static_cast<double>(amx_ctof(inData.cValue));
+			}
+			else
+			{
+				*reinterpret_cast<float*>(pMemoryAddress) = amx_ctof(inData.cValue);
+			}
 			break;
 		}
 		case ZeusStructType::TYPE_STRING:

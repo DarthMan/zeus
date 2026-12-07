@@ -1,0 +1,15 @@
+{
+	"name": "Con_NPrintf",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}
+

@@ -1,0 +1,25 @@
+{
+	"name": "PM_Particle",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}
+

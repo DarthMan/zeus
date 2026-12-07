@@ -1,0 +1,15 @@
+{
+	"name": "pfnPM_Move",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "playermove_t*"
+		},
+		{
+			"type": "qboolean"
+		}
+	]
+}
+

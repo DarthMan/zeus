@@ -1,0 +1,15 @@
+{
+	"name": "PM_StuckTouch",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "pmtrace_t*"
+		}
+	]
+}
+

@@ -24,6 +24,12 @@
         "pass": "pointer",
         "array_dynamic": true
     },
+    "double":
+    {
+        "baseType": "float",
+        "size": 8,
+        "pass": "value"
+    },
     "short":
     {
         "baseType": "integer",

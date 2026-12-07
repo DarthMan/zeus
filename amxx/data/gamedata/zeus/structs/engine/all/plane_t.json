@@ -1,0 +1,14 @@
+{
+    "plane_t":
+    [
+        {
+            "name": "normal",
+            "type": "Vector"
+        },
+        {
+            "name": "dist",
+            "type": "float"
+        }
+    ]
+}
+

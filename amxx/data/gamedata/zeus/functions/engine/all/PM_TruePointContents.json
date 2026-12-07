@@ -1,0 +1,13 @@
+{
+	"name": "PM_TruePointContents",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}
+

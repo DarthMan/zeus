@@ -1,0 +1,24 @@
+{
+	"name": "memfgets",
+	"library": "engine",
+	"return_type": "char*",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int*"
+		},
+		{
+			"type": "char*"
+		},
+		{
+			"type": "int"
+		}
+	]
+}
+

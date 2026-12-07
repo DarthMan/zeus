@@ -1,0 +1,12 @@
+{
+	"name": "pfnPM_Init",
+	"library": "mod",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "playermove_t*"
+		}
+	]
+}
+

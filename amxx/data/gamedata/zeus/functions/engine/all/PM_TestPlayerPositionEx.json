@@ -1,0 +1,19 @@
+{
+	"name": "PM_TestPlayerPositionEx",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "pmtrace_t*"
+		},
+		{
+			"type": "void*"
+		}
+	]
+}
+

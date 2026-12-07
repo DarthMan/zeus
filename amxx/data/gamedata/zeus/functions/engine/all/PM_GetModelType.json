@@ -1,0 +1,12 @@
+{
+	"name": "PM_GetModelType",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "model_t*"
+		}
+	]
+}
+

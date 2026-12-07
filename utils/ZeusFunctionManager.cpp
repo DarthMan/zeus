@@ -3,6 +3,7 @@
 #undef read
 #undef eof
 #include "ZeusFunctionManager.h"
+#include "ZeusStructManager.h"
 #include "ZeusPrivateData.h"
 #include "ZeusVectorHandler.h"
 #include "ZeusPath.h"
@@ -693,11 +694,24 @@ ZeusFunctionManager::~ZeusFunctionManager()
 {
     this->ClearAllEntityCallbacks(false);
 
+    while (!this->m_mapHooks.empty())
+    {
+        this->RemoveHook(this->m_mapHooks.begin()->first);
+    }
+    m_mapHooks.clear();
+    this->FlushRetiredGateways();
+
     for (auto& stPair : this->m_mapFunctions)
     {
         delete stPair.second;
     }
     m_mapFunctions.clear();
+
+    for (auto& stPair : this->m_mapStructFunctions)
+    {
+        delete stPair.second;
+    }
+    m_mapStructFunctions.clear();
 
     for (auto& stPair : this->m_mapVariables)
     {
@@ -706,12 +720,6 @@ ZeusFunctionManager::~ZeusFunctionManager()
     m_mapVariables.clear();
 
     m_mapVTableCache.clear();
-
-    while (!this->m_mapHooks.empty())
-    {
-        this->RemoveHook(this->m_mapHooks.begin()->first);
-    }
-    m_mapHooks.clear();
 }
 
 // --- Sigil Logic ---
@@ -4905,6 +4913,67 @@ bool ZeusFunctionManager::IsStructPointerType(const std::string& strType, std::s
     return false;
 }
 
+bool ZeusFunctionManager::IsStructValueType(const std::string& strType, int* pOutStructSize) const
+{
+    if (g_pStructManager == nullptr || strType.empty() || HasInlineArraySyntax(strType))
+    {
+        return false;
+    }
+
+    if (!g_pStructManager->HasStruct(strType))
+    {
+        return false;
+    }
+
+    if (pOutStructSize != nullptr)
+    {
+        *pOutStructSize = g_pStructManager->GetStructSize(strType);
+    }
+
+    return true;
+}
+
+bool ZeusFunctionManager::UsesHiddenStructReturn(const ZeusFunction* pFunc, int* pOutStructSize) const
+{
+    if (pFunc == nullptr || pFunc->stReturnArray.IsArray())
+    {
+        return false;
+    }
+
+    if (this->m_pTypeParser != nullptr && this->m_pTypeParser->GetType(pFunc->strReturnType) != nullptr)
+    {
+        return false;
+    }
+
+    int iStructSize = 0;
+    if (!this->IsStructValueType(pFunc->strReturnType, &iStructSize) || iStructSize <= 0)
+    {
+        return false;
+    }
+
+    if (pOutStructSize != nullptr)
+    {
+        *pOutStructSize = iStructSize;
+    }
+
+    #ifdef ZEUS_IS_WINDOWS
+    return (iStructSize != 1 && iStructSize != 2 && iStructSize != 4 && iStructSize != 8);
+    #else
+    return true;
+    #endif
+}
+
+void* ZeusFunctionManager::AllocateTempStructReturnBuffer(size_t uByteSize)
+{
+    size_t uAllocBytes = (uByteSize > 0) ? uByteSize : sizeof(uint32_t);
+    int iSlot = this->m_iTempStructReturnIndex;
+    this->m_iTempStructReturnIndex = (this->m_iTempStructReturnIndex + 1) % MAX_TEMP_STRUCT_RETURNS;
+
+    std::vector<uint8_t>& vecBuf = this->m_rgTempStructReturnPool[iSlot];
+    vecBuf.assign(uAllocBytes, 0);
+    return vecBuf.data();
+}
+
 bool ZeusFunctionManager::LoadDerivatives(const std::string& strBaseDir)
 {
     std::string strDirs[] = {
@@ -5186,7 +5255,8 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
 
     if (this->m_pTypeParser->GetType(strReturnType) == nullptr &&
         !this->IsEntityClass(strReturnType) &&
-        !this->IsStructPointerType(strReturnType))
+        !this->IsStructPointerType(strReturnType) &&
+        !this->IsStructValueType(strReturnType))
     {
         Zeus::AmxxLogEx("Fatal: Function '{}' uses unknown return type '{}'. Registration skipped.", strFileName, strReturnType);
         jData.Close();
@@ -5294,6 +5364,10 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
                 iCurrentPhysicalSlot += (pCfg->iSize / 4);
             }
             else if (!stArgArray.IsArray() && pCfg && pCfg->szHandler == "EhandleHandler")
+            {
+                iCurrentPhysicalSlot += 2;
+            }
+            else if (!stArgArray.IsArray() && pCfg && pCfg->szBaseType == "float" && pCfg->iSize == 8 && pCfg->ePassMechanism == Pass_Value)
             {
                 iCurrentPhysicalSlot += 2;
             }
@@ -6094,6 +6168,130 @@ ZeusFunction* ZeusFunctionManager::GetFunctionHandle(const std::string& strName,
     return pFunc;
 }
 
+ZeusFunction* ZeusFunctionManager::ResolveFunctionFromStruct(
+    void* pStructAddress,
+    const std::string& strStructName,
+    const std::string& strMemberName,
+    const std::string& strFuncName,
+    std::string* pOutError)
+{
+    this->m_pLatestPointer = nullptr;
+
+    if (pStructAddress == nullptr)
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Invalid null struct address provided.";
+        }
+        return nullptr;
+    }
+
+    if (g_pStructManager == nullptr || !g_pStructManager->HasStruct(strStructName))
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Struct definition '" + strStructName + "' was not found in gamedata.";
+        }
+        return nullptr;
+    }
+
+    ZeusStructMember* pMember = g_pStructManager->GetStructMember(strStructName, strMemberName);
+    if (pMember == nullptr)
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Member '" + strMemberName + "' was not found in struct '" + strStructName + "'.";
+        }
+        return nullptr;
+    }
+
+    if (pMember->m_stArray.IsArray() || pMember->m_iByteSize != static_cast<int>(sizeof(void*)))
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Member '" + strStructName + "::" + strMemberName + "' is not a function pointer slot.";
+        }
+        return nullptr;
+    }
+
+    uint8_t* pFieldAddr = reinterpret_cast<uint8_t*>(pStructAddress) + pMember->m_iOffset;
+    if (!this->IsAddressMapped(pFieldAddr, sizeof(void*)))
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Struct address for '" + strStructName + "::" + strMemberName + "' points to unmapped memory.";
+        }
+        return nullptr;
+    }
+
+    void* pRawTarget = nullptr;
+    std::memcpy(&pRawTarget, pFieldAddr, sizeof(void*));
+    if (pRawTarget == nullptr)
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Function pointer '" + strStructName + "::" + strMemberName + "' is null.";
+        }
+        return nullptr;
+    }
+
+    void* pResolvedTarget = this->ResolveThunk(pRawTarget);
+    if (!this->IsAddressMapped(pResolvedTarget, 5))
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Function pointer '" + strStructName + "::" + strMemberName + "' points to unmapped executable memory.";
+        }
+        return nullptr;
+    }
+
+    std::string strTargetFunc = strFuncName.empty() ? strMemberName : strFuncName;
+    std::string strClass = "";
+    std::string strCleanName = strTargetFunc;
+    size_t uScopePos = strTargetFunc.find("::");
+    if (uScopePos != std::string::npos)
+    {
+        strClass = strTargetFunc.substr(0, uScopePos);
+        strCleanName = strTargetFunc.substr(uScopePos + 2);
+    }
+
+    std::string strLookupKey = strClass.empty() ? strCleanName : (strClass + "::" + strCleanName);
+    auto itBase = this->m_mapFunctions.find(strLookupKey);
+    if (itBase == this->m_mapFunctions.end() || itBase->second == nullptr)
+    {
+        if (pOutError != nullptr)
+        {
+            *pOutError = "Function definition '" + strLookupKey + "' was not found in gamedata.";
+        }
+        return nullptr;
+    }
+
+    ZeusFunction* pBaseFunc = itBase->second;
+    if (pBaseFunc->pOriginalAddress == nullptr || this->ResolveThunk(pBaseFunc->pOriginalAddress) == pResolvedTarget)
+    {
+        pBaseFunc->pOriginalAddress = pResolvedTarget;
+        this->m_pLatestPointer = pResolvedTarget;
+        return pBaseFunc;
+    }
+
+    std::string strCloneKey = strLookupKey + "@" + std::to_string(reinterpret_cast<uintptr_t>(pResolvedTarget));
+
+    auto itClone = this->m_mapStructFunctions.find(strCloneKey);
+    if (itClone != this->m_mapStructFunctions.end() && itClone->second != nullptr)
+    {
+        this->m_pLatestPointer = pResolvedTarget;
+        return itClone->second;
+    }
+
+    ZeusFunction* pClone = new ZeusFunction(*pBaseFunc);
+    pClone->pOriginalAddress = pResolvedTarget;
+    pClone->bIsHooked = false;
+    pClone->bIsGlobalVar = false;
+    this->m_mapStructFunctions[strCloneKey] = pClone;
+    this->m_pLatestPointer = pResolvedTarget;
+    return pClone;
+}
+
 ZeusVariable* ZeusFunctionManager::GetVariableHandle(const std::string& strName)
 {
     auto it = m_mapVariables.find(strName);
@@ -6262,13 +6460,25 @@ bool ZeusFunctionManager::ReadNativeArrayToCells(
         return true;
     }
 
-    // 3. Floating-Point Array (float / float* / Vector)
+    // 3. Floating-Point Array (float / double / float* / Vector)
     if (pCfg != nullptr && pCfg->szBaseType == "float")
     {
-        const float* pFl = reinterpret_cast<const float*>(pNativeBase);
-        for (size_t i = 0; i < uTotal; i++)
+        if (this->GetArrayElementByteSize(strType) == 8)
         {
-            vecOutCells[i] = amx_ftoc(pFl[i]);
+            const double* pDb = reinterpret_cast<const double*>(pNativeBase);
+            for (size_t i = 0; i < uTotal; i++)
+            {
+                float flConv = static_cast<float>(pDb[i]);
+                vecOutCells[i] = amx_ftoc(flConv);
+            }
+        }
+        else
+        {
+            const float* pFl = reinterpret_cast<const float*>(pNativeBase);
+            for (size_t i = 0; i < uTotal; i++)
+            {
+                vecOutCells[i] = amx_ftoc(pFl[i]);
+            }
         }
         return true;
     }
@@ -6389,10 +6599,21 @@ bool ZeusFunctionManager::WriteCellsToNativeArray(
     // 3. Floating-Point Array
     if (pCfg != nullptr && pCfg->szBaseType == "float")
     {
-        float* pFl = reinterpret_cast<float*>(pNativeBase);
-        for (size_t i = 0; i < uTotal; i++)
+        if (this->GetArrayElementByteSize(strType) == 8)
         {
-            pFl[i] = amx_ctof(vecInCells[i]);
+            double* pDb = reinterpret_cast<double*>(pNativeBase);
+            for (size_t i = 0; i < uTotal; i++)
+            {
+                pDb[i] = static_cast<double>(amx_ctof(vecInCells[i]));
+            }
+        }
+        else
+        {
+            float* pFl = reinterpret_cast<float*>(pNativeBase);
+            for (size_t i = 0; i < uTotal; i++)
+            {
+                pFl[i] = amx_ctof(vecInCells[i]);
+            }
         }
         return true;
     }
@@ -6855,7 +7076,7 @@ cell ZeusFunctionManager::UnwrapPawnCell(AMX* pAmx, cell iRawValue)
     return iRawValue;
 }
 
-bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* pParams, std::vector<std::uint32_t>& vecStack, std::vector<ZeusCallArrayBinding>* pvecOutBindings)
+bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* pParams, std::vector<std::uint32_t>& vecStack, std::vector<ZeusCallArrayBinding>* pvecOutBindings, int iFirstPawnArgIndex)
 {
     if (pvecOutBindings != nullptr)
     {
@@ -6863,7 +7084,19 @@ bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* 
         pvecOutBindings->reserve(pFunc->vecArgumentTypes.size());
     }
 
-    int iPawnParamIndex = 2;
+    int iPawnParamIndex = (iFirstPawnArgIndex >= 1) ? iFirstPawnArgIndex : 2;
+    int iPassedParams = static_cast<int>(pParams[0] / sizeof(cell));
+    int iExpectedFuncArgs = (pFunc->strClassName.empty() ? 0 : 1) + static_cast<int>(pFunc->vecArgumentTypes.size());
+    int iRequiredTotalParams = (iPawnParamIndex - 1) + iExpectedFuncArgs;
+
+    if (iPassedParams < iRequiredTotalParams)
+    {
+        MF_LogError(hPlugin, AMX_ERR_NATIVE, "Zeus: Function '%s' expects %d argument(s), but only %d provided.",
+            pFunc->strName.c_str(),
+            iExpectedFuncArgs,
+            iPassedParams - (iPawnParamIndex - 1));
+        return false;
+    }
 
     if (!pFunc->strClassName.empty())
     {
@@ -6916,6 +7149,8 @@ bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* 
         vecStack.push_back(reinterpret_cast<std::uint32_t>(pInstance));
         iPawnParamIndex++;
     }
+
+    int iStringBufferId = 0;
 
     for (size_t i = 0; i < pFunc->vecArgumentTypes.size(); i++)
     {
@@ -6991,15 +7226,15 @@ bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* 
                 vecStack.push_back(reinterpret_cast<std::uint32_t>(pData));
             }
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (this->m_pTypeParser && ZeusFunctionManager::IsCStringType(pCfg))
         {
-            const char* szString = MF_GetAmxString(hPlugin, iRawArg, 0, nullptr);
+            const char* szString = MF_GetAmxString(hPlugin, iRawArg, (iStringBufferId++) & 3, nullptr);
             vecStack.push_back(reinterpret_cast<std::uint32_t>(szString));
         }
         else if (pCfg && pCfg->szHandler == "StringTHandler")
         {
             // string_t requires engine string pool allocation
-            const char* szString = MF_GetAmxString(hPlugin, iRawArg, 0, nullptr);
+            const char* szString = MF_GetAmxString(hPlugin, iRawArg, (iStringBufferId++) & 3, nullptr);
             vecStack.push_back(static_cast<std::uint32_t>(ALLOC_STRING(szString)));
         }
         else if (pCfg && pCfg->szHandler == "EhandleHandler")
@@ -7051,6 +7286,14 @@ bool ZeusFunctionManager::PrepareStack(AMX* hPlugin, ZeusFunction* pFunc, cell* 
 
                 vecStack.push_back(reinterpret_cast<std::uint32_t>(pTargetPointer));
             }
+            else if (pCfg != nullptr && pCfg->szBaseType == "float" && pCfg->iSize == 8 && pCfg->ePassMechanism == Pass_Value)
+            {
+                double dVal = static_cast<double>(amx_ctof(iUnwrappedVal));
+                std::uint32_t uWords[2] = { 0, 0 };
+                std::memcpy(uWords, &dVal, sizeof(double));
+                vecStack.push_back(uWords[0]);
+                vecStack.push_back(uWords[1]);
+            }
             else
             {
                 vecStack.push_back(static_cast<std::uint32_t>(iUnwrappedVal));
@@ -7089,7 +7332,11 @@ cell ZeusFunctionManager::ExecuteFunction(ZeusFunction* pFn, void* pTarget, cons
 
     ZeusTypeConfig* pRetCfg = this->m_pTypeParser->GetType(pFn->strReturnType);
     bool bUseHiddenPointer = false;
+    int iStructRetBytes = 0;
+    bool bUseStructSret = this->UsesHiddenStructReturn(pFn, &iStructRetBytes);
+    void* pStructRetBuf = nullptr;
     void* pThisPointer = nullptr;
+    std::uint32_t uCalleePopBytes = 0;
 
     #ifdef ZEUS_IS_WINDOWS
     // 1. EXTRACT THE 'THIS' POINTER (Windows Only)
@@ -7102,18 +7349,34 @@ cell ZeusFunctionManager::ExecuteFunction(ZeusFunction* pFn, void* pTarget, cons
     #endif
 
     // 2. INJECT THE HIDDEN RETURN POINTER
-    // If returning a complex struct (like Vector), MSVC pushes a buffer pointer 
+    // If returning a complex struct (like Vector or pmtrace_t), x86 pushes a buffer pointer
     // to the stack. We MUST do this AFTER extracting the 'this' pointer!
-    if (!pFn->stReturnArray.IsArray() && pRetCfg && pRetCfg->bIsComplexStruct && pRetCfg->iSize > 8)
+    if (bUseStructSret)
+    {
+        pStructRetBuf = this->AllocateTempStructReturnBuffer(static_cast<size_t>(iStructRetBytes));
+        vecFinalStack.insert(vecFinalStack.begin(), reinterpret_cast<std::uint32_t>(pStructRetBuf));
+        #ifndef ZEUS_IS_WINDOWS
+        if (pFn->eCallConv == ZeusCall_Cdecl)
+        {
+            uCalleePopBytes = 4;
+        }
+        #endif
+    }
+    else if (!pFn->stReturnArray.IsArray() && pRetCfg && pRetCfg->bIsComplexStruct && pRetCfg->iSize > 8)
     {
         bUseHiddenPointer = true;
         vecFinalStack.insert(vecFinalStack.begin(), reinterpret_cast<std::uint32_t>(&flReturnBuffer));
     }
 
     // 3. Delegate execution to the JIT bridge
-    cell iRawResult = ZeusJit::Execute(pActualAddress, vecFinalStack, pFn->eCallConv, bReturnsFloat, pThisPointer);
+    cell iRawResult = ZeusJit::Execute(pActualAddress, vecFinalStack, pFn->eCallConv, bReturnsFloat, pThisPointer, uCalleePopBytes);
 
     // 4. POST-PROCESS RESULTS
+    if (bUseStructSret)
+    {
+        this->m_pLatestPointer = pStructRetBuf;
+        return reinterpret_cast<cell>(pStructRetBuf);
+    }
     if (pFn->stReturnArray.IsArray())
     {
         const void* pRetArrayPtr = reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(iRawResult)));
@@ -7291,7 +7554,7 @@ int ZeusFunctionManager::RegisterDynamicForward(AMX* hPlugin, const std::string&
         {
             vecParamTypes.push_back(FP_ARRAY);
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             vecParamTypes.push_back(FP_STRING);
         }
@@ -7435,6 +7698,19 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
     std::vector<std::vector<uint8_t>> vecHookScratchBuffers;
     int iStackOffset = 0;
 
+    int iStructSretSize = 0;
+    bool bUsesStructSret = g_pFunctionManager->UsesHiddenStructReturn(pFunc, &iStructSretSize);
+    std::uint32_t uHiddenSretPtr = 0;
+
+    #ifndef ZEUS_IS_WINDOWS
+    // LINUX System V i386: Hidden sret buffer pointer is always at [ESP+4], even before 'this'
+    if (bUsesStructSret)
+    {
+        uHiddenSretPtr = pStack[iStackOffset++];
+        vecRawEngineStack.push_back(uHiddenSretPtr);
+    }
+    #endif
+
     if (!pFunc->strClassName.empty())
     {
         std::uint32_t uThisAddress = 0;
@@ -7450,6 +7726,15 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
         vecPawnArgs.push_back(static_cast<std::uint32_t>(g_pFunctionManager->PostProcessResult(static_cast<cell>(uThisAddress), pFunc->strClassName)));
         vecRawEngineStack.push_back(uThisAddress);
     }
+
+    #ifdef ZEUS_IS_WINDOWS
+    // WINDOWS x86: Hidden sret buffer pointer is at [ESP+4] (after ECX 'this' extraction)
+    if (bUsesStructSret)
+    {
+        uHiddenSretPtr = pStack[iStackOffset++];
+        vecRawEngineStack.push_back(uHiddenSretPtr);
+    }
+    #endif
 
     for (size_t uArgIdx = 0; uArgIdx < pFunc->vecArgumentTypes.size(); uArgIdx++)
     {
@@ -7520,7 +7805,7 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
             vecArraySlots.push_back(std::move(stSlot));
             vecPawnArgs.push_back(0); // Populated right before each MF_ExecuteForward call
         }
-        else if (pCfg && pCfg->szBaseType == "string")
+        else if (ZeusFunctionManager::IsCStringType(pCfg))
         {
             const char* szEngineString = reinterpret_cast<const char*>(uRawValue);
             vecPawnArgs.push_back(reinterpret_cast<std::uint32_t>(szEngineString ? szEngineString : ""));
@@ -7543,7 +7828,38 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
         }
         else
         {
-            vecPawnArgs.push_back(uRawValue);
+            if (!bIsPointer && pCfg != nullptr && pCfg->szBaseType != "float" && (pCfg->iSize == 1 || pCfg->iSize == 2))
+            {
+                cell cMasked = 0;
+                if (pCfg->iSize == 1)
+                {
+                    cMasked = pCfg->bIsUnsigned
+                        ? static_cast<cell>(static_cast<uint8_t>(uRawValue))
+                        : static_cast<cell>(static_cast<int8_t>(uRawValue));
+                }
+                else
+                {
+                    cMasked = pCfg->bIsUnsigned
+                        ? static_cast<cell>(static_cast<uint16_t>(uRawValue))
+                        : static_cast<cell>(static_cast<int16_t>(uRawValue));
+                }
+                vecPawnArgs.push_back(static_cast<std::uint32_t>(cMasked));
+            }
+            else if (!bIsPointer && pCfg != nullptr && pCfg->szBaseType == "float" && pCfg->iSize == 8)
+            {
+                std::uint32_t uHighWord = pStack[iStackOffset++];
+                vecRawEngineStack.push_back(uHighWord);
+
+                std::uint32_t uWords[2] = { uRawValue, uHighWord };
+                double dVal = 0.0;
+                std::memcpy(&dVal, uWords, sizeof(double));
+                float flConv = static_cast<float>(dVal);
+                vecPawnArgs.push_back(static_cast<std::uint32_t>(amx_ftoc(flConv)));
+            }
+            else
+            {
+                vecPawnArgs.push_back(uRawValue);
+            }
         }
     }
 
@@ -7551,21 +7867,30 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
     ZeusHookInfo* pPrevHookCtx = g_pFunctionManager->m_pActiveHookContext;
     std::uint32_t* pPrevEngineStack = g_pFunctionManager->m_pActiveEngineStack;
     cell cPrevEngineReturn = g_pFunctionManager->m_cActiveEngineReturn;
+    void* pPrevHookSretBuf = g_pFunctionManager->m_pActiveHookSretBuffer;
+    int iPrevHookSretSize = g_pFunctionManager->m_iActiveHookSretSize;
     std::vector<ZeusHookArraySlot>* pPrevArraySlots = g_pFunctionManager->m_pActiveHookArraySlots;
     std::vector<std::vector<uint8_t>>* pPrevScratchBuffers = g_pFunctionManager->m_pActiveHookScratchBuffers;
 
     g_pFunctionManager->m_pActiveHookContext = pHook;
     g_pFunctionManager->m_pActiveEngineStack = vecRawEngineStack.data();
-    g_pFunctionManager->m_cActiveEngineReturn = 0;
+    g_pFunctionManager->m_cActiveEngineReturn = bUsesStructSret ? static_cast<cell>(uHiddenSretPtr) : 0;
+    g_pFunctionManager->m_pActiveHookSretBuffer = bUsesStructSret ? reinterpret_cast<void*>(static_cast<uintptr_t>(uHiddenSretPtr)) : nullptr;
+    g_pFunctionManager->m_iActiveHookSretSize = bUsesStructSret ? iStructSretSize : 0;
     g_pFunctionManager->m_pActiveHookArraySlots = &vecArraySlots;
     g_pFunctionManager->m_pActiveHookScratchBuffers = &vecHookScratchBuffers;
 
-    cell cResult = g_pFunctionManager->DispatchHook(iHookId, vecPawnArgs, vecRawEngineStack, (pFunc->strReturnType == "float"));
+    ZeusTypeConfig* pRetCfg = g_pFunctionManager->m_pTypeParser->GetType(pFunc->strReturnType);
+    bool bReturnsFloat = (!pFunc->stReturnArray.IsArray() && ZeusFunctionManager::IsScalarFloatType(pRetCfg));
+
+    cell cResult = g_pFunctionManager->DispatchHook(iHookId, vecPawnArgs, vecRawEngineStack, bReturnsFloat);
 
     // Restore outer hook context
     g_pFunctionManager->m_pActiveHookContext = pPrevHookCtx;
     g_pFunctionManager->m_pActiveEngineStack = pPrevEngineStack;
     g_pFunctionManager->m_cActiveEngineReturn = cPrevEngineReturn;
+    g_pFunctionManager->m_pActiveHookSretBuffer = pPrevHookSretBuf;
+    g_pFunctionManager->m_iActiveHookSretSize = iPrevHookSretSize;
     g_pFunctionManager->m_pActiveHookArraySlots = pPrevArraySlots;
     g_pFunctionManager->m_pActiveHookScratchBuffers = pPrevScratchBuffers;
 
@@ -7696,15 +8021,22 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
 
     pFunc->pOriginalAddress = this->ResolveThunk(pFunc->pOriginalAddress);
 
+    this->FlushRetiredGateways();
+
     // --- THE SWITCHBOARD CHECK ---
     // Check if ANY plugin has already hooked this exact function
     for (auto& stPair : m_mapHooks)
     {
-        // Compare the names to ensure Plugin A and Plugin B are targeting the same thing
-        // This prevents duplicate hooks from overwriting each other in physical memory
-        if (stPair.second->pFunc->strName == pFunc->strName &&
-            stPair.second->pFunc->strClassName == pFunc->strClassName)
+        // Skip hooks awaiting deferred teardown so re-hooking right after RemoveHook inside a callback installs a clean detour
+        if (stPair.second == nullptr || stPair.second->bPendingRemoval)
         {
+            continue;
+        }
+
+        // Match physical target address so multiple handles/plugins targeting the same function share one detour
+        if (stPair.second->pOriginalAddress == pFunc->pOriginalAddress)
+        {
+            pFunc->bIsHooked = true;
             if (pfnCxxCallback != nullptr)
             {
                 stPair.second->pfnCxxPostCallback = pfnCxxCallback;
@@ -7743,10 +8075,16 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
     pHook->pfnCxxPostCallback = pfnCxxCallback;
 
     int iRetBytes = 0;
+    bool bUsesStructSret = this->UsesHiddenStructReturn(pFunc, nullptr);
 
     #ifdef ZEUS_IS_WINDOWS
     if (pFunc->eCallConv == ZeusCall_Thiscall || pFunc->eCallConv == ZeusCall_Stdcall)
     {
+        if (bUsesStructSret)
+        {
+            iRetBytes += 4;
+        }
+
         for (size_t i = 0; i < pFunc->vecArgumentTypes.size(); i++)
         {
             const std::string& strType = pFunc->vecArgumentTypes[i];
@@ -7761,15 +8099,25 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
             {
                 iRetBytes += 8;
             }
+            else if (!stArgArray.IsArray() && pCfg != nullptr && pCfg->szBaseType == "float" && pCfg->iSize == 8 && pCfg->ePassMechanism == Pass_Value)
+            {
+                iRetBytes += 8;
+            }
             else
             {
                 iRetBytes += 4;
             }
         }
     }
+    #else
+    if (bUsesStructSret && pFunc->eCallConv == ZeusCall_Cdecl)
+    {
+        iRetBytes += 4;
+    }
     #endif
 
-    bool bReturnsFloat = (pFunc->strReturnType == "float");
+    ZeusTypeConfig* pRetCfg = m_pTypeParser->GetType(pFunc->strReturnType);
+    bool bReturnsFloat = (!pFunc->stReturnArray.IsArray() && ZeusFunctionManager::IsScalarFloatType(pRetCfg));
 
     pHook->pGatewayAddress = ZeusJit::CreateThinStub(
         pHook->iHookId,
@@ -7829,6 +8177,24 @@ int ZeusFunctionManager::CreateHook(AMX* hPlugin, ZeusFunction* pFunc, const std
     return pHook->iHookId;
 }
 
+void ZeusFunctionManager::FlushRetiredGateways()
+{
+    if (!m_vecActiveDispatchHookIds.empty() || m_vecRetiredGateways.empty())
+    {
+        return;
+    }
+
+    for (void* pGateway : m_vecRetiredGateways)
+    {
+        if (pGateway != nullptr)
+        {
+            this->FreeExecutableMemory(pGateway, 64);
+        }
+    }
+
+    m_vecRetiredGateways.clear();
+}
+
 bool ZeusFunctionManager::RemoveHook(int iHookId)
 {
     auto it = m_mapHooks.find(iHookId);
@@ -7839,6 +8205,34 @@ bool ZeusFunctionManager::RemoveHook(int iHookId)
 
     ZeusHookInfo* pHook = it->second;
     ZeusFunction* pFunc = pHook->pFunc;
+
+    // Keep the internal entity-cleanup detour alive if a script removes its own forward on the same function.
+    if (m_iEntityCleanupHookId != 0 && iHookId == m_iEntityCleanupHookId && pHook->pfnCxxPostCallback != nullptr)
+    {
+        for (int iForward : pHook->vecPreForwards)
+        {
+            MF_UnregisterSPForward(iForward);
+        }
+        pHook->vecPreForwards.clear();
+
+        for (int iForward : pHook->vecPostForwards)
+        {
+            MF_UnregisterSPForward(iForward);
+        }
+        pHook->vecPostForwards.clear();
+        return true;
+    }
+
+    // If we are executing inside DispatchHook for this hookId, unpatch code immediately
+    // but defer deleting pHook and freeing its Thin Stub gateway until DispatchHook unwinds.
+    bool bIsActivelyDispatching = (std::find(m_vecActiveDispatchHookIds.begin(), m_vecActiveDispatchHookIds.end(), iHookId) != m_vecActiveDispatchHookIds.end());
+    if (bIsActivelyDispatching)
+    {
+        this->ToggleHook(pHook, false);
+        pFunc->bIsHooked = false;
+        pHook->bPendingRemoval = true;
+        return true;
+    }
 
     for (int iForward : pHook->vecPreForwards)
     {
@@ -7854,12 +8248,6 @@ bool ZeusFunctionManager::RemoveHook(int iHookId)
 
     pHook->vecPostForwards.clear();
 
-    // Keep the internal entity-cleanup detour alive if a script removes its own forward on the same function.
-    if (m_iEntityCleanupHookId != 0 && iHookId == m_iEntityCleanupHookId && pHook->pfnCxxPostCallback != nullptr)
-    {
-        return true;
-    }
-
     this->ToggleHook(pHook, false);
     pFunc->bIsHooked = false;
 
@@ -7872,6 +8260,7 @@ bool ZeusFunctionManager::RemoveHook(int iHookId)
     m_mapHooks.erase(it);
     delete pHook;
 
+    this->FlushRetiredGateways();
     return true;
 }
 
@@ -8071,8 +8460,15 @@ bool ZeusFunctionManager::ToggleHook(ZeusHookInfo* pHook, const bool bEnable)
 
 cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& vecPawnArgs, std::vector<std::uint32_t>& vecRawEngineStack, bool bReturnsFloat)
 {
-    ZeusHookInfo* pHook = m_mapHooks[iHookId];
+    auto itHook = m_mapHooks.find(iHookId);
+    if (itHook == m_mapHooks.end() || itHook->second == nullptr)
+    {
+        return 0;
+    }
+
+    ZeusHookInfo* pHook = itHook->second;
     ZeusFunction* pFunc = pHook->pFunc;
+    m_vecActiveDispatchHookIds.push_back(iHookId);
 
     cell iPluginStatus = Zeus_Ignored;
     cell iEngineReturn = 0;
@@ -8101,8 +8497,13 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
             }
         };
 
-    for (int iForward : pHook->vecPreForwards)
+    std::vector<int> vecPreForwardsCopy = pHook->vecPreForwards;
+    for (int iForward : vecPreForwardsCopy)
     {
+        if (pHook->bPendingRemoval)
+        {
+            break;
+        }
         PrepareHookArraysForForward(true);
         cell iStatus = this->Internal_ExecuteForward(iForward, ZeusHook_Pre, vecPawnArgs);
         if (iStatus > iPluginStatus)
@@ -8158,6 +8559,7 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
 
         void* pThisPointer = nullptr;
         std::vector<std::uint32_t> vecFinalStack = vecRawEngineStack;
+        std::uint32_t uCalleePopBytes = 0;
 
         #ifdef ZEUS_IS_WINDOWS
         if (pFunc->eCallConv == ZeusCall_Thiscall && !vecFinalStack.empty())
@@ -8165,14 +8567,36 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
             pThisPointer = reinterpret_cast<void*>(vecFinalStack.front());
             vecFinalStack.erase(vecFinalStack.begin());
         }
+        #else
+        if (this->m_pActiveHookSretBuffer != nullptr && pFunc->eCallConv == ZeusCall_Cdecl)
+        {
+            uCalleePopBytes = 4;
+        }
         #endif
 
-        iEngineReturn = ZeusJit::Execute(pFunc->pOriginalAddress, vecFinalStack, pFunc->eCallConv, bReturnsFloat, pThisPointer);
+        iEngineReturn = ZeusJit::Execute(pFunc->pOriginalAddress, vecFinalStack, pFunc->eCallConv, bReturnsFloat, pThisPointer, uCalleePopBytes);
 
-        this->ToggleHook(pHook, true);
+        if (!pHook->bPendingRemoval)
+        {
+            this->ToggleHook(pHook, true);
+        }
 
         // Only use the engine's return if the Pre-Hook didn't explicitly override it
-        if (iPluginStatus == Zeus_Override)
+        if (this->m_pActiveHookSretBuffer != nullptr)
+        {
+            if (iPluginStatus == Zeus_Override && cPreOverrideReturn != 0)
+            {
+                const void* pOverrideSrc = reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(cPreOverrideReturn)));
+                if (pOverrideSrc != this->m_pActiveHookSretBuffer &&
+                    this->m_iActiveHookSretSize > 0 &&
+                    this->IsAddressMapped(const_cast<void*>(pOverrideSrc), static_cast<size_t>(this->m_iActiveHookSretSize)))
+                {
+                    std::memcpy(this->m_pActiveHookSretBuffer, pOverrideSrc, static_cast<size_t>(this->m_iActiveHookSretSize));
+                }
+            }
+            this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+        }
+        else if (iPluginStatus == Zeus_Override)
         {
             this->m_cActiveEngineReturn = cPreOverrideReturn;
         }
@@ -8201,13 +8625,50 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
     else
     {
         // If it was superceded, ensure the overridden return remains active
-        this->m_cActiveEngineReturn = cPreOverrideReturn;
+        if (this->m_pActiveHookSretBuffer != nullptr)
+        {
+            if (cPreOverrideReturn != 0)
+            {
+                const void* pOverrideSrc = reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(cPreOverrideReturn)));
+                if (pOverrideSrc != this->m_pActiveHookSretBuffer &&
+                    this->m_iActiveHookSretSize > 0 &&
+                    this->IsAddressMapped(const_cast<void*>(pOverrideSrc), static_cast<size_t>(this->m_iActiveHookSretSize)))
+                {
+                    std::memcpy(this->m_pActiveHookSretBuffer, pOverrideSrc, static_cast<size_t>(this->m_iActiveHookSretSize));
+                }
+            }
+            this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+        }
+        else
+        {
+            this->m_cActiveEngineReturn = cPreOverrideReturn;
+        }
     }
 
-    for (int iForward : pHook->vecPostForwards)
+    std::vector<int> vecPostForwardsCopy = pHook->vecPostForwards;
+    for (int iForward : vecPostForwardsCopy)
     {
+        if (pHook->bPendingRemoval)
+        {
+            break;
+        }
         PrepareHookArraysForForward(false);
         this->Internal_ExecuteForward(iForward, ZeusHook_Post, vecPawnArgs);
+    }
+
+    if (this->m_pActiveHookSretBuffer != nullptr)
+    {
+        if (this->m_cActiveEngineReturn != 0)
+        {
+            const void* pPostOverrideSrc = reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(this->m_cActiveEngineReturn)));
+            if (pPostOverrideSrc != this->m_pActiveHookSretBuffer &&
+                this->m_iActiveHookSretSize > 0 &&
+                this->IsAddressMapped(const_cast<void*>(pPostOverrideSrc), static_cast<size_t>(this->m_iActiveHookSretSize)))
+            {
+                std::memcpy(this->m_pActiveHookSretBuffer, pPostOverrideSrc, static_cast<size_t>(this->m_iActiveHookSretSize));
+            }
+        }
+        this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
     }
 
     if (pHook->pfnCxxPostCallback != nullptr)
@@ -8215,7 +8676,39 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
         pHook->pfnCxxPostCallback(vecRawEngineStack, this->m_cActiveEngineReturn);
     }
 
-    return this->m_cActiveEngineReturn;
+    cell cFinalDispatchReturn = this->m_cActiveEngineReturn;
+    m_vecActiveDispatchHookIds.pop_back();
+
+    if (pHook->bPendingRemoval &&
+        std::find(m_vecActiveDispatchHookIds.begin(), m_vecActiveDispatchHookIds.end(), iHookId) == m_vecActiveDispatchHookIds.end())
+    {
+        for (int iForward : pHook->vecPreForwards)
+        {
+            MF_UnregisterSPForward(iForward);
+        }
+        pHook->vecPreForwards.clear();
+
+        for (int iForward : pHook->vecPostForwards)
+        {
+            MF_UnregisterSPForward(iForward);
+        }
+        pHook->vecPostForwards.clear();
+
+        this->ToggleHook(pHook, false);
+        pFunc->bIsHooked = false;
+
+        // Defer freeing pGatewayAddress past ThinStub's epilogue return instructions
+        if (pHook->pGatewayAddress != nullptr)
+        {
+            m_vecRetiredGateways.push_back(pHook->pGatewayAddress);
+            pHook->pGatewayAddress = nullptr;
+        }
+
+        m_mapHooks.erase(iHookId);
+        delete pHook;
+    }
+
+    return cFinalDispatchReturn;
 }
 
 void ZeusFunctionManager::ClearAllHooks()
@@ -8229,6 +8722,7 @@ void ZeusFunctionManager::ClearAllHooks()
         this->RemoveHook(iHookId);
     }
 
+    this->FlushRetiredGateways();
     Zeus::AmxxLogEx("All active hooks have been safely removed and memory restored.");
 }
 
@@ -9343,7 +9837,7 @@ cell ZeusFunctionManager::PostProcessResult(cell iRaw, const std::string& strTyp
         return iRaw;
     }
 
-    if (pCfg && pCfg->szBaseType == "string")
+    if (ZeusFunctionManager::IsCStringType(pCfg))
     {
         if (iRaw == 0)
         {

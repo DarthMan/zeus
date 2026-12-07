@@ -178,6 +178,7 @@ struct ZeusHookInfo
     std::vector<int> vecPreForwards;
     std::vector<int> vecPostForwards;
     bool bIsActive;
+    bool bPendingRemoval;
     ZeusCxxPostCallback pfnCxxPostCallback;
 
     ZeusHookInfo() :
@@ -186,6 +187,7 @@ struct ZeusHookInfo
         pOriginalAddress(nullptr),
         pGatewayAddress(nullptr),
         bIsActive(false),
+        bPendingRemoval(false),
         pfnCxxPostCallback(nullptr)
     {}
 };
@@ -348,6 +350,7 @@ public:
 
     // --- Resolution ---
     ZeusFunction* GetFunctionHandle(const std::string& strName, const std::string& strClass = "");
+    ZeusFunction* ResolveFunctionFromStruct(void* pStructAddress, const std::string& strStructName, const std::string& strMemberName, const std::string& strFuncName = "", std::string* pOutError = nullptr);
     ZeusVariable* GetVariableHandle(const std::string& strName);
     void* ResolveVirtualAddressByEntity(ZeusFunction* pFunc, const std::string& strClassName, edict_t* pEdict);
     void* ResolveVirtualAddressByObject(ZeusFunction* pFunc, const std::string& strClassName, void* pObject);
@@ -364,11 +367,21 @@ public:
     #endif
     bool IsEntityClass(const std::string& strType);
     bool IsStructPointerType(const std::string& strType, std::string* pOutBaseStruct = nullptr) const;
+    bool IsStructValueType(const std::string& strType, int* pOutStructSize = nullptr) const;
+    bool UsesHiddenStructReturn(const ZeusFunction* pFunc, int* pOutStructSize = nullptr) const;
     static bool HasInlineArraySyntax(const std::string& strType);
+    inline static bool IsCStringType(const ZeusTypeConfig* pCfg) noexcept
+    {
+        return (pCfg != nullptr && pCfg->szBaseType == "string" && pCfg->szHandler != "StringTHandler" && pCfg->iSize != 1);
+    }
+    inline static bool IsScalarFloatType(const ZeusTypeConfig* pCfg) noexcept
+    {
+        return (pCfg != nullptr && pCfg->szBaseType == "float" && !pCfg->bIsComplexStruct && pCfg->szHandler != "VectorHandler");
+    }
 
     // --- Execution ---
     cell UnwrapPawnCell(AMX* hPlugin, cell iVal);
-    bool PrepareStack(AMX* pAmx, ZeusFunction* pFunc, cell* pParams, std::vector<std::uint32_t>& vecStack, std::vector<ZeusCallArrayBinding>* pvecOutBindings = nullptr);
+    bool PrepareStack(AMX* pAmx, ZeusFunction* pFunc, cell* pParams, std::vector<std::uint32_t>& vecStack, std::vector<ZeusCallArrayBinding>* pvecOutBindings = nullptr, int iFirstPawnArgIndex = 2);
     void SyncCallArrayOutputs(const std::vector<ZeusCallArrayBinding>& vecBindings);
     cell ExecuteFunction(ZeusFunction* pFn, void* pTarget, const std::vector<std::uint32_t>& vecStack, bool bReturnsFloat);
     cell PostProcessResult(cell iRawResult, const std::string& strReturnType);
@@ -465,6 +478,7 @@ public:
 
     std::unordered_map<std::string, std::string> m_mapClassInheritance;
     std::unordered_map<std::string, ZeusFunction*> m_mapFunctions;
+    std::unordered_map<std::string, ZeusFunction*> m_mapStructFunctions;
     std::unordered_map<std::string, ZeusVariable*> m_mapVariables;
     std::unordered_map<std::string, void**> m_mapVTableCache;
     std::unordered_set<std::string> m_setEntityPointers;
@@ -476,15 +490,23 @@ public:
 
     static constexpr int MAX_TEMP_STRUCTS = 8;
     static constexpr int MAX_STRUCT_ELEMENTS = 4;
+    static constexpr int MAX_TEMP_STRUCT_RETURNS = 32;
 
     float m_flTempPool[MAX_TEMP_STRUCTS][MAX_STRUCT_ELEMENTS];
+    std::vector<uint8_t> m_rgTempStructReturnPool[MAX_TEMP_STRUCT_RETURNS];
+    int m_iTempStructReturnIndex = 0;
     int m_iPoolIndex;
     int m_iNextHookId = 1;
+
+    void* AllocateTempStructReturnBuffer(size_t uByteSize);
+    void FlushRetiredGateways();
 
     // --- Active Hook Context ---
     ZeusHookInfo* m_pActiveHookContext = nullptr;
     std::uint32_t* m_pActiveEngineStack = nullptr;
     cell m_cActiveEngineReturn = 0;
+    void* m_pActiveHookSretBuffer = nullptr;
+    int m_iActiveHookSretSize = 0;
     std::vector<ZeusHookArraySlot>* m_pActiveHookArraySlots = nullptr;
     std::vector<std::vector<uint8_t>>* m_pActiveHookScratchBuffers = nullptr;
 
@@ -498,6 +520,8 @@ public:
         std::unordered_map<void*, edict_t*> m_mapPrivateToEdict;
         std::vector<int> m_vecActiveEntityForwards;
         std::vector<int> m_vecDeferredFreeForwards;
+        std::vector<int> m_vecActiveDispatchHookIds;
+        std::vector<void*> m_vecRetiredGateways;
         int m_iEntityCleanupHookId = 0;
         bool m_bEntityCleanupReady = false;
         bool m_bCanSetThink = false;

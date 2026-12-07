@@ -1,0 +1,12 @@
+{
+	"name": "COM_FreeFile",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "void*"
+		}
+	]
+}
+

@@ -156,6 +156,8 @@ jobs:
       - build_windows
       - build_linux
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -199,4 +201,20 @@ jobs:
         with:
           name: zeus-${{ steps.ver.outputs.version }}
           path: dist
+
+      - name: Publish rolling alpha release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/alpha'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          command -v zip >/dev/null || (sudo apt-get update && sudo apt-get install -y zip)
+          ZIP_NAME="zeus-${{ steps.ver.outputs.version }}.zip"
+          (cd dist && zip -r "../${ZIP_NAME}" .)
+          gh release delete alpha-latest --cleanup-tag --yes || true
+          git push origin :refs/tags/alpha-latest || true
+          gh release create alpha-latest "${ZIP_NAME}" \
+            --target "${{ github.sha }}" \
+            --latest \
+            --title "Zeus ${{ steps.ver.outputs.version }} (alpha)" \
+            --notes "Automated alpha build from commit \`${{ github.sha }}\`."
 

@@ -384,6 +384,18 @@
         {
             "name": "PM_PlaybackEventFull",
             "type": "void*"
+        },
+        {
+            "name": "PM_PlayerTraceEx",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TestPlayerPositionEx",
+            "type": "void*"
+        },
+        {
+            "name": "PM_TraceLineEx",
+            "type": "void*"
         }
     ]
 }

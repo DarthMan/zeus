@@ -1,0 +1,23 @@
+{
+	"name": "PM_TraceModel",
+	"library": "engine",
+	"return_type": "float",
+	"arguments":
+	[
+		{
+			"type": "physent_t*"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "trace_t*"
+		}
+	]
+}
+

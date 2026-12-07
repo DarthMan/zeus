@@ -1,0 +1,20 @@
+{
+	"name": "PM_TraceTexture",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}
+

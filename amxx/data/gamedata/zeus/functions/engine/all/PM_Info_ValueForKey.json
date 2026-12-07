@@ -1,0 +1,15 @@
+{
+	"name": "PM_Info_ValueForKey",
+	"library": "engine",
+	"return_type": "const char*",
+	"arguments":
+	[
+		{
+			"type": "const char*"
+		},
+		{
+			"type": "const char*"
+		}
+	]
+}
+

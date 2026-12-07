@@ -1,0 +1,47 @@
+{
+	"name": "PM_PlaybackEventFull",
+	"library": "engine",
+	"return_type": "void",
+	"arguments":
+	[
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "unsigned short"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "float"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "int"
+		}
+	]
+}
+

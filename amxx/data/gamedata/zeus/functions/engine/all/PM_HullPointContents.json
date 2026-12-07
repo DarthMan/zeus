@@ -1,0 +1,19 @@
+{
+	"name": "PM_HullPointContents",
+	"library": "engine",
+	"return_type": "int",
+	"arguments":
+	[
+		{
+			"type": "hull_t*"
+		},
+		{
+			"type": "int"
+		},
+		{
+			"type": "float*",
+			"array_size": 3
+		}
+	]
+}
+

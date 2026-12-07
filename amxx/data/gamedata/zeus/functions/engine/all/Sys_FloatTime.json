@@ -1,0 +1,6 @@
+{
+	"name": "Sys_FloatTime",
+	"library": "engine",
+	"return_type": "double"
+}
+
