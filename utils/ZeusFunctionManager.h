@@ -168,6 +168,26 @@ struct ZeusHookArraySlot
     {}
 };
 
+/**
+ * Tracks a scalar Pass_Reference argument (e.g. int&, float&) across Pre and Post hooks.
+ */
+struct ZeusHookScalarRefSlot
+{
+    size_t uPawnArgIndex;
+    size_t uPhysicalStackIndex;
+    void* pOriginalEnginePtr;
+    std::string strType;
+    bool bOverriddenByNative;
+    std::vector<uint8_t> vecOverrideNativeBytes;
+
+    ZeusHookScalarRefSlot() :
+        uPawnArgIndex(0),
+        uPhysicalStackIndex(0),
+        pOriginalEnginePtr(nullptr),
+        bOverriddenByNative(false)
+    {}
+};
+
 struct ZeusHookInfo
 {
     int iHookId;
@@ -365,7 +385,12 @@ public:
     #ifdef ZEUS_IS_LINUX
     void* FindSymbolInELF(const std::string& strLibraryPath, void* pLiveBase, const std::string& strSymbolName);
     #endif
+    static std::string StripTypePointerSuffix(const std::string& strType);
+    std::string ResolveInheritanceClass(const std::string& strClassName) const;
     bool IsEntityClass(const std::string& strType);
+    std::string ResolveEntityBaseClass(const std::string& strType) const;
+    cell ConvertEntityPointerToId(void* pPtr, const std::string& strType);
+    void* ConvertEntityIdToPointer(int iEntityId, const std::string& strType);
     bool IsStructPointerType(const std::string& strType, std::string* pOutBaseStruct = nullptr) const;
     bool IsStructValueType(const std::string& strType, int* pOutStructSize = nullptr) const;
     bool UsesHiddenStructReturn(const ZeusFunction* pFunc, int* pOutStructSize = nullptr) const;
@@ -376,11 +401,23 @@ public:
     }
     inline static bool IsScalarFloatType(const ZeusTypeConfig* pCfg) noexcept
     {
-        return (pCfg != nullptr && pCfg->szBaseType == "float" && !pCfg->bIsComplexStruct && pCfg->szHandler != "VectorHandler");
+        return (pCfg != nullptr && pCfg->szBaseType == "float" && pCfg->ePassMechanism == Pass_Value && !pCfg->bIsComplexStruct && pCfg->szHandler != "VectorHandler");
+    }
+    inline static bool IsScalarReferenceType(const ZeusTypeConfig* pCfg) noexcept
+    {
+        return (pCfg != nullptr &&
+            pCfg->ePassMechanism == Pass_Reference &&
+            !pCfg->bIsComplexStruct &&
+            !IsCStringType(pCfg) &&
+            pCfg->szHandler == "none");
     }
 
     // --- Execution ---
+    cell* ResolvePawnCellPointer(AMX* pAmx, cell iRawValue) const;
     cell UnwrapPawnCell(AMX* hPlugin, cell iVal);
+    static ZeusArraySpec MakeScalarArraySpec();
+    cell ReadScalarReferenceToCell(const void* pNativePtr, const std::string& strType);
+    bool WriteScalarCellToNative(void* pNativePtr, const std::string& strType, cell cValue);
     bool PrepareStack(AMX* pAmx, ZeusFunction* pFunc, cell* pParams, std::vector<std::uint32_t>& vecStack, std::vector<ZeusCallArrayBinding>* pvecOutBindings = nullptr, int iFirstPawnArgIndex = 2);
     void SyncCallArrayOutputs(const std::vector<ZeusCallArrayBinding>& vecBindings);
     cell ExecuteFunction(ZeusFunction* pFn, void* pTarget, const std::vector<std::uint32_t>& vecStack, bool bReturnsFloat);
@@ -508,6 +545,8 @@ public:
     void* m_pActiveHookSretBuffer = nullptr;
     int m_iActiveHookSretSize = 0;
     std::vector<ZeusHookArraySlot>* m_pActiveHookArraySlots = nullptr;
+    std::vector<ZeusHookScalarRefSlot>* m_pActiveHookScalarRefSlots = nullptr;
+    std::vector<std::uint32_t>* m_pActiveHookPawnArgs = nullptr;
     std::vector<std::vector<uint8_t>>* m_pActiveHookScratchBuffers = nullptr;
 
     private:

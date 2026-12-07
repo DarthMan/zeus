@@ -605,7 +605,13 @@ inline namespace ZeusNatives
 
             return 1;
         }
-        else if (pCfg && pCfg->szBaseType == "float")
+        else if (ZeusFunctionManager::IsScalarReferenceType(pCfg))
+        {
+            return g_pFunctionManager->ReadScalarReferenceToCell(
+                reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(cReturnVal))),
+                pFunc->strReturnType);
+        }
+        else if (ZeusFunctionManager::IsScalarFloatType(pCfg))
         {
             return amx_ftoc(amx_ctof(cReturnVal));
         }
@@ -713,35 +719,20 @@ inline namespace ZeusNatives
         else if (g_pFunctionManager->IsEntityClass(pFunc->strReturnType))
         {
             int iEntityId = static_cast<int>(g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal));
-            std::string strCleanType = pFunc->strReturnType;
+            g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(
+                g_pFunctionManager->ConvertEntityIdToPointer(iEntityId, pFunc->strReturnType));
+            return 1;
+        }
+        else if (ZeusFunctionManager::IsScalarReferenceType(pCfg))
+        {
+            static std::unordered_map<ZeusFunction*, std::vector<uint8_t>> s_mapScalarRefReturnBuffers;
+            const int iElemBytes = std::max(1, g_pFunctionManager->GetArrayElementByteSize(pFunc->strReturnType));
+            std::vector<uint8_t>& vecRetBuf = s_mapScalarRefReturnBuffers[pFunc];
+            vecRetBuf.assign(static_cast<size_t>(iElemBytes), 0);
 
-            if (strCleanType.back() == '*')
-            {
-                strCleanType.pop_back();
-            }
-
-            std::string strBaseClass = "cbase";
-            if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-            {
-                strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-            }
-            else if (strCleanType == "edict" || strCleanType == "entvars")
-            {
-                strBaseClass = strCleanType;
-            }
-
-            if (strBaseClass == "edict")
-            {
-                g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(g_pFunctionManager->m_TypeConversion.IdToEdict(iEntityId));
-            }
-            else if (strBaseClass == "entvars")
-            {
-                g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(g_pFunctionManager->m_TypeConversion.IdToEntvars(iEntityId));
-            }
-            else
-            {
-                g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(g_pFunctionManager->m_TypeConversion.IdToCbase(iEntityId));
-            }
+            const cell cVal = g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal);
+            g_pFunctionManager->WriteScalarCellToNative(vecRetBuf.data(), pFunc->strReturnType, cVal);
+            g_pFunctionManager->m_cActiveEngineReturn = reinterpret_cast<cell>(vecRetBuf.data());
             return 1;
         }
         else
@@ -909,38 +900,8 @@ inline namespace ZeusNatives
         }
         else if (g_pFunctionManager->IsEntityClass(strType))
         {
-            void* pInstance = nullptr;
-            std::string strCleanType = strType;
-
-            if (strCleanType.back() == '*')
-            {
-                strCleanType.pop_back();
-            }
-
-            std::string strBaseClass = "cbase";
-            if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-            {
-                strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-            }
-            else if (strCleanType == "edict" || strCleanType == "entvars")
-            {
-                strBaseClass = strCleanType;
-            }
-
             int iEntityId = static_cast<int>(g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal));
-
-            if (strBaseClass == "edict")
-            {
-                pInstance = g_pFunctionManager->m_TypeConversion.IdToEdict(iEntityId);
-            }
-            else if (strBaseClass == "entvars")
-            {
-                pInstance = g_pFunctionManager->m_TypeConversion.IdToEntvars(iEntityId);
-            }
-            else
-            {
-                pInstance = g_pFunctionManager->m_TypeConversion.IdToCbase(iEntityId);
-            }
+            void* pInstance = g_pFunctionManager->ConvertEntityIdToPointer(iEntityId, strType);
 
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = reinterpret_cast<std::uint32_t>(pInstance);
         }
@@ -1016,6 +977,49 @@ inline namespace ZeusNatives
             std::memcpy(uWords, &dVal, sizeof(double));
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = uWords[0];
             g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset + 1] = uWords[1];
+        }
+        else if (ZeusFunctionManager::IsScalarReferenceType(pCfg))
+        {
+            cell cValue = g_pFunctionManager->UnwrapPawnCell(hPlugin, cRawPawnVal);
+
+            if (pCfg->bIsUnsigned && cValue < 0)
+            {
+                Zeus::AmxxLogEx("[Zeus] ERROR: Plugin passed negative value (%d) to an unsigned hook parameter. Clamped to 0.", cValue);
+                cValue = 0;
+            }
+
+            const int iElemBytes = std::max(1, g_pFunctionManager->GetArrayElementByteSize(strType));
+            bool bHandledViaSlot = false;
+
+            if (g_pFunctionManager->m_pActiveHookScalarRefSlots != nullptr)
+            {
+                for (ZeusHookScalarRefSlot& stRef : *g_pFunctionManager->m_pActiveHookScalarRefSlots)
+                {
+                    if (stRef.uPhysicalStackIndex == static_cast<size_t>(iPhysicalStackOffset))
+                    {
+                        stRef.vecOverrideNativeBytes.assign(static_cast<size_t>(iElemBytes), 0);
+                        g_pFunctionManager->WriteScalarCellToNative(stRef.vecOverrideNativeBytes.data(), strType, cValue);
+                        stRef.bOverriddenByNative = true;
+                        g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] =
+                            reinterpret_cast<std::uint32_t>(stRef.vecOverrideNativeBytes.data());
+                        if (g_pFunctionManager->m_pActiveHookPawnArgs != nullptr &&
+                            stRef.uPawnArgIndex < g_pFunctionManager->m_pActiveHookPawnArgs->size())
+                        {
+                            (*g_pFunctionManager->m_pActiveHookPawnArgs)[stRef.uPawnArgIndex] = static_cast<std::uint32_t>(cValue);
+                        }
+                        bHandledViaSlot = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!bHandledViaSlot && g_pFunctionManager->m_pActiveHookScratchBuffers != nullptr)
+            {
+                g_pFunctionManager->m_pActiveHookScratchBuffers->emplace_back(static_cast<size_t>(iElemBytes), 0);
+                uint8_t* pBuf = g_pFunctionManager->m_pActiveHookScratchBuffers->back().data();
+                g_pFunctionManager->WriteScalarCellToNative(pBuf, strType, cValue);
+                g_pFunctionManager->m_pActiveEngineStack[iPhysicalStackOffset] = reinterpret_cast<std::uint32_t>(pBuf);
+            }
         }
         else
         {
@@ -1536,36 +1540,7 @@ inline namespace ZeusNatives
             void* pEntPtr = *(reinterpret_cast<void**>(pVar->pAddress) + iElement);
             g_pFunctionManager->m_pLatestPointer = pEntPtr;
 
-            if (pEntPtr == nullptr)
-            {
-                return ZeusInvalidEntity;
-            }
-
-            std::string strCleanType = pVar->strReturnType;
-            if (!strCleanType.empty() && strCleanType.back() == '*')
-            {
-                strCleanType.pop_back();
-            }
-
-            std::string strBaseClass = "cbase";
-            if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-            {
-                strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-            }
-            else if (strCleanType == "edict" || strCleanType == "entvars")
-            {
-                strBaseClass = strCleanType;
-            }
-
-            if (strBaseClass == "edict")
-            {
-                return g_pFunctionManager->m_TypeConversion.EdictToId(reinterpret_cast<edict_t*>(pEntPtr));
-            }
-            if (strBaseClass == "entvars")
-            {
-                return g_pFunctionManager->m_TypeConversion.EntvarsToId(reinterpret_cast<entvars_t*>(pEntPtr));
-            }
-            return g_pFunctionManager->m_TypeConversion.CbaseToId(pEntPtr);
+            return g_pFunctionManager->ConvertEntityPointerToId(pEntPtr, pVar->strReturnType);
         }
         else if (pCfg == nullptr &&
             g_pStructManager != nullptr &&
@@ -1745,39 +1720,7 @@ inline namespace ZeusNatives
         else if (g_pFunctionManager->IsEntityClass(pVar->strReturnType))
         {
             int iEntId = static_cast<int>(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[2]));
-            void* pTargetPointer = nullptr;
-
-            if (iEntId >= 0)
-            {
-                std::string strCleanType = pVar->strReturnType;
-                if (!strCleanType.empty() && strCleanType.back() == '*')
-                {
-                    strCleanType.pop_back();
-                }
-
-                std::string strBaseClass = "cbase";
-                if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-                {
-                    strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-                }
-                else if (strCleanType == "edict" || strCleanType == "entvars")
-                {
-                    strBaseClass = strCleanType;
-                }
-
-                if (strBaseClass == "edict")
-                {
-                    pTargetPointer = g_pFunctionManager->m_TypeConversion.IdToEdict(iEntId);
-                }
-                else if (strBaseClass == "entvars")
-                {
-                    pTargetPointer = g_pFunctionManager->m_TypeConversion.IdToEntvars(iEntId);
-                }
-                else
-                {
-                    pTargetPointer = g_pFunctionManager->m_TypeConversion.IdToCbase(iEntId);
-                }
-            }
+            void* pTargetPointer = g_pFunctionManager->ConvertEntityIdToPointer(iEntId, pVar->strReturnType);
 
             *(reinterpret_cast<void**>(pVar->pAddress) + iElement) = pTargetPointer;
             return 1;

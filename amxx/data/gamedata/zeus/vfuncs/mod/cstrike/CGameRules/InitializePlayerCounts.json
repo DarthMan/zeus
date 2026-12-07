@@ -6,16 +6,16 @@
 	"arguments":
 	[
 		{
-			"type": "int[1]"
+			"type": "int&"
 		},
 		{
-			"type": "int[1]"
+			"type": "int&"
 		},
 		{
-			"type": "int[1]"
+			"type": "int&"
 		},
 		{
-			"type": "int[1]"
+			"type": "int&"
 		}
 	],
 	"indexes":

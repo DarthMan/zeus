@@ -243,13 +243,8 @@ ZeusOffsetData* ZeusPrivateData::GetOffsetConfig(const std::string& strClassName
     }
 
     // Dynamic Inheritance Lookup
-    std::string strBaseClass = "";
-    if (this->m_pFuncManager->m_mapClassInheritance.count(strClassName) > 0)
-    {
-        strBaseClass = this->m_pFuncManager->m_mapClassInheritance[strClassName];
-    }
-
-    if (!strBaseClass.empty())
+    const std::string strBaseClass = this->m_pFuncManager->ResolveInheritanceClass(strClassName);
+    if (!strBaseClass.empty() && strBaseClass != strClassName)
     {
         return this->GetOffsetConfig(strBaseClass, strMemberName);
     }

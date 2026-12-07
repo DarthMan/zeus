@@ -106,8 +106,8 @@ std::string GetAmxxBinaryPath()
 
 	if (pHandle != nullptr)
 	{
-		struct link_map* pMap;
-		if (dlinfo(pHandle, RTLD_DI_ORIGIN, &pMap) == 0)
+		struct link_map* pMap = nullptr;
+		if (dlinfo(pHandle, RTLD_DI_LINKMAP, &pMap) == 0 && pMap != nullptr && pMap->l_name != nullptr)
 		{
 			strResult = pMap->l_name;
 		}

@@ -10,6 +10,7 @@
 #define _ZEUS_TYPE_CONVERSION_H_
 
 #include <stddef.h>   // size_t
+#include <cstdint>    // std::uintptr_t
 #include "ZeusHlSdk.h" // edict_t, etc.
 #include <sdk_util.h>  // FNullEnt, INDEXENT, etc.
 #include "ZeusUtils.h"
@@ -93,7 +94,7 @@ public: // Edict -> Index
 
     int EdictToId(edict_t* pEdict)
     {
-        if (!pEdict)
+        if (!pEdict || reinterpret_cast<std::uintptr_t>(pEdict) < 0x10000u)
         {
             return -1;
         }
@@ -115,7 +116,7 @@ public: // Entvars -> Edict/Index
 
     edict_t* EntvarsToEdict(entvars_t* pPev)
     {
-        if (!pPev || !(pPev->pContainingEntity))
+        if (!pPev || reinterpret_cast<std::uintptr_t>(pPev) < 0x10000u || !(pPev->pContainingEntity))
         {
             return nullptr;
         }
@@ -178,7 +179,7 @@ public: // CBase* -> Entvars/Index
 
     entvars_t* CbaseToEntvars(void* pCBase)
     {
-        if (!pCBase)
+        if (!pCBase || reinterpret_cast<std::uintptr_t>(pCBase) < 0x10000u)
         {
             return nullptr;
         }

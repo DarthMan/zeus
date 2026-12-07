@@ -595,37 +595,8 @@ bool ZeusStructManager::ReadMemberFromAddress(void* pBaseAddress, const ZeusStru
 		}
 		case ZeusStructType::TYPE_EDICT:
 		{
-			std::string strCleanType = pMember->m_strType;
-			if (!strCleanType.empty() && strCleanType.back() == '*')
-			{
-				strCleanType.pop_back();
-			}
-
-			std::string strBaseClass = "cbase";
-			if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-			{
-				strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-			}
-			else if (strCleanType == "edict" || strCleanType == "entvars")
-			{
-				strBaseClass = strCleanType;
-			}
-
-			if (strBaseClass == "edict")
-			{
-				edict_t* pEdict = *reinterpret_cast<edict_t* const*>(pMemoryAddress);
-				outData.cValue = g_pFunctionManager->m_TypeConversion.EdictToId(pEdict);
-			}
-			else if (strBaseClass == "entvars")
-			{
-				entvars_t* pVars = *reinterpret_cast<entvars_t* const*>(pMemoryAddress);
-				outData.cValue = g_pFunctionManager->m_TypeConversion.EntvarsToId(pVars);
-			}
-			else
-			{
-				void* pCbase = *reinterpret_cast<void* const*>(pMemoryAddress);
-				outData.cValue = g_pFunctionManager->m_TypeConversion.CbaseToId(pCbase);
-			}
+			void* pEntityPtr = *reinterpret_cast<void* const*>(pMemoryAddress);
+			outData.cValue = g_pFunctionManager->ConvertEntityPointerToId(pEntityPtr, pMember->m_strType);
 			break;
 		}
 		default:
@@ -706,34 +677,7 @@ bool ZeusStructManager::WriteMemberToAddress(void* pBaseAddress, const ZeusStruc
 		}
 		case ZeusStructType::TYPE_EDICT:
 		{
-			std::string strCleanType = pMember->m_strType;
-			if (!strCleanType.empty() && strCleanType.back() == '*')
-			{
-				strCleanType.pop_back();
-			}
-
-			std::string strBaseClass = "cbase";
-			if (g_pFunctionManager->m_mapClassInheritance.count(strCleanType) > 0)
-			{
-				strBaseClass = g_pFunctionManager->m_mapClassInheritance[strCleanType];
-			}
-			else if (strCleanType == "edict" || strCleanType == "entvars")
-			{
-				strBaseClass = strCleanType;
-			}
-
-			if (strBaseClass == "edict")
-			{
-				*reinterpret_cast<edict_t**>(pMemoryAddress) = g_pFunctionManager->m_TypeConversion.IdToEdict(inData.cValue);
-			}
-			else if (strBaseClass == "entvars")
-			{
-				*reinterpret_cast<entvars_t**>(pMemoryAddress) = g_pFunctionManager->m_TypeConversion.IdToEntvars(inData.cValue);
-			}
-			else
-			{
-				*reinterpret_cast<void**>(pMemoryAddress) = g_pFunctionManager->m_TypeConversion.IdToCbase(inData.cValue);
-			}
+			*reinterpret_cast<void**>(pMemoryAddress) = g_pFunctionManager->ConvertEntityIdToPointer(inData.cValue, pMember->m_strType);
 			break;
 		}
 		default:

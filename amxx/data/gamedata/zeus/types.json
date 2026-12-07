@@ -5,6 +5,13 @@
         "size": 4,
         "pass": "value"
     },
+    "int&":
+    {
+        "baseType": "integer",
+        "size": 4,
+        "element_size": 4,
+        "pass": "reference"
+    },
     "unsigned int":
     {
         "baseType": "integer",
