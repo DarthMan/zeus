@@ -1,0 +1,18 @@
+{
+	"name": "SV_TestEntityPosition",
+	"library": "engine",
+	"callconv": "cdecl",
+	"return_type": "edict_t*",
+	"arguments":
+	[
+		{
+			"type": "edict_t*"
+		}
+	],
+	"identifiers":
+	{
+		"windows": "\x55\x8B\xEC\x83\xEC\x74\xA1\x2A\x2A\x2A\x2A\x33\xC5\x89\x45\x2A\x8B\x4D",
+		"linux": "@SV_TestEntityPosition"
+	}
+}
+

@@ -360,10 +360,10 @@ public:
     ~ZeusFunctionManager();
 
     // --- Setup ---
-    bool LoadFunctions(const std::string& strBaseDir);
-    bool LoadExtraFunctions(const std::string& strBaseDir);
-    bool LoadVariables(const std::string& strBaseDir);
-    bool LoadExtraVariables(const std::string& strBaseDir);
+    bool LoadFunctions(const std::string& strBaseDir, bool bReloadUpdate = false);
+    bool LoadExtraFunctions(const std::string& strBaseDir, bool bReloadUpdate = false);
+    bool LoadVariables(const std::string& strBaseDir, bool bReloadUpdate = false);
+    bool LoadExtraVariables(const std::string& strBaseDir, bool bReloadUpdate = false);
     bool LoadDerivatives(const std::string& strBaseDir);
     void ClearMapCaches();
     void ClearAllHooks();
@@ -554,6 +554,18 @@ public:
     std::vector<std::vector<uint8_t>>* m_pActiveHookScratchBuffers = nullptr;
 
     private:
+        void ParseFunctionFileImpl(
+            const std::string& strPath,
+            const std::string& strClass,
+            bool bVirt,
+            const std::string& strLib,
+            bool bReloadUpdate,
+            std::unordered_set<std::string>* psetVisitedKeys);
+        void ParseVariableFileImpl(
+            const std::string& strPath,
+            const std::string& strLib,
+            bool bReloadUpdate,
+            std::unordered_set<std::string>* psetVisitedKeys);
         // Unregisters an SP forward immediately, or defers it while executing inside MF_ExecuteForward.
         void UnregisterEntityForwardSafely(int iForward) noexcept;
         void FlushDeferredEntityForwards() noexcept;

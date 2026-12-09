@@ -68,26 +68,24 @@ public:
 
     void Init()
     {
-        if (!m_pFirstEdict)
+        edict_t* pCurrentFirst = INDEXENT2(0);
+        if (m_pFirstEdict != pCurrentFirst)
         {
-            m_pFirstEdict = INDEXENT2(0);
+            m_pFirstEdict = pCurrentFirst;
             m_bPevVerified = false;
             SearchPev();
         }
         // Re-scan if Init() ran before worldspawn received pvPrivateData.
-        else if (!m_bPevVerified && m_pFirstEdict->pvPrivateData != nullptr)
+        else if (m_pFirstEdict != nullptr && !m_bPevVerified && m_pFirstEdict->pvPrivateData != nullptr)
         {
             SearchPev();
         }
     }
     void ReleaseTypeConversion()
     {
-        if (m_pFirstEdict)
-        {
-            m_pFirstEdict = nullptr;
-            m_uPevOffset = 0;
-            m_bPevVerified = false;
-        }
+        m_pFirstEdict = nullptr;
+        m_uPevOffset = 0;
+        m_bPevVerified = false;
     }
 
 public: // Edict -> Index

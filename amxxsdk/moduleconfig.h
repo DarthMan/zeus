@@ -25,7 +25,7 @@
 #define MODULE_LIBRARY "zeus"
 #define MODULE_LIBCLASS "zeus"
 // If you want the module not to be reloaded on mapchange, remove / comment out the next line
-#define MODULE_RELOAD_ON_MAPCHANGE
+// #define MODULE_RELOAD_ON_MAPCHANGE
 
 // metamod plugin?
 #define USE_METAMOD
@@ -91,7 +91,7 @@
 // Meta attach
 #define FN_META_ATTACH OnMetaAttach
 // Meta detach
-// #define FN_META_DETACH OnMetaDetach
+#define FN_META_DETACH OnMetaDetach
 
 // (wd) are Will Day's notes
 // - GetEntityAPI2 functions

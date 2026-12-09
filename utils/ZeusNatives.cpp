@@ -54,6 +54,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetFunction)
     {
         PARAM_MIN_CHECK(pParams, 1);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         int iLen;
         char* szName = MF_GetAmxString(hPlugin, pParams[1], 0, &iLen);
         char* szClass = (pParams[0] / sizeof(cell) >= 2) ? MF_GetAmxString(hPlugin, pParams[2], 1, &iLen) : (char*)"";
@@ -79,6 +83,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetFunctionFromClass)
     {
         PARAM_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         int len;
 
         char* szEntClass = MF_GetAmxString(hPlugin, pParams[1], 0, &len);
@@ -111,6 +119,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetFunctionFromEntity)
     {
         PARAM_MIN_CHECK(pParams, 2);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         int len;
 
         int iEntId = static_cast<int>(pParams[1]);
@@ -151,6 +163,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetFunctionFromObject)
     {
         PARAM_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         int iLen = 0;
 
         void* pObject = reinterpret_cast<void*>(pParams[1]);
@@ -187,6 +203,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetFunctionAddress)
     {
         PARAM_CHECK(pParams, 1);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         ZeusFunction* pFunc = reinterpret_cast<ZeusFunction*>(pParams[1]);
 
         if (pFunc == nullptr)
@@ -221,6 +241,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_CreateFunctionFromStruct)
     {
         PARAM_MIN_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
 
         void* pStructAddress = reinterpret_cast<void*>(pParams[1]);
         int iLen = 0;
@@ -249,6 +273,11 @@ inline namespace ZeusNatives
 
     cell Internal_DispatchResolvedCall(AMX* hPlugin, ZeusFunction* pFunc, cell* pParams, int iFirstPawnArgIndex, bool bIsSuper)
     {
+        if (g_pFunctionManager == nullptr || g_pTypeParser == nullptr)
+        {
+            return 0;
+        }
+
         if (pFunc == nullptr || pFunc->pOriginalAddress == nullptr)
         {
             MF_LogError(hPlugin, AMX_ERR_NATIVE, ERR_INVALID_HANDLE);
@@ -315,6 +344,10 @@ inline namespace ZeusNatives
     cell Internal_DispatchStructCall(AMX* hPlugin, cell* pParams, bool bIsSuper)
     {
         PARAM_MIN_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
 
         void* pStructAddress = reinterpret_cast<void*>(pParams[1]);
         int iLen = 0;
@@ -411,6 +444,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetStringResult)
     {
         PARAM_CHECK(pParams, 2);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         const std::string& strRes = g_pFunctionManager->GetStringResult();
 
         return MF_SetAmxString(hPlugin, pParams[1], strRes.c_str(), pParams[2]);
@@ -427,9 +464,7 @@ inline namespace ZeusNatives
         PARAM_CHECK(pParams, 2);
 
         cell iLen = pParams[2];
-        MF_SetAmxString(hPlugin, 1, g_strEngineName.c_str(), iLen);
-
-        return iLen;
+        return MF_SetAmxString(hPlugin, pParams[1], g_strEngineName.c_str(), iLen);
     }
 
     AMXX_NATIVE(Zeus_IsNullPointer)
@@ -446,6 +481,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_CreateHook)
     {
         PARAM_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
 
         ZeusFunction* pFunc = reinterpret_cast<ZeusFunction*>(pParams[1]);
 
@@ -474,6 +513,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_CreateHookFromObject)
     {
         PARAM_MIN_CHECK(pParams, 4);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
         int iLen = 0;
 
         void* pObject = reinterpret_cast<void*>(pParams[1]);
@@ -519,6 +562,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_RemoveHook)
     {
         PARAM_CHECK(pParams, 1);
+        if (g_pFunctionManager == nullptr)
+        {
+            return 0;
+        }
 
         int iHookId = static_cast<int>(pParams[1]);
 
@@ -534,6 +581,11 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetHookReturn)
     {
         PARAM_MIN_CHECK(pParams, 0);
+
+        if (g_pFunctionManager == nullptr || g_pFunctionManager->m_pTypeParser == nullptr)
+        {
+            return 0;
+        }
 
         if (g_pFunctionManager->m_pActiveHookContext == nullptr)
         {
@@ -618,7 +670,12 @@ inline namespace ZeusNatives
         else if (pCfg && pCfg->szHandler == "EhandleHandler")
         {
             EHANDLE* pEhandle = reinterpret_cast<EHANDLE*>(cReturnVal);
-            return pEhandle ? g_pFunctionManager->m_TypeConversion.EdictToId(pEhandle->Get()) : 0;
+            return pEhandle ? g_pFunctionManager->m_TypeConversion.EdictToId(pEhandle->Get()) : static_cast<cell>(ZeusInvalidEntity);
+        }
+        else if (g_pFunctionManager->IsEntityClass(pFunc->strReturnType))
+        {
+            void* pEntPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(cReturnVal)));
+            return g_pFunctionManager->ConvertEntityPointerToId(pEntPtr, pFunc->strReturnType);
         }
         else
         {
@@ -641,6 +698,11 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_SetHookReturn)
     {
         PARAM_MIN_CHECK(pParams, 1);
+
+        if (g_pFunctionManager == nullptr || g_pTypeParser == nullptr)
+        {
+            return 0;
+        }
 
         if (g_pFunctionManager->m_pActiveHookContext == nullptr)
         {
@@ -751,6 +813,11 @@ inline namespace ZeusNatives
     {
         PARAM_CHECK(pParams, 2);
 
+        if (g_pFunctionManager == nullptr || g_pFunctionManager->m_pTypeParser == nullptr)
+        {
+            return 0;
+        }
+
         if (g_pFunctionManager->m_pActiveHookContext == nullptr)
         {
             MF_LogError(hPlugin, AMX_ERR_NATIVE, "Error: Zeus_SetHookParam called outside of an active hook.");
@@ -769,7 +836,7 @@ inline namespace ZeusNatives
 
         if (iPawnIndex < 1 || iPawnIndex > iMaxParams)
         {
-            MF_LogError(hPlugin, AMX_ERR_NATIVE, "Error: Zeus_SetHookParam index {} is out of bounds.", iPawnIndex);
+            MF_LogError(hPlugin, AMX_ERR_NATIVE, "Error: Zeus_SetHookParam index %d is out of bounds.", iPawnIndex);
             return 0;
         }
 
@@ -989,7 +1056,7 @@ inline namespace ZeusNatives
 
             if (pCfg->bIsUnsigned && cValue < 0)
             {
-                Zeus::AmxxLogEx("[Zeus] ERROR: Plugin passed negative value (%d) to an unsigned hook parameter. Clamped to 0.", cValue);
+                Zeus::AmxxLogEx("[Zeus] ERROR: Plugin passed negative value ({}) to an unsigned hook parameter. Clamped to 0.", cValue);
                 cValue = 0;
             }
 
@@ -1032,7 +1099,7 @@ inline namespace ZeusNatives
 
             if (pCfg && pCfg->bIsUnsigned && cValue < 0)
             {
-                Zeus::AmxxLogEx("[Zeus] ERROR: Plugin passed negative value (%d) to an unsigned hook parameter. Clamped to 0.", cValue);
+                Zeus::AmxxLogEx("[Zeus] ERROR: Plugin passed negative value ({}) to an unsigned hook parameter. Clamped to 0.", cValue);
                 cValue = 0;
             }
 
@@ -1776,6 +1843,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_GetAddressMember)
     {
         PARAM_MIN_CHECK(pParams, 2);
+        if (g_pFunctionManager == nullptr || g_pTypeParser == nullptr)
+        {
+            return 0;
+        }
 
         void* pAddress = reinterpret_cast<void*>(pParams[1]);
         if (!pAddress)
@@ -1871,6 +1942,12 @@ inline namespace ZeusNatives
             EHANDLE* pEhandle = reinterpret_cast<EHANDLE*>(pAddress);
             return g_pFunctionManager->m_TypeConversion.EdictToId(pEhandle->Get());
         }
+        else if (g_pFunctionManager->IsEntityClass(strCleanType))
+        {
+            void* pEntPtr = *reinterpret_cast<void**>(pAddress);
+            g_pFunctionManager->m_pLatestPointer = pEntPtr;
+            return g_pFunctionManager->ConvertEntityPointerToId(pEntPtr, strCleanType);
+        }
         else
         {
             int iSize = (pCfg != nullptr) ? pCfg->iSize : 4;
@@ -1894,6 +1971,10 @@ inline namespace ZeusNatives
     AMXX_NATIVE(Zeus_SetAddressMember)
     {
         PARAM_MIN_CHECK(pParams, 3);
+        if (g_pFunctionManager == nullptr || g_pTypeParser == nullptr)
+        {
+            return 0;
+        }
 
         void* pAddress = reinterpret_cast<void*>(pParams[1]);
 
@@ -1978,6 +2059,11 @@ inline namespace ZeusNatives
             edict_t* pTargetEdict = g_pFunctionManager->m_TypeConversion.IdToEdict(iTargetEnt);
             reinterpret_cast<EHANDLE*>(pAddress)->Set(pTargetEdict);
         }
+        else if (g_pFunctionManager->IsEntityClass(strCleanType))
+        {
+            int iTargetEnt = static_cast<int>(g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[3]));
+            *reinterpret_cast<void**>(pAddress) = g_pFunctionManager->ConvertEntityIdToPointer(iTargetEnt, strCleanType);
+        }
         else
         {
             cell cValue = g_pFunctionManager->UnwrapPawnCell(hPlugin, pParams[3]);
@@ -1986,7 +2072,7 @@ inline namespace ZeusNatives
 
             if (bIsUnsigned && cValue < 0)
             {
-                Zeus::AmxxLogEx("[Error] Plugin passed negative value (%d) to an unsigned parameter. Clamped to 0.", cValue);
+                Zeus::AmxxLogEx("[Error] Plugin passed negative value ({}) to an unsigned parameter. Clamped to 0.", cValue);
                 cValue = 0;
             }
 

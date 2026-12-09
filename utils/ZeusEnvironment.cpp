@@ -8,7 +8,9 @@
 #include <windows.h>
 #else
 #include <dlfcn.h>
+#include <link.h>
 #endif
+#include <cstring>
 
 // Grab the global manager so we can use GetLibraryInfo outside the class
 extern ZeusFunctionManager* g_pFunctionManager;
@@ -17,6 +19,87 @@ ZeusEngineFlavor g_eEngineFlavor = ZeusEngineFlavor::VanillaHLDS; // Default fal
 
 namespace ZeusEnvironment
 {
+    static bool ScanReadableRangeForEngineMarker(const char* szMemory, size_t uRegionSize, ZeusEngineFlavor& eOutFlavor)
+    {
+        if (szMemory == nullptr || uRegionSize < 12)
+        {
+            return false;
+        }
+
+        const char* pszRehlds = "VREHLDS_HLDS";
+        const char* pszXash = "Xash3D";
+
+        for (size_t i = 0; i <= uRegionSize - 6; ++i)
+        {
+            if (i <= uRegionSize - 12 && std::memcmp(&szMemory[i], pszRehlds, 12) == 0)
+            {
+                Zeus::AmxxLogEx("Engine Detected: ReHLDS (Via Deep Memory Scan)");
+                eOutFlavor = ZeusEngineFlavor::ReHLDS;
+                return true;
+            }
+
+            if (std::memcmp(&szMemory[i], pszXash, 6) == 0)
+            {
+                Zeus::AmxxLogEx("Engine Detected: Xash3D (Via Deep Memory Scan)");
+                eOutFlavor = ZeusEngineFlavor::Xash3D;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    #ifndef ZEUS_IS_WINDOWS
+    struct ZeusLinuxFlavorScanCtx
+    {
+        uintptr_t uAnchor;
+        bool bFound;
+        ZeusEngineFlavor eFlavor;
+    };
+
+    static int DetectLinuxEngineSegmentCallback(struct dl_phdr_info* pInfo, size_t, void* pData)
+    {
+        ZeusLinuxFlavorScanCtx* pCtx = static_cast<ZeusLinuxFlavorScanCtx*>(pData);
+        uintptr_t uLibBase = pInfo->dlpi_addr;
+        bool bMatchesEngine = false;
+
+        for (int i = 0; i < pInfo->dlpi_phnum; ++i)
+        {
+            if (pInfo->dlpi_phdr[i].p_type == PT_LOAD && pInfo->dlpi_phdr[i].p_memsz > 0)
+            {
+                uintptr_t uStart = uLibBase + pInfo->dlpi_phdr[i].p_vaddr;
+                uintptr_t uEnd = uStart + pInfo->dlpi_phdr[i].p_memsz;
+                if (pCtx->uAnchor >= uStart && pCtx->uAnchor < uEnd)
+                {
+                    bMatchesEngine = true;
+                    break;
+                }
+            }
+        }
+
+        if (!bMatchesEngine)
+        {
+            return 0;
+        }
+
+        for (int i = 0; i < pInfo->dlpi_phnum; ++i)
+        {
+            const auto& stPh = pInfo->dlpi_phdr[i];
+            if (stPh.p_type == PT_LOAD && stPh.p_memsz >= 12 && (stPh.p_flags & PF_R) != 0)
+            {
+                const char* szSeg = reinterpret_cast<const char*>(uLibBase + stPh.p_vaddr);
+                if (ScanReadableRangeForEngineMarker(szSeg, static_cast<size_t>(stPh.p_memsz), pCtx->eFlavor))
+                {
+                    pCtx->bFound = true;
+                    return 1;
+                }
+            }
+        }
+
+        return 1;
+    }
+    #endif
+
     ZeusEngineFlavor DetectEngineFlavor()
     {
         // --- FACTOR 1: The True ReHLDS API Check (Structural) ---
@@ -92,32 +175,64 @@ namespace ZeusEnvironment
         }
 
         // --- FACTOR 3: The Deep Memory Scan Fallback ---
+        #ifdef ZEUS_IS_WINDOWS
         void* pBase = nullptr;
         size_t uSize = 0;
 
-        if (g_pFunctionManager != nullptr && g_pFunctionManager->GetLibraryInfo("engine", pBase, uSize))
+        if (g_pFunctionManager != nullptr &&
+            g_pFunctionManager->GetLibraryInfo("engine", pBase, uSize) &&
+            pBase != nullptr &&
+            uSize >= 12)
         {
-            const char* szMemory = reinterpret_cast<const char*>(pBase);
+            uintptr_t uCursor = reinterpret_cast<uintptr_t>(pBase);
+            uintptr_t uEnd = uCursor + uSize;
 
-            // We use the exact macro prefix we know exists in .rdata, ignoring the unreliable "ReHLDS" branding
-            const std::string strRehlds = "VREHLDS_HLDS";
-            const std::string strXash = "Xash3D";
-
-            for (size_t i = 0; i < uSize - 12; ++i)
+            while (uCursor < uEnd)
             {
-                if (memcmp(&szMemory[i], strRehlds.c_str(), 12) == 0)
+                MEMORY_BASIC_INFORMATION mbi;
+                if (VirtualQuery(reinterpret_cast<LPCVOID>(uCursor), &mbi, sizeof(mbi)) == 0 || mbi.RegionSize == 0)
                 {
-                    Zeus::AmxxLogEx("Engine Detected: ReHLDS (Via Deep Memory Scan)");
-                    return ZeusEngineFlavor::ReHLDS;
+                    break;
                 }
 
-                if (memcmp(&szMemory[i], strXash.c_str(), 6) == 0)
+                uintptr_t uRegionEnd = reinterpret_cast<uintptr_t>(mbi.BaseAddress) + mbi.RegionSize;
+                uintptr_t uScanEnd = std::min(uEnd, uRegionEnd);
+                const DWORD dwReadableMask = PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY |
+                    PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+
+                if (mbi.State == MEM_COMMIT &&
+                    (mbi.Protect & (PAGE_GUARD | PAGE_NOACCESS)) == 0 &&
+                    (mbi.Protect & dwReadableMask) != 0 &&
+                    uScanEnd > uCursor)
                 {
-                    Zeus::AmxxLogEx("Engine Detected: Xash3D (Via Deep Memory Scan)");
-                    return ZeusEngineFlavor::Xash3D;
+                    ZeusEngineFlavor eScanned = ZeusEngineFlavor::VanillaHLDS;
+                    if (ScanReadableRangeForEngineMarker(
+                        reinterpret_cast<const char*>(uCursor),
+                        static_cast<size_t>(uScanEnd - uCursor),
+                        eScanned))
+                    {
+                        return eScanned;
+                    }
                 }
+
+                uCursor = uScanEnd;
             }
         }
+        #else
+        if (g_engfuncs.pfnServerPrint != nullptr)
+        {
+            ZeusLinuxFlavorScanCtx stScanCtx{
+                reinterpret_cast<uintptr_t>(g_engfuncs.pfnServerPrint),
+                false,
+                ZeusEngineFlavor::VanillaHLDS
+            };
+            dl_iterate_phdr(DetectLinuxEngineSegmentCallback, &stScanCtx);
+            if (stScanCtx.bFound)
+            {
+                return stScanCtx.eFlavor;
+            }
+        }
+        #endif
 
         // If all else fails, it's original 1998 Valve architecture
         Zeus::AmxxLogEx("Engine Detected: Vanilla HLDS");

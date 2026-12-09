@@ -30,6 +30,7 @@ std::string g_strBaseDir{ };
 std::vector<std::string> g_vecEntityClassNames{ };
 
 bool g_bIsZeusActive = false;
+static bool g_bExtraFunctionsLoaded = false;
 
 static bool IsValidEntityExport(const char* pszExportName)
 {
@@ -321,8 +322,18 @@ void OnAmxxAttach(void)
     }
 }
 
-void OnAmxxDetach(void)
+static void ShutdownZeus()
 {
+    bool bWasInitialized = g_bIsZeusActive ||
+        g_pFunctionManager != ZeusFunctionManager::ZeusNullFunction ||
+        g_pTypeParser != ZeusTypeParser::ZeusNullParser ||
+        g_pStructManager != nullptr ||
+        g_pPrivateData != nullptr ||
+        g_pTraceManager != nullptr;
+
+    g_bIsZeusActive = false;
+    g_bExtraFunctionsLoaded = false;
+
     // Graceful shutdown in reverse order
     if (g_pFunctionManager != ZeusFunctionManager::ZeusNullFunction)
     {
@@ -338,24 +349,41 @@ void OnAmxxDetach(void)
     ZeusTraceManager::Destroy(g_pTraceManager);
     ZeusTraceHull::ResetHullBoundsCache();
 
-    Zeus::AmxxLogEx("Zeus has departed from the engine.");
+    if (bWasInitialized)
+    {
+        Zeus::AmxxLogEx("Zeus has departed from the engine.");
+    }
+}
+
+void OnAmxxDetach(void)
+{
+    ShutdownZeus();
+}
+
+void OnMetaDetach(void)
+{
+    ShutdownZeus();
 }
 
 void OnPluginsLoaded(void)
 {
-    static bool bExtraFunctionsLoaded = false;
-
-    if (g_bIsZeusActive && !bExtraFunctionsLoaded && g_pFunctionManager != nullptr)
+    if (g_bIsZeusActive && g_pFunctionManager != nullptr)
     {
-        bExtraFunctionsLoaded = true;
-
-        bool bExtraFuncs = g_pFunctionManager->LoadExtraFunctions(g_strBaseDir);
-        bool bExtraVars = g_pFunctionManager->LoadExtraVariables(g_strBaseDir);
-
-        if (bExtraFuncs || bExtraVars)
+        if (!g_bExtraFunctionsLoaded)
         {
-            Zeus::AmxxLogEx("Zeus Function Manager loaded Metamod and AMXX module definitions.");
+            g_bExtraFunctionsLoaded = true;
+
+            bool bExtraFuncs = g_pFunctionManager->LoadExtraFunctions(g_strBaseDir);
+            bool bExtraVars = g_pFunctionManager->LoadExtraVariables(g_strBaseDir);
+
+            if (bExtraFuncs || bExtraVars)
+            {
+                Zeus::AmxxLogEx("Zeus Function Manager loaded Metamod and AMXX module definitions.");
+            }
         }
+
+        // Re-arm entity cleanup before plugins invoke plugin_precache on a new or restarted map.
+        g_pFunctionManager->InitializeNativeEntityCleanup(true);
     }
 }
 
@@ -418,7 +446,8 @@ void CommandZeus(void)
     }
     else if (!strcasecmp(pszCmd, "basecount"))
     {
-        Zeus::ConsoleLog("CBase count  : {}", g_pFunctionManager->GetEntityClassCount());
+        size_t uCount = (g_pFunctionManager != nullptr) ? g_pFunctionManager->GetEntityClassCount() : 0;
+        Zeus::ConsoleLog("CBase count  : {}", uCount);
         return;
     }
     else if (!strcasecmp(pszCmd, "sigilscan") || !strcasecmp(pszCmd, "sigscan"))
@@ -827,6 +856,11 @@ void CommandZeus(void)
 
             g_pFunctionManager->ClearAllEntityCallbacks(true);
 
+            if (g_pTypeParser != nullptr)
+            {
+                g_pTypeParser->LoadLongTypes(g_strBaseDir + "/long/");
+            }
+
             // Reload derivatives and structs first so newly added struct pointer types resolve in functions/vars/pdata
             g_pFunctionManager->LoadDerivatives(g_strBaseDir);
 
@@ -845,16 +879,18 @@ void CommandZeus(void)
                 LoadStructs();
             }
 
-            g_pFunctionManager->LoadFunctions(g_strBaseDir);
-            g_pFunctionManager->LoadVariables(g_strBaseDir);
-            g_pFunctionManager->LoadExtraFunctions(g_strBaseDir);
-            g_pFunctionManager->LoadExtraVariables(g_strBaseDir);
+            g_pFunctionManager->LoadFunctions(g_strBaseDir, true);
+            g_pFunctionManager->LoadVariables(g_strBaseDir, true);
+            g_pFunctionManager->LoadExtraFunctions(g_strBaseDir, true);
+            g_pFunctionManager->LoadExtraVariables(g_strBaseDir, true);
 
             LoadPdataMembers();
             g_pFunctionManager->InitializeNativeEntityCleanup();
 
-            size_t uAdded = g_pFunctionManager->GetFunctionCount() - uCountBefore;
-            size_t uVarAdded = g_pFunctionManager->GetVariableCount() - uVarBefore;
+            size_t uNow = g_pFunctionManager->GetFunctionCount();
+            size_t uVarNow = g_pFunctionManager->GetVariableCount();
+            size_t uAdded = (uNow >= uCountBefore) ? (uNow - uCountBefore) : 0;
+            size_t uVarAdded = (uVarNow >= uVarBefore) ? (uVarNow - uVarBefore) : 0;
             Zeus::ConsoleLog("Reload complete. Added {} new functions and {} new variables.", uAdded, uVarAdded);
         }
 
@@ -881,9 +917,6 @@ void OnMetaAttach()
 
     Zeus::AmxxLogEx("Zeus, the king of Gods was loaded by metamod.");
 
-    g_eEngineFlavor = ZeusEnvironment::DetectEngineFlavor();
-    g_strEngineName = ZeusEnvironment::GetFlavorString(g_eEngineFlavor);
-
     #ifdef ZEUS_IS_WINDOWS
     ZeusPatcher iPatcher{ };
     iPatcher.ApplyUniversalMapPatch(g_iZeusSpoofedSlots);
@@ -905,17 +938,20 @@ void OnMetaAttach()
     }
 
     // Load all enums/longs and inject them into the same map
-    g_pTypeParser->LoadLongTypes(g_strBaseDir + "long/");
+    g_pTypeParser->LoadLongTypes(g_strBaseDir + "/long/");
 
     // 3. Initialize the Function Manager (The Muscle) and pev members
-    // We pass the type parser so the manager understands return types and arguments
-    // We also read the base members (cbase, edict and entvars)
+    // Create the manager before flavor detection so the Factor 3 .rdata fallback scan is active.
     g_pFunctionManager = ZeusFunctionManager::Create(g_pTypeParser);
+
+    g_eEngineFlavor = ZeusEnvironment::DetectEngineFlavor();
+    g_strEngineName = ZeusEnvironment::GetFlavorString(g_eEngineFlavor);
 
     if (!g_pFunctionManager->LoadDerivatives(g_strBaseDir))
     {
         Zeus::AmxxLogEx("Zeus Warning: Failed to load CBase/edict/entvars class derivatives! Pointers may be raw.");
         ZeusFunctionManager::Remove(g_pFunctionManager);
+        ZeusTypeParser::Remove(g_pTypeParser);
 
         return;
     }
@@ -966,15 +1002,15 @@ void ServerActivate(edict_t* pEdictList, int edictCount, int clientMax)
     // It initializes to 'true' when the server boots.
     static bool bIsFirstMap = true;
 
-    if(g_bIsZeusActive)
+    if (g_bIsZeusActive)
     {
         if (bIsFirstMap)
         {
-            // The server just booted. OnMetaAttach literally just loaded the 
+            // The server just booted. OnMetaAttach literally just loaded the
             // derivatives and applied the hook milliseconds ago. Skip it!
             bIsFirstMap = false;
         }
-        else
+        else if (g_pFunctionManager != nullptr)
         {
             // We only reload derivatives here to update map-specific entity sizes
             // LoadFunctions is intentionally OMITTED here to preserve the boot-time signature cache
@@ -984,8 +1020,9 @@ void ServerActivate(edict_t* pEdictList, int edictCount, int clientMax)
         // Runs at the start of every map.
         if (g_pFunctionManager != nullptr)
         {
-            // Re-initialize engine pointers for the current map heap
+            // Re-initialize engine pointers for the current map heap and ensure entity cleanup is armed.
             g_pFunctionManager->InitTypeConversion();
+            g_pFunctionManager->InitializeNativeEntityCleanup(true);
         }
 
 		// Load BSP data for trace rays
@@ -1017,12 +1054,12 @@ void ServerDeactivate()
     {
         if (g_pFunctionManager != ZeusFunctionManager::ZeusNullFunction)
         {
-            // Release all map-level hooks and re-arm the entity-free listener for map teardown.
+            // Release all map-level callbacks/hooks and type-conversion state before HLDS frees old entities.
+            // The entity-cleanup detour is re-armed cleanly on the next map in OnPluginsLoaded / ServerActivate.
             g_pFunctionManager->ClearAllEntityCallbacks(false);
             g_pFunctionManager->ClearAllHooks();
             g_pFunctionManager->ClearMapCaches();
             g_pFunctionManager->ReleaseTypeConversion();
-            g_pFunctionManager->InitializeNativeEntityCleanup(true);
         }
 
         // 4. Release map-scoped struct allocations and clear trace BSP data

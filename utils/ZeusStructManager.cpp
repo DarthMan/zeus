@@ -70,7 +70,24 @@ bool ZeusStructManager::LoadStructDefinitions(const std::string& strBaseDir)
 			if (entry.path().extension() == ".json")
 			{
 				std::string strFileName = entry.path().stem().string();
-				mapStructFiles[strFileName] = entry.path().string();
+				while (strFileName.size() > 5)
+				{
+					std::string strTail = strFileName.substr(strFileName.size() - 5);
+					for (char& ch : strTail)
+					{
+						if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch + ('a' - 'A'));
+					}
+					if (strTail == ".json") strFileName.erase(strFileName.size() - 5);
+					else break;
+				}
+				while (!strFileName.empty() && strFileName.back() == '.')
+				{
+					strFileName.pop_back();
+				}
+				if (!strFileName.empty())
+				{
+					mapStructFiles[strFileName] = entry.path().string();
+				}
 			}
 		}
 	}
@@ -103,14 +120,9 @@ bool ZeusStructManager::LoadStructDefinitions(const std::string& strBaseDir)
 		std::string strTargetFile = pair.second;
 
 		ZeusJson jData;
-		if (!jData.Open(strTargetFile))
+		if (!jData.Open(strTargetFile) || jData.IsDiscarded() || !jData.IsObject())
 		{
-			jData.Close();
-			continue;
-		}
-
-		if (jData.IsDiscarded() || !jData.IsObject())
-		{
+			Zeus::AmxxLogEx("[Structs] Fatal: JSON parsing failed in '{}'.", strTargetFile);
 			jData.Close();
 			continue;
 		}

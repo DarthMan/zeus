@@ -692,6 +692,8 @@ ZeusFunctionManager::ZeusFunctionManager(ZeusTypeParser* pTypeParser)
 
 ZeusFunctionManager::~ZeusFunctionManager()
 {
+    m_iEntityCleanupHookId = 0;
+    m_bEntityCleanupReady = false;
     this->ClearAllEntityCallbacks(false);
 
     while (!this->m_mapHooks.empty())
@@ -5242,9 +5244,10 @@ void ZeusFunctionManager::ParseDerivativeFile(const std::string& strPath)
     jData.Close();
 }
 
-bool ZeusFunctionManager::LoadFunctions(const std::string& strBaseDir)
+bool ZeusFunctionManager::LoadFunctions(const std::string& strBaseDir, bool bReloadUpdate)
 {
     fs::path stRootPath(strBaseDir);
+    std::unordered_set<std::string> setVisitedKeys;
 
     struct ScanTarget
     {
@@ -5253,16 +5256,17 @@ bool ZeusFunctionManager::LoadFunctions(const std::string& strBaseDir)
         bool bVirt;
     };
 
+    // Mod- and engine-specific directories are scanned first so specific overrides win over 'all'
     std::vector<ScanTarget> vecTargets =
     {
-        { "functions/mod/all", "mod", false },
-        { "vfuncs/mod/all", "mod", true },
         { "functions/mod/" + g_strZeusModName, "mod", false },
         { "vfuncs/mod/" + g_strZeusModName, "mod", true },
-        { "functions/engine/all", "engine", false },
-        { "vfuncs/engine/all", "engine", true },
+        { "functions/mod/all", "mod", false },
+        { "vfuncs/mod/all", "mod", true },
         { "functions/engine/" + g_strEngineName, "engine", false },
-        { "vfuncs/engine/" + g_strEngineName, "engine", true }
+        { "vfuncs/engine/" + g_strEngineName, "engine", true },
+        { "functions/engine/all", "engine", false },
+        { "vfuncs/engine/all", "engine", true }
     };
 
     for (const auto& stTarget : vecTargets)
@@ -5290,7 +5294,13 @@ bool ZeusFunctionManager::LoadFunctions(const std::string& strBaseDir)
                     strClass = strParentStem;
                 }
 
-                this->ParseFunctionFile(stEntry.path().string(), strClass, stTarget.bVirt, stTarget.strLibrary);
+                this->ParseFunctionFileImpl(
+                    stEntry.path().string(),
+                    strClass,
+                    stTarget.bVirt,
+                    stTarget.strLibrary,
+                    bReloadUpdate,
+                    &setVisitedKeys);
             }
         }
     }
@@ -5298,10 +5308,11 @@ bool ZeusFunctionManager::LoadFunctions(const std::string& strBaseDir)
     return !m_mapFunctions.empty();
 }
 
-bool ZeusFunctionManager::LoadExtraFunctions(const std::string& strBaseDir)
+bool ZeusFunctionManager::LoadExtraFunctions(const std::string& strBaseDir, bool bReloadUpdate)
 {
     fs::path stRootPath(strBaseDir);
     size_t uBeforeCount = m_mapFunctions.size();
+    std::unordered_set<std::string> setVisitedKeys;
 
     struct ExtraCategory
     {
@@ -5367,7 +5378,13 @@ bool ZeusFunctionManager::LoadExtraFunctions(const std::string& strBaseDir)
                 strClass = vecParts.back();
             }
 
-            this->ParseFunctionFile(stEntry.path().string(), strClass, stCategory.bVirt, strLibrary);
+            this->ParseFunctionFileImpl(
+                stEntry.path().string(),
+                strClass,
+                stCategory.bVirt,
+                strLibrary,
+                bReloadUpdate,
+                &setVisitedKeys);
         }
     }
 
@@ -5376,22 +5393,63 @@ bool ZeusFunctionManager::LoadExtraFunctions(const std::string& strBaseDir)
 
 void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const std::string& strClass, bool bVirt, const std::string& strLib)
 {
+    this->ParseFunctionFileImpl(strPath, strClass, bVirt, strLib, false, nullptr);
+}
+
+void ZeusFunctionManager::ParseFunctionFileImpl(
+    const std::string& strPath,
+    const std::string& strClass,
+    bool bVirt,
+    const std::string& strLib,
+    bool bReloadUpdate,
+    std::unordered_set<std::string>* psetVisitedKeys)
+{
     ZeusJson jData;
     if (!jData.Open(strPath))
     {
-        Zeus::ConsoleLog("JSON Parsing failed in {}", strPath);
+        Zeus::AmxxLogEx("Fatal: JSON parsing failed in '{}'. Registration skipped.", strPath);
         jData.Close();
         return;
     }
 
     if (jData.IsDiscarded() || !jData.IsObject())
     {
-        Zeus::ConsoleLog("JSON Parsing failed in {}", strPath);
+        Zeus::AmxxLogEx("Fatal: JSON parsing failed in '{}'. Registration skipped.", strPath);
         jData.Close();
         return;
     }
 
-    std::string strFileName = fs::path(strPath).stem().string();
+    std::string strRawStem = fs::path(strPath).stem().string();
+    std::string strFileName = strRawStem;
+    while (strFileName.size() > 5)
+    {
+        std::string strTail = strFileName.substr(strFileName.size() - 5);
+        for (char& ch : strTail)
+        {
+            if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch + ('a' - 'A'));
+        }
+        if (strTail == ".json")
+        {
+            strFileName.erase(strFileName.size() - 5);
+        }
+        else
+        {
+            break;
+        }
+    }
+    while (!strFileName.empty() && strFileName.back() == '.')
+    {
+        strFileName.pop_back();
+    }
+    if (strFileName.empty())
+    {
+        jData.Close();
+        return;
+    }
+    if (strFileName != strRawStem)
+    {
+        Zeus::AmxxLogEx("Warning: Normalized malformed JSON filename '{}' to function '{}'.", strPath, strFileName);
+    }
     std::string strReturnType = "void";
     ZeusArraySpec stReturnArray;
 
@@ -5477,11 +5535,40 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
     }
 
     std::string strMapKey = pFn->strClassName.empty() ? pFn->strName : pFn->strClassName + "::" + pFn->strName;
-    if (this->m_mapFunctions.count(strMapKey) > 0)
+    if (psetVisitedKeys != nullptr && psetVisitedKeys->count(strMapKey) > 0)
     {
         delete pFn;
         jData.Close();
         return;
+    }
+
+    auto itExistingFunc = this->m_mapFunctions.find(strMapKey);
+    ZeusFunction* pExistingFunc = (itExistingFunc != this->m_mapFunctions.end()) ? itExistingFunc->second : nullptr;
+    if (pExistingFunc != nullptr)
+    {
+        bool bHasActiveHook = pExistingFunc->bIsHooked;
+        if (!bHasActiveHook)
+        {
+            for (const auto& stHookPair : this->m_mapHooks)
+            {
+                if (stHookPair.second != nullptr && stHookPair.second->pFunc == pExistingFunc)
+                {
+                    bHasActiveHook = true;
+                    break;
+                }
+            }
+        }
+
+        if (!bReloadUpdate || bHasActiveHook)
+        {
+            if (psetVisitedKeys != nullptr)
+            {
+                psetVisitedKeys->insert(strMapKey);
+            }
+            delete pFn;
+            jData.Close();
+            return;
+        }
     }
 
     std::string strArgK = jData.Contains("arguments_" + strOSKey) ? "arguments_" + strOSKey : "arguments";
@@ -5546,7 +5633,10 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
         }
     }
 
-    this->m_mapFunctions[strMapKey] = pFn;
+    if (psetVisitedKeys != nullptr)
+    {
+        psetVisitedKeys->insert(strMapKey);
+    }
 
     // --- RAW METAL PARADIGM ---
     // Extract static tables, sigils, and signatures for ALL functions, even virtual ones!
@@ -5727,7 +5817,7 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
                 {
                     // If it doesn't start with 0x or @, and isn't a byte signature, it violates Zeus standards!
                     #ifdef ZEUS_DEBUG
-                    Zeus::AmxxLogEx("Warning: Identifier '%s' for '%s' is an invalid format. Skipping.", strId.c_str(), pFn->strName.c_str());
+                    Zeus::AmxxLogEx("Warning: Identifier '{}' for '{}' is an invalid format. Skipping.", strId, pFn->strName);
                     #endif
                 }
             }
@@ -5754,6 +5844,17 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
 
     jData.Close();
 
+    if (pExistingFunc != nullptr)
+    {
+        *pExistingFunc = *pFn;
+        delete pFn;
+        pFn = pExistingFunc;
+    }
+    else
+    {
+        this->m_mapFunctions[strMapKey] = pFn;
+    }
+
     if (pFn && pFn->pOriginalAddress)
     {
         void* pBase = nullptr;
@@ -5766,10 +5867,11 @@ void ZeusFunctionManager::ParseFunctionFile(const std::string& strPath, const st
     }
 }
 
-bool ZeusFunctionManager::LoadVariables(const std::string& strBaseDir)
+bool ZeusFunctionManager::LoadVariables(const std::string& strBaseDir, bool bReloadUpdate)
 {
     fs::path stRootPath(strBaseDir);
     size_t uBeforeCount = m_mapVariables.size();
+    std::unordered_set<std::string> setVisitedKeys;
 
     struct VarScanTarget
     {
@@ -5800,7 +5902,7 @@ bool ZeusFunctionManager::LoadVariables(const std::string& strBaseDir)
         {
             if (stEntry.path().extension() == ".json")
             {
-                this->ParseVariableFile(stEntry.path().string(), stTarget.strLibrary);
+                this->ParseVariableFileImpl(stEntry.path().string(), stTarget.strLibrary, bReloadUpdate, &setVisitedKeys);
             }
         }
     }
@@ -5808,10 +5910,11 @@ bool ZeusFunctionManager::LoadVariables(const std::string& strBaseDir)
     return (m_mapVariables.size() > uBeforeCount || !m_mapVariables.empty());
 }
 
-bool ZeusFunctionManager::LoadExtraVariables(const std::string& strBaseDir)
+bool ZeusFunctionManager::LoadExtraVariables(const std::string& strBaseDir, bool bReloadUpdate)
 {
     fs::path stRootPath(strBaseDir);
     size_t uBeforeCount = m_mapVariables.size();
+    std::unordered_set<std::string> setVisitedKeys;
 
     struct ExtraVarCategory
     {
@@ -5861,7 +5964,7 @@ bool ZeusFunctionManager::LoadExtraVariables(const std::string& strBaseDir)
                 strLibrary = vecParts[0] + stCategory.strSuffix;
             }
 
-            this->ParseVariableFile(stEntry.path().string(), strLibrary);
+            this->ParseVariableFileImpl(stEntry.path().string(), strLibrary, bReloadUpdate, &setVisitedKeys);
         }
     }
 
@@ -5870,22 +5973,61 @@ bool ZeusFunctionManager::LoadExtraVariables(const std::string& strBaseDir)
 
 void ZeusFunctionManager::ParseVariableFile(const std::string& strPath, const std::string& strLib)
 {
+    this->ParseVariableFileImpl(strPath, strLib, false, nullptr);
+}
+
+void ZeusFunctionManager::ParseVariableFileImpl(
+    const std::string& strPath,
+    const std::string& strLib,
+    bool bReloadUpdate,
+    std::unordered_set<std::string>* psetVisitedKeys)
+{
     ZeusJson jData;
     if (!jData.Open(strPath))
     {
-        Zeus::ConsoleLog("JSON Parsing failed in {}", strPath);
+        Zeus::AmxxLogEx("Fatal: JSON parsing failed in '{}'. Registration skipped.", strPath);
         jData.Close();
         return;
     }
 
     if (jData.IsDiscarded() || !jData.IsObject())
     {
-        Zeus::ConsoleLog("JSON Parsing failed in {}", strPath);
+        Zeus::AmxxLogEx("Fatal: JSON parsing failed in '{}'. Registration skipped.", strPath);
         jData.Close();
         return;
     }
 
-    std::string strFileName = fs::path(strPath).stem().string();
+    std::string strRawStem = fs::path(strPath).stem().string();
+    std::string strFileName = strRawStem;
+    while (strFileName.size() > 5)
+    {
+        std::string strTail = strFileName.substr(strFileName.size() - 5);
+        for (char& ch : strTail)
+        {
+            if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch + ('a' - 'A'));
+        }
+        if (strTail == ".json")
+        {
+            strFileName.erase(strFileName.size() - 5);
+        }
+        else
+        {
+            break;
+        }
+    }
+    while (!strFileName.empty() && strFileName.back() == '.')
+    {
+        strFileName.pop_back();
+    }
+    if (strFileName.empty())
+    {
+        jData.Close();
+        return;
+    }
+    if (strFileName != strRawStem)
+    {
+        Zeus::AmxxLogEx("Warning: Normalized malformed JSON filename '{}' to variable '{}'.", strPath, strFileName);
+    }
     std::string strOSKey = ZEUS_PLATFORM_KEY;
 
     // Variables do not accept function arguments
@@ -5944,10 +6086,27 @@ void ZeusFunctionManager::ParseVariableFile(const std::string& strPath, const st
     this->NormalizeTypeArraySpec(strReturnType, stVarArray);
 
     // Variables have no class; keyed strictly by variable name (filename stem)
-    if (this->m_mapVariables.count(strFileName) > 0)
+    if (psetVisitedKeys != nullptr && psetVisitedKeys->count(strFileName) > 0)
     {
         jData.Close();
         return;
+    }
+
+    auto itExistingVar = this->m_mapVariables.find(strFileName);
+    ZeusVariable* pExistingVar = (itExistingVar != this->m_mapVariables.end()) ? itExistingVar->second : nullptr;
+    if (pExistingVar != nullptr && !bReloadUpdate)
+    {
+        if (psetVisitedKeys != nullptr)
+        {
+            psetVisitedKeys->insert(strFileName);
+        }
+        jData.Close();
+        return;
+    }
+
+    if (psetVisitedKeys != nullptr)
+    {
+        psetVisitedKeys->insert(strFileName);
     }
 
     ZeusVariable* pVar = new ZeusVariable();
@@ -5988,8 +6147,6 @@ void ZeusFunctionManager::ParseVariableFile(const std::string& strPath, const st
             }
         }
     }
-
-    this->m_mapVariables[strFileName] = pVar;
 
     // 1. Resolve via Sigil (Global Variable Sigil, Mid-Function Sigil, or Byte Signature)
     if (jData.Contains("sigil"))
@@ -6136,6 +6293,17 @@ void ZeusFunctionManager::ParseVariableFile(const std::string& strPath, const st
     }
 
     jData.Close();
+
+    if (pExistingVar != nullptr)
+    {
+        *pExistingVar = *pVar;
+        delete pVar;
+        pVar = pExistingVar;
+    }
+    else
+    {
+        this->m_mapVariables[strFileName] = pVar;
+    }
 
     #ifdef ZEUS_DEBUG
     if (pVar->pAddress != nullptr)
@@ -6297,6 +6465,7 @@ ZeusFunction* ZeusFunctionManager::GetFunctionHandle(const std::string& strName,
 
     if (it == m_mapFunctions.end() || it->second == nullptr)
     {
+        m_pLatestPointer = nullptr;
         return nullptr;
     }
 
@@ -7525,6 +7694,11 @@ cell ZeusFunctionManager::ExecuteFunction(ZeusFunction* pFn, void* pTarget, cons
             this->m_vecLastResult[i] = flReturnBuffer[i];
         }
     }
+    else if (!pFn->strReturnType.empty() &&
+        (this->IsEntityClass(pFn->strReturnType) || pFn->strReturnType.back() == '*'))
+    {
+        this->m_pLatestPointer = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(iRawResult)));
+    }
 
     return this->PostProcessResult(bUseHiddenPointer ? reinterpret_cast<cell>(&flReturnBuffer) : iRawResult, pFn->strReturnType);
 }
@@ -7812,6 +7986,7 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
 
     ZeusHookInfo* pHook = it->second;
     ZeusFunction* pFunc = pHook->pFunc;
+    const bool bHasPawnForwards = (!pHook->vecPreForwards.empty() || !pHook->vecPostForwards.empty());
 
     std::vector<std::uint32_t> vecPawnArgs;
     std::vector<std::uint32_t> vecRawEngineStack;
@@ -7847,7 +8022,10 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
         uThisAddress = pStack[iStackOffset++];
         #endif
 
-        vecPawnArgs.push_back(static_cast<std::uint32_t>(g_pFunctionManager->PostProcessResult(static_cast<cell>(uThisAddress), pFunc->strClassName)));
+        if (bHasPawnForwards)
+        {
+            vecPawnArgs.push_back(static_cast<std::uint32_t>(g_pFunctionManager->PostProcessResult(static_cast<cell>(uThisAddress), pFunc->strClassName)));
+        }
         vecRawEngineStack.push_back(uThisAddress);
     }
 
@@ -7869,10 +8047,34 @@ extern "C" cell __cdecl ZeusHookDispatcher(int iHookId, std::uint32_t* pStack, v
         std::uint32_t uRawValue = pStack[iStackOffset++];
         vecRawEngineStack.push_back(uRawValue);
 
-        ZeusTypeConfig* pCfg = g_pFunctionManager->m_pTypeParser->GetType(strType);
+        ZeusTypeConfig* pCfg = (g_pFunctionManager->m_pTypeParser != nullptr)
+            ? g_pFunctionManager->m_pTypeParser->GetType(strType)
+            : nullptr;
 
         // Dynamically detect references/pointers as a failsafe
         bool bIsPointer = (strType.find('&') != std::string::npos || strType.find('*') != std::string::npos);
+
+        // Internal C++-only hooks (e.g. pfnOnFreeEntPrivateData cleanup) only inspect raw
+        // engine stack words and must not run Pawn/edict conversion during entity teardown.
+        if (!bHasPawnForwards)
+        {
+            if (!stArgArray.IsArray() && pCfg && pCfg->bIsComplexStruct && pCfg->ePassMechanism == Pass_Value && !bIsPointer)
+            {
+                for (int i = 1; i < pCfg->iElementCount; i++)
+                {
+                    vecRawEngineStack.push_back(pStack[iStackOffset++]);
+                }
+            }
+            else if (!stArgArray.IsArray() && pCfg && pCfg->szHandler == "EhandleHandler")
+            {
+                vecRawEngineStack.push_back(pStack[iStackOffset++]);
+            }
+            else if (!stArgArray.IsArray() && !bIsPointer && pCfg != nullptr && pCfg->szBaseType == "float" && pCfg->iSize == 8)
+            {
+                vecRawEngineStack.push_back(pStack[iStackOffset++]);
+            }
+            continue;
+        }
 
         if (stArgArray.IsArray())
         {
@@ -8491,7 +8693,7 @@ cell ZeusFunctionManager::Internal_ExecuteForward(int iForwardHandle, ZeusHookPh
         }
         default:
         {
-            Zeus::ConsoleLog("Error: Forward handle %d has too many arguments {}.", iForwardHandle, uArgCount);
+            Zeus::ConsoleLog("Error: Forward handle {} has too many arguments ({}).", iForwardHandle, uArgCount);
             break;
         }
     }
@@ -8620,12 +8822,13 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
 
     cell iPluginStatus = Zeus_Ignored;
     cell iEngineReturn = 0;
+    const bool bHasPawnForwards = (!pHook->vecPreForwards.empty() || !pHook->vecPostForwards.empty());
 
     std::vector<std::vector<cell>> vecForwardImages;
     auto PrepareHookArraysForForward = [&](bool bCopyBack)
         {
             vecForwardImages.clear();
-            if (this->m_pActiveHookArraySlots == nullptr)
+            if (!bHasPawnForwards || this->m_pActiveHookArraySlots == nullptr)
             {
                 return;
             }
@@ -8703,7 +8906,7 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
 
     auto SyncOverriddenScalarRefsToOriginals = [&]()
         {
-            if (this->m_pActiveHookScalarRefSlots == nullptr)
+            if (!bHasPawnForwards || this->m_pActiveHookScalarRefSlots == nullptr)
             {
                 return;
             }
@@ -8723,7 +8926,53 @@ cell ZeusFunctionManager::DispatchHook(int iHookId, std::vector<std::uint32_t>& 
             }
         };
 
-    if (iPluginStatus != Zeus_Supercede)
+    // Fast-path internal C++-only hooks (e.g. entity cleanup) without Pawn forward or type-conversion work.
+    if (!bHasPawnForwards)
+    {
+        if (iPluginStatus != Zeus_Supercede)
+        {
+            this->ToggleHook(pHook, false);
+
+            void* pThisPointer = nullptr;
+            std::vector<std::uint32_t> vecFinalStack = vecRawEngineStack;
+            std::uint32_t uCalleePopBytes = 0;
+
+            #ifdef ZEUS_IS_WINDOWS
+            if (pFunc->eCallConv == ZeusCall_Thiscall && !vecFinalStack.empty())
+            {
+                pThisPointer = reinterpret_cast<void*>(vecFinalStack.front());
+                vecFinalStack.erase(vecFinalStack.begin());
+            }
+            #else
+            if ((this->m_pActiveHookSretBuffer != nullptr || this->m_pActiveHookComplexRetPtr != nullptr) &&
+                pFunc->eCallConv == ZeusCall_Cdecl)
+            {
+                uCalleePopBytes = 4;
+            }
+            #endif
+
+            iEngineReturn = ZeusJit::Execute(pFunc->pOriginalAddress, vecFinalStack, pFunc->eCallConv, bReturnsFloat, pThisPointer, uCalleePopBytes);
+
+            if (!pHook->bPendingRemoval)
+            {
+                this->ToggleHook(pHook, true);
+            }
+
+            if (this->m_pActiveHookSretBuffer != nullptr)
+            {
+                this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookSretBuffer);
+            }
+            else if (this->m_pActiveHookComplexRetPtr != nullptr)
+            {
+                this->m_cActiveEngineReturn = reinterpret_cast<cell>(this->m_pActiveHookComplexRetPtr);
+            }
+            else
+            {
+                this->m_cActiveEngineReturn = iEngineReturn;
+            }
+        }
+    }
+    else if (iPluginStatus != Zeus_Supercede)
     {
         this->ToggleHook(pHook, false);
 
@@ -10085,7 +10334,7 @@ cell ZeusFunctionManager::PostProcessResult(cell iRaw, const std::string& strTyp
     {
         if (iRaw == 0)
         {
-            return 0; // Null handle
+            return static_cast<cell>(ZeusInvalidEntity); // Null handle
         }
 
         // Because the edict_t* is the very first member of the EHANDLE class,
@@ -10120,9 +10369,11 @@ cell ZeusFunctionManager::PostProcessResult(cell iRaw, const std::string& strTyp
         return iRaw;
     }
 
-    if (iRaw != 0 && this->IsEntityClass(strType))
+    if (this->IsEntityClass(strType))
     {
-        return this->ConvertEntityPointerToId(reinterpret_cast<void*>(iRaw), strType);
+        return this->ConvertEntityPointerToId(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(iRaw))),
+            strType);
     }
 
     return iRaw;
